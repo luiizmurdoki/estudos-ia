@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Mesmo caderno quadriculado dos Atlas: esta é a capa do fichário. */
+:root{
+  --paper:#F4F6FB; --card:#FFFFFF; --ink:#16213D; --ink-2:#56627F; --line:#DDE4F1; --grid:#E6EBF5;
+  --pen:#2443C9; --pen-soft:#E3E9FF; --hl-y:#FFE14D; --hl-p:#FF9AC1; --hl-g:#8EE3B0; --hl-b:#9CC9FF; --on-hl:#16213D;
+  --ok:#147A46; --ok-bg:#DDF5E7;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#0F1420; --card:#172033; --ink:#E6EBF5; --ink-2:#9AA6C0; --line:#28344D; --grid:#161E2E;
+  --pen:#93A8FF; --pen-soft:#1F2B4D; --hl-y:#E6C53A; --hl-p:#E57AA6; --hl-g:#55C287; --hl-b:#5E9BE6; --on-hl:#10162A;
+  --ok:#5BD49A; --ok-bg:#163828; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--f-body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:4px}
+main{max-width:980px;margin:0 auto;padding:40px 18px 72px;display:grid;gap:34px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px);font-weight:800}
+h2{font-size:26px;font-weight:800}
+h3{font-size:17px;font-weight:600}
+.mark{background:linear-gradient(transparent 52%,var(--hl-y) 52%,var(--hl-y) 92%,transparent 92%)}
+.muted{color:var(--ink-2)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:end}
+.top p{margin:8px 0 0;max-width:56ch;color:var(--ink-2)}
+.total{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.total b{font:800 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cont{display:flex;gap:14px;align-items:center;background:var(--hl-y);color:var(--on-hl);border-radius:12px;padding:14px 18px;text-decoration:none;min-height:64px}
+.cont .play{flex:none;width:38px;height:38px;border-radius:50%;background:var(--on-hl);display:grid;place-items:center}
+.cont .play::after{content:"";border-left:12px solid var(--hl-y);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.cont small{display:block;font-size:13px;opacity:.8}
+.cont b{font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.25}
+.busca{position:relative}
+.busca input{width:100%;height:64px;font:inherit;font-size:16px;padding:0 16px 0 46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.busca svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid}
+.res a{display:grid;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.res a:hover,.res a:focus-visible{background:var(--pen-soft)}
+.res small{color:var(--ink-2);font-size:13px}
+.res p{margin:0;padding:12px;color:var(--ink-2)}
+section.grupo{display:grid;gap:16px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.gh .muted{font-size:15px}
+.sem{display:grid;gap:10px}
+.sem h3{font-size:13px;font-family:var(--f-body);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.card.breve{background:transparent;border-style:dashed}
+.card .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px 16px 10px;text-decoration:none;color:var(--ink);align-items:start}
+a.head:hover .nome{text-decoration:underline;text-decoration-color:var(--pen)}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--f-display);color:var(--on-hl)}
+.card.breve .num{background:transparent!important;border:2px dashed var(--ink-2);color:var(--ink-2)}
+.nome{font:600 17px/1.3 var(--f-display);display:block}
+.res-txt{font-size:14px;line-height:1.45;color:var(--ink-2);margin-top:4px;display:block}
+.prog{padding:0 16px 12px;display:grid;gap:6px;font-size:13.5px;color:var(--ink-2)}
+.prog .linha{display:flex;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;font:700 11.5px/1 var(--f-body);letter-spacing:.04em;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.br{background:var(--pen-soft);color:var(--pen)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:11px 16px;font-size:14.5px;font-weight:700;color:var(--pen);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+.aulas{list-style:none;margin:0;padding:0 8px 10px;display:grid}
+.aulas a,.aulas span.t{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.4}
+.aulas a:hover{background:var(--pen-soft)}
+.aulas span.t{color:var(--ink-2)}
+.ck{width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;color:transparent}
+.ck.on{background:var(--ok);border-color:var(--ok);color:var(--card)}
+footer{color:var(--ink-2);font-size:13.5px}
+@media (max-width:700px){ .top,.tools{grid-template-columns:minmax(0,1fr)} main{padding-top:28px} }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Meus <span class="mark">estudos</span></h1>
+      <p>Tudo o que estou estudando, num lugar só. Escolha um assunto, abra uma disciplina ou vá direto pra uma aula.</p>
+    </div>
+    <div class="total" id="total"></div>
+  </div>
+
+  <div class="tools">
+    <a class="cont" id="cont" href="#" hidden><span class="play" aria-hidden="true"></span><span><small>Continuar de onde parei</small><b id="cont-t"></b></span></a>
+    <div class="busca" id="busca-box">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <label for="q" class="muted" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar uma aula</label>
+      <input id="q" type="search" placeholder="Buscar uma aula (ex.: RAG, COBIT, LSTM)" autocomplete="off">
+    </div>
+  </div>
+  <div class="res" id="res" hidden></div>
+
+  <div id="grupos" style="display:grid;gap:40px"></div>
+
+  <footer>O progresso (aulas estudadas e a última aula aberta) fica salvo neste aparelho.</footer>
+</main>
+
+<script>
+{
+const ESTUDOS = /*DADOS*/null/*FIM*/;
+const GRUPOS = [
+  { id: 'pos', nome: 'MBA em Inteligência Artificial', sub: 'Estácio · revisão de tudo o que caiu na pós', pref: 'atlas:', url: 'pos/', sems: { 1: '1º semestre', 2: '2º semestre' } },
+  { id: 'pratica', nome: 'IA na Prática', sub: 'Depois da pós: a IA que se usa no trabalho', pref: 'atlas-pratica:', url: 'pratica/', sems: { 1: 'Dar conhecimento à IA', 2: 'Colocar a IA pra trabalhar' } }
+];
+const COR = { y: 'var(--hl-y)', p: 'var(--hl-p)', b: 'var(--hl-b)', g: 'var(--hl-g)' };
+const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const feito = (g, d, a) => !!ler(g.pref + 'feito:' + d.id + '-' + a.id);
+
+let totF = 0, totA = 0;
+const todas = [];
+document.getElementById('grupos').innerHTML = GRUPOS.map(g => {
+  const discs = (ESTUDOS && ESTUDOS[g.id]) || [];
+  let gF = 0, gA = 0;
+  const sems = [1, 2].map(sem => {
+    const cards = discs.filter(d => d.sem === sem).map(d => {
+      const pronto = d.status === 'pronto';
+      const aulas = d.aulas || [];
+      const f = pronto ? aulas.filter(a => feito(g, d, a)).length : 0;
+      if (pronto) { gF += f; gA += aulas.length; aulas.forEach((a, i) => todas.push({ t: a.t, d: d.curto, g: g.nome, h: g.url + '#' + d.id + '-' + a.id, n: i + 1 })); }
+      const lista = aulas.map((a, i) => pronto
+        ? `<li><a href="${g.url}#${d.id}-${a.id}"><span class="ck ${feito(g, d, a) ? 'on' : ''}" aria-label="${feito(g, d, a) ? 'estudada' : 'não estudada'}">✓</span><span>${i + 1}. ${esc(a.t)}</span></a></li>`
+        : `<li><span class="t"><span class="ck"></span><span>${i + 1}. ${esc(a.t)}</span></span></li>`).join('');
+      const head = `<span class="num" style="background:${COR[d.cor] || 'var(--hl-b)'}">${d.n}</span><span><span class="nome">${esc(d.nome)}</span><span class="res-txt">${esc(d.resumo)}</span></span>`;
+      return `<article class="card ${pronto ? '' : 'breve'}">
+        ${pronto ? `<a class="head" href="${g.url}#${d.id}">${head}</a>` : `<div class="head">${head}</div>`}
+        <div class="prog">${pronto
+          ? `<div class="linha"><span>${f} de ${aulas.length} aulas estudadas</span><span class="chip ok">Pronto</span></div><div class="bar"><i style="width:${aulas.length ? f / aulas.length * 100 : 0}%"></i></div>`
+          : `<div class="linha"><span>${aulas.length ? aulas.length + ' aulas previstas' : 'Sem material ainda'}</span><span class="chip br">Em breve</span></div>`}</div>
+        ${aulas.length ? `<details><summary>Ver as ${aulas.length} aulas</summary><ul class="aulas">${lista}</ul></details>` : ''}
+      </article>`;
+    }).join('');
+    return cards ? `<div class="sem"><h3>${esc(g.sems[sem])}</h3><div class="cards">${cards}</div></div>` : '';
+  }).join('');
+  totF += gF; totA += gA;
+  return `<section class="grupo" id="${g.id}"><div class="gh"><h2>${esc(g.nome)}</h2><span class="muted">${esc(g.sub)} · ${gF} de ${gA} aulas estudadas</span></div>${sems}</section>`;
+}).join('');
+
+document.getElementById('total').innerHTML = `<span class="muted" style="font-size:14px">Aulas estudadas</span><b>${totF} <span class="muted" style="font-size:18px;font-weight:600">de ${totA}</span></b><div class="bar"><i style="width:${totA ? totF / totA * 100 : 0}%"></i></div>`;
+
+const ult = GRUPOS.map(g => { const u = ler(g.pref + 'ultima'); return u && u.h ? { ...u, url: g.url, g: g.nome } : null; }).filter(Boolean).sort((a, b) => b.ts - a.ts)[0];
+if (ult) { const c = document.getElementById('cont'); c.href = ult.url + '#' + ult.h; c.hidden = false; document.getElementById('cont-t').textContent = `${ult.d}, aula ${ult.n}: ${ult.t}`; }
+else document.querySelector('.tools').style.gridTemplateColumns = 'minmax(0,1fr)';
+
+const tira = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const q = document.getElementById('q'), res = document.getElementById('res');
+q.addEventListener('input', () => {
+  const v = tira(q.value.trim());
+  if (!v) { res.hidden = true; return; }
+  const ach = todas.filter(a => tira(a.t + ' ' + a.d).includes(v)).slice(0, 12);
+  res.hidden = false;
+  res.innerHTML = ach.length ? ach.map(a => `<a href="${a.h}"><span>${esc(a.t)}</span><small>${esc(a.g)} · ${esc(a.d)} · aula ${a.n}</small></a>`).join('') : `<p>Nenhuma aula com "${esc(q.value)}".</p>`;
+});
+}
+</script>
+</body>
+</html>

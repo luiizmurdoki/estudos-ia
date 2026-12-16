@@ -2458,7 +2458,7 @@ function route() {
   else if (m[2] === 'simulado' && d.status === 'pronto') { app.innerHTML = viewSimulado(d); mountSimulado(d); }
   else {
     const i = d.status === 'pronto' ? d.aulas.findIndex(a => a.id === m[2]) : -1;
-    if (i < 0) app.innerHTML = viewDisc(d); else { app.innerHTML = viewAula(d, i); mountAula(d, i); }
+    if (i < 0) app.innerHTML = viewDisc(d); else { app.innerHTML = viewAula(d, i); mountAula(d, i); store.set('ultima', { h: t, t: d.aulas[i].t, d: d.curto, n: i + 1, ts: Date.now() }); }
   }
   window.scrollTo(0, 0);
   const h1 = $('h1', app); if (h1) document.title = (h1.textContent.length < 60 && t !== 'inicio' ? h1.textContent + ' · ' : '') + 'Atlas da Pós em IA';

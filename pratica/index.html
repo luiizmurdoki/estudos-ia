@@ -252,8 +252,8 @@ svg .t-m{fill:var(--ink-2)}
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('atlas:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('atlas:' + k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem('atlas-pratica:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('atlas-pratica:' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1403,7 +1403,7 @@ function route() {
   else if (m[2] === 'simulado' && d.status === 'pronto') { app.innerHTML = viewSimulado(d); mountSimulado(d); }
   else {
     const i = d.status === 'pronto' ? d.aulas.findIndex(a => a.id === m[2]) : -1;
-    if (i < 0) app.innerHTML = viewDisc(d); else { app.innerHTML = viewAula(d, i); mountAula(d, i); }
+    if (i < 0) app.innerHTML = viewDisc(d); else { app.innerHTML = viewAula(d, i); mountAula(d, i); store.set('ultima', { h: t, t: d.aulas[i].t, d: d.curto, n: i + 1, ts: Date.now() }); }
   }
   window.scrollTo(0, 0);
   const h1 = $('h1', app); if (h1) document.title = (h1.textContent.length < 60 && t !== 'inicio' ? h1.textContent + ' · ' : '') + 'Atlas da IA na Prática';
