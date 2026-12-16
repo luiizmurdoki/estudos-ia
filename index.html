@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus estudos de IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<style>
+:root{--paper:#F4F6FB;--card:#fff;--ink:#16213D;--ink-2:#56627F;--line:#DDE4F1;--grid:#E6EBF5;--pen:#2443C9;--hl-y:#FFE14D;--hl-g:#8EE3B0;--on-hl:#16213D}
+@media (prefers-color-scheme:dark){:root{--paper:#0F1420;--card:#172033;--ink:#E6EBF5;--ink-2:#9AA6C0;--line:#28344D;--grid:#161E2E;--pen:#93A8FF;--hl-y:#E6C53A;--hl-g:#55C287;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+main{max-width:860px;margin:0 auto;padding:48px 18px 64px;display:grid;gap:22px}
+h1{font:800 clamp(30px,6vw,44px)/1.1 "Bricolage Grotesque","Avenir Next",system-ui,sans-serif;margin:0}
+.mark{background:linear-gradient(transparent 52%,var(--hl-y) 52%,var(--hl-y) 92%,transparent 92%)}
+p{margin:0;max-width:60ch;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+a.card{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--pen)}
+a.card:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--on-hl)}
+a.card b{font:800 21px/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+a.card span{color:var(--ink-2);font-size:15px}
+small{color:var(--ink-2);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus estudos <span class="mark">de IA</span></h1>
+  <p>Cadernos visuais: cada aula tem a ideia em uma frase, um desenho pra gravar, simuladores pra mexer e um teste com correção.</p>
+  <div class="grid">
+    <a class="card" href="pos/"><span class="badge" style="background:var(--hl-y)">MBA</span><b>Atlas da Pós em IA</b><span>As disciplinas do MBA em Inteligência Artificial: fundamentos, aprendizado de máquina, governança, PLN e mais.</span></a>
+    <a class="card" href="pratica/"><span class="badge" style="background:var(--hl-g)">IA</span><b>Atlas da IA na Prática</b><span>RAG, fine-tuning, harness engineering e fábrica agêntica: a IA que se usa no trabalho.</span></a>
+  </div>
+  <small>O progresso (aulas estudadas e recordes) fica salvo neste aparelho.</small>
+</main>
+</body>
+</html>
