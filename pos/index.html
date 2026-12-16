@@ -1834,9 +1834,115 @@ const DISC = [
       {q:'Segundo o State of Agile, qual é um grande obstáculo na adoção do ágil?', o:['Processos e práticas inconsistentes entre as equipes','Falta de Scrum Masters certificados','Ênfase em métodos tradicionais no treinamento','Excesso de reuniões'], a:0, p:'O maior obstáculo citado.'}],
     videos:['scrum em 10 minutos','manifesto ágil 4 valores 12 princípios','MoSCoW priorização exemplo','kanban vs scrum diferença']
   }]},
-{ id:'d10', n:10, sem:2, cor:'p', status:'breve', nome:'Gerenciamento de Projetos', curto:'Gerenciamento de Projetos',
+{ id:'d10', n:10, sem:2, cor:'p', status:'pronto', nome:'Gerenciamento de Projetos', curto:'Gerenciamento de Projetos',
   resumo:'O básico do gerente de projetos: PMBOK, escopo, cronograma, custos, valor agregado, riscos e qualidade.',
-  aulas:[{t:'Projeto e a organização', s:'PMBOK, estruturas e escritório de projetos'},{t:'Organizando o projeto no tempo', s:'Integração, escopo e cronograma'},{t:'Gerenciamento de custos e equipe', s:'Pessoas, comunicação e valor agregado'},{t:'Análise de riscos e qualidade', s:'Riscos qualitativos e plano de resposta'}]}
+  aulas:[
+  { id:'a1', t:'O projeto e a organização', pdf:'00908.pdf', min:20,
+    frase:'Projeto é um esforço <span class="mark">temporário</span> pra criar algo <span class="mark">único</span>. E o poder do gerente depende de como a empresa é organizada.',
+    img:'egpEstrut', leg:'À esquerda, a autoridade do gerente em cada estrutura organizacional. À direita, os 5 grupos de processos do PMBOK e os 3 tipos de escritório de projetos.',
+    conceitos:[
+      {k:'O que é projeto', hot:1, d:'Segundo o PMBOK: <b>esforço temporário</b> empreendido para criar um <b>produto, serviço ou resultado único</b>. Tem início, meio e fim. Operação é o que se repete.'},
+      {k:'Guia PMBOK', hot:1, d:'Do PMI. Compila <b>boas práticas</b> a partir do <b>consenso de profissionais do mundo todo</b> e é revisado de tempos em tempos. Na 6ª edição: 5 grupos de processos e 10 áreas de conhecimento.'},
+      {k:'5 grupos de processos', hot:1, d:'<b>Iniciação</b>, <b>planejamento</b>, <b>execução</b> (o GP <b>orienta e gerencia</b> o trabalho), <b>monitoramento e controle</b> e <b>encerramento</b>.'},
+      {k:'Estruturas organizacionais', hot:1, d:'Impactam a <b>autoridade do GP</b>: funcional (quase nenhuma), matriz fraca, equilibrada (dividida com o gerente funcional), forte, orientada a projetos e <b>EGP</b> (alta a quase total). Na matriz, a equipe tem <b>dois chefes</b>.'},
+      {k:'Escritório de projetos (EGP/PMO)', hot:1, d:'<b>Suporte</b> (consultoria, treinamento, modelos, lições aprendidas), <b>controle</b> (exige metodologia) e <b>diretivo</b> (gerencia diretamente). Costuma-se começar pelo de suporte.'},
+      {k:'Princípios e ética', d:'Executar o trabalho com <b>responsabilidade</b>, de acordo com habilidade e experiência, seguindo o código de ética do PMI. Metas da organização vêm antes das individuais.'}],
+    gancho:'Projeto = temporário + único. Quanto mais "projetizada" a empresa, mais manda o GP.',
+    pegadinhas:[
+      'Projeto cria um resultado <b>único</b> num esforço <b>temporário</b>; o resultado não precisa ser temporário.',
+      'No grupo de execução, o GP <b>orienta e gerencia</b> o trabalho, não executa as tarefas.',
+      'O EGP de <b>suporte</b> dá consultoria e treinamento; o <b>diretivo</b> é quem gerencia.'],
+    demos:['estruturaGP','egpTipo','grupoProc'],
+    prova:[
+      {q:'Segundo o PMBOK, o que é um projeto?', o:['Um esforço temporário para criar produtos e serviços','Um esforço único para criar resultados temporários','Um esforço temporário empreendido para criar um produto, serviço ou resultado único','Um esforço contínuo da operação'], a:2, p:'Temporário + único.'},
+      {q:'O grupo de processos de execução tem processos para:', o:['Executar as tarefas do projeto','Orientar e gerenciar o trabalho do projeto','Controlar o trabalho','Planejar a execução'], a:1, p:'O GP orienta a equipe.'},
+      {q:'Por que as estruturas organizacionais influenciam o gerenciamento do projeto?', o:['Impactam sempre negativamente','Impactam a autoridade do GP','Impactam só o planejamento','Impactam a autoridade da equipe'], a:1, p:'De nenhuma a quase total.'},
+      {q:'Em qual estrutura o GP tem autoridade alta?', o:['EGP','Virtual','Matriz equilibrada','Divisional'], a:0, p:'Alta a quase total.'},
+      {q:'Qual a atuação do EGP de suporte?', o:['Monitoramento','Controle','Gerenciamento direto do projeto','Consultoria e treinamentos'], a:3, p:'Também modelos e lições aprendidas.'},
+      {q:'Por que há benefícios em usar o Guia PMBOK?', o:['Porque é uma metodologia fechada','Porque compila boas práticas a partir do consenso de profissionais do mundo todo','Porque tem 5 grupos de processos','Porque substitui o gerente'], a:1, p:'Revisado periodicamente.'},
+      {q:'Qual destes é um princípio-chave do gerenciamento de projetos?', o:['Executar o trabalho atribuído com responsabilidade, com base em habilidade e experiência','Metas individuais acima das da organização','Executar o trabalho de maneira impessoal e aleatória','Evitar o código de ética'], a:0, p:'Código de ética do PMI.'}],
+    videos:['o que é projeto PMBOK definição','estrutura organizacional funcional matricial projetizada','PMO escritório de projetos tipos','5 grupos de processos PMBOK']
+  },
+  { id:'a2', t:'Organizando o projeto no tempo', pdf:'03935.pdf', min:20,
+    frase:'Primeiro se decide <span class="mark">o que</span> será feito (escopo e EAP); depois, <span class="mark">quando</span> (cronograma).',
+    img:'cronoEap', leg:'À esquerda, uma EAP de verdade em 3 níveis. À direita, os 7 processos do cronograma na ordem em que acontecem.',
+    conceitos:[
+      {k:'Ciclo de vida', hot:1, d:'Todo projeto tem início, meio e fim e passa por fases: isso é o <b>ciclo de vida do gerenciamento do projeto</b>. Diferente do ciclo de vida do <b>produto</b>, que continua depois do projeto.'},
+      {k:'Termo de abertura', hot:1, d:'Documento inicial, da área de <b>integração</b>. Não é contrato, mas registra o <b>objetivo</b>, as <b>premissas</b>, as restrições e as <b>entregas de alto nível</b>. Autoriza o projeto.'},
+      {k:'Gerenciamento do escopo', hot:1, d:'<b>Define e controla o que está e o que não está</b> incluído no projeto: identificar, definir, validar e controlar tudo o que será produzido.'},
+      {k:'EAP (WBS)', hot:1, d:'Decomposição hierárquica do trabalho: 1º nível o projeto, 2º as <b>entregas</b>, 3º os <b>pacotes de trabalho</b>. A reunião é liderada pelo GP com os responsáveis pelas entregas. É o <b>último passo</b> do escopo e serve de guia para <b>validar o escopo</b>.'},
+      {k:'Processos do cronograma', hot:1, d:'1. Planejar o gerenciamento · 2. <b>Definir</b> as atividades (lista) · 3. <b>Sequenciar</b> (diagrama de rede) · 4. Estimar os <b>recursos</b> · 5. Estimar as <b>durações</b> · 6. <b>Desenvolver</b> o cronograma (otimizar) · 7. <b>Controlar</b>.'},
+      {k:'Caminho crítico', d:'A sequência mais longa de atividades dependentes: define a duração mínima do projeto. Atrasou uma atividade dele, atrasou o projeto.'}],
+    gancho:'Escopo diz O QUÊ (EAP), cronograma diz QUANDO. Definir → sequenciar → estimar → desenvolver → controlar.',
+    pegadinhas:[
+      'O <b>termo de abertura</b> não é contrato, mas é o primeiro documento do projeto.',
+      'Elaborar o <b>diagrama de rede</b> é do processo <b>sequenciar</b>; a <b>lista de atividades</b> é do <b>definir</b>.',
+      'Na prova, a EAP <b>não</b> foi aceita como "ferramenta de controle de prazos, custos e recursos": ela organiza o escopo.'],
+    demos:['cronoOrdem'],
+    prova:[
+      {q:'Como se chama a característica de todo projeto ter início, meio e fim, passando por fases?', o:['Ciclo de vida do produto','Área de conhecimento','Ciclo de vida do gerenciamento do projeto','Grupo de processos'], a:2, p:'Projeto é temporário.'},
+      {q:'Qual documento, da área de integração, informa o objetivo, as premissas e as entregas de alto nível, sem ser contrato?', o:['Plano de gerenciamento do projeto','Termo de abertura do projeto','EAP','Declaração de trabalho'], a:1, p:'Abre o projeto.'},
+      {q:'O que faz a gestão do escopo?', o:['Define a política de qualidade','Controla os riscos','Define e controla o que está e o que não está incluído no projeto','Compra produtos externos'], a:2, p:'Identificar, definir, validar e controlar.'},
+      {q:'Sobre a EAP: II. A reunião é liderada pelo GP com os responsáveis pelas entregas. III. 1º nível o projeto, 2º as entregas, 3º os pacotes. IV. É o último passo do planejamento do escopo. V. Guia a validação do escopo. Estão corretas:', o:['II, III, IV e V','Só II e III','Só IV','Nenhuma'], a:0, p:'Gabarito B da questão original.'},
+      {q:'Qual a ordem correta: planejar, definir, sequenciar, estimar recursos, estimar durações, desenvolver e controlar?', o:['É a ordem dos processos do cronograma','Está invertida','Desenvolver vem antes de definir','Controlar vem primeiro'], a:0, p:'Do planejar ao controlar.'},
+      {q:'Elaborar o diagrama de rede é atividade de qual processo?', o:['Definir as atividades','Sequenciar as atividades','Estimar as durações','Controlar o cronograma'], a:1, p:'A lista de atividades vem do "definir".'}],
+    videos:['termo de abertura do projeto exemplo','como fazer uma EAP estrutura analítica do projeto','gerenciamento do cronograma PMBOK processos','caminho crítico exemplo simples']
+  },
+  { id:'a3', t:'Custos, pessoas e comunicação', pdf:'00715.pdf', min:25,
+    frase:'Projeto é feito de <span class="mark">gente</span> que precisa <span class="mark">se comunicar</span>, e o dinheiro se acompanha com o <span class="mark">valor agregado</span>.',
+    img:'evmGraf', leg:'À esquerda, as 3 curvas do valor agregado num projeto atrasado e caro. À direita, as 4 contas que respondem "estamos caros?" e "estamos atrasados?".',
+    conceitos:[
+      {k:'Equipe', hot:1, d:'Montar a equipe é responsabilidade, em primeiro lugar, do <b>gerente do projeto</b>, conforme as necessidades. O plano de recursos prevê contratar, terceirizar ou trazer um consultor.'},
+      {k:'Conflitos', hot:1, d:'<b>Confronto</b> (resolver o problema, colaborar): a melhor e <b>mais duradoura</b>. <b>Força</b>: rápida e autocrática. <b>Compromisso</b>: cada lado cede. <b>Suavização</b> (panos quentes): temporária. <b>Retirada</b>: a pior, só adia.'},
+      {k:'Comunicação', hot:1, d:'Mais de <b>50%</b> da mensagem vai por sinais <b>não verbais</b> (as pesquisas falam em 65%: expressão, postura, tom de voz). Barreira na comunicação gera primeiro <b>conflitos</b>; depois, custo e atraso.'},
+      {k:'Estimativas de custo', hot:1, d:'<b>Análoga</b>: usa o custo real de projetos parecidos (rápida, pouco precisa). <b>Paramétrica</b>: relação estatística (custo por tela, por m²). <b>Bottom-up</b>: estima cada pacote e soma.'},
+      {k:'Valor agregado (EVM)', hot:1, d:'<b>VP</b>: valor planejado até hoje. <b>VA</b>: valor do que foi feito. <b>CR</b>: o que foi gasto. <b>IDC = VA ÷ CR</b> (custo) e <b>IDP = VA ÷ VP</b> (prazo): acima de 1 é bom.'},
+      {k:'Previsões (ENT)', d:'A estimativa no término pode supor que o desvio foi atípico (EPT no ritmo orçado), que o IDC atual continua, ou que IDC e IDP juntos continuam.'}],
+    gancho:'IDC olha o Custo (VA ÷ CR); IDP olha o Prazo (VA ÷ VP). O VA está sempre em cima da fração.',
+    pegadinhas:[
+      'O exemplo da prova: VP 4.000, VA 4.800, CR 3.000 → IDC 1,6 e IDP 1,2: projeto <b>barato e adiantado</b>.',
+      '"Panos quentes" é suavização: alivia hoje, não resolve.',
+      'Usar o custo de projetos anteriores parecidos é estimativa <b>análoga</b>, não paramétrica.'],
+    demos:['evmSim','conflito','estimativa'],
+    prova:[
+      {q:'A formação da equipe do projeto é, em primeiro lugar, responsabilidade do(a):', o:['Patrocinador','Alta administração','Gerente do projeto','Própria equipe'], a:2, p:'Conforme as necessidades do projeto.'},
+      {q:'Qual técnica de resolução de conflitos dá o resultado mais duradouro?', o:['Confronto','Retirada','Panos quentes','Compromisso'], a:0, p:'Também chamada de resolver o problema.'},
+      {q:'Qual percentual da mensagem é enviado por sinais não verbais?', o:['20% a 30%','31% a 40%','41% a 50%','Mais de 50%'], a:3, p:'Por volta de 65%.'},
+      {q:'Quando há barreira na comunicação do projeto, o resultado mais provável é:', o:['Aumento do custo','Aumento do cronograma','Aumento de conflitos','Queda na qualidade'], a:2, p:'Custo e prazo vêm depois.'},
+      {q:'VP = 4.000, VA = 4.800 e CR = 3.000. O projeto está:', o:['Gastando mais que o planejado','Fazendo mais que o planejado (adiantado) e abaixo do custo','Atrasado, mas dentro dos custos','Atrasado e acima do custo'], a:1, p:'IDC 1,6 e IDP 1,2.'},
+      {q:'A estimativa análoga:', o:['Usa o custo real de projetos anteriores semelhantes como base','Usa uma relação estatística com outra variável','Soma os pacotes de trabalho do nível mais baixo','Usa só o custo unitário dos recursos'], a:0, p:'Rápida e barata, pouco precisa.'},
+      {q:'Se IDC = 0,8, o projeto:', o:['Está adiantado','Está gastando mais do que o orçado','Está gastando menos','Está no orçamento'], a:1, p:'Cada R$ 1 gasto rende R$ 0,80 de trabalho.'}],
+    videos:['valor agregado EVM explicado exemplo','IDC IDP como calcular','técnicas de resolução de conflitos PMBOK','estimativa análoga paramétrica bottom up']
+  },
+  { id:'a4', t:'Análise de riscos e qualidade', pdf:'03934.pdf', min:20,
+    frase:'Risco é o que <span class="mark">ainda pode acontecer</span> (bom ou ruim). Qualidade é <span class="mark">entregar o combinado</span>, validado com o cliente desde o começo.',
+    img:'riscoMatriz', leg:'À esquerda, a matriz de probabilidade e impacto da análise qualitativa. À direita, as respostas para ameaças e para oportunidades.',
+    conceitos:[
+      {k:'Risco × questão', hot:1, d:'<b>Risco</b>: sempre <b>incerto</b>, pode ou não acontecer, com efeito <b>positivo ou negativo</b>. <b>Questão</b>: algo que <b>já aconteceu</b>, sem incerteza.'},
+      {k:'Análise qualitativa', hot:1, d:'Para cada risco identificado, avaliar a <b>probabilidade</b> e o <b>impacto</b> e chegar à severidade, para priorizar. A quantitativa coloca números (dinheiro, dias).'},
+      {k:'Respostas às ameaças', hot:1, d:'<b>Prevenir</b> (anular: não embarcar no voo), <b>mitigar</b> (reduzir a probabilidade, sem zerar), <b>transferir</b> (passar o ônus a terceiros: seguro) e <b>aceitar</b> (ativa, com contingência, ou passiva).'},
+      {k:'Respostas às oportunidades', hot:1, d:'<b>Explorar</b> (garantir que aconteça), <b>melhorar</b> (aumentar a chance), <b>compartilhar</b> e aceitar.'},
+      {k:'Plano de resposta', hot:1, d:'Documento <b>dinâmico</b>: riscos se encerram e surgem (o equipamento sai do navio, acaba o risco do transporte e começa o do armazenamento).'},
+      {k:'Qualidade', hot:1, d:'<b>Não conformidade</b>: não atender a um requisito. <b>Causa raiz</b>: a causa que, eliminada, faz o problema não voltar. <b>Corretiva</b>: age sobre o que já aconteceu. <b>Preventiva</b>: sobre o que pode acontecer (também investiga a causa).'},
+      {k:'Ferramentas da qualidade', d:'<b>Diagrama de árvore</b> (causas primárias, secundárias, terciárias e ações), <b>Pareto</b> (priorizar os poucos vitais), <b>Ishikawa</b> (causa e efeito) e <b>5W2H</b> (plano de ação).'},
+      {k:'Qualidade no contrato', d:'Requisito incompleto? <b>Esclareça com o cliente antes de assinar</b>. E valide o conteúdo dos entregáveis ainda no <b>planejamento</b>, não só na entrega.'}],
+    gancho:'Ameaça: Prevenir, Mitigar, Transferir, Aceitar. Oportunidade: Explorar, Melhorar, Compartilhar, Aceitar.',
+    pegadinhas:[
+      'Mitigar <b>diminui</b> a probabilidade; não anula (quem anula é prevenir).',
+      'Risco também pode ser <b>positivo</b>: a oportunidade.',
+      'Ação <b>corretiva</b> é sobre o problema que já ocorreu; antecipar é a <b>preventiva</b>.'],
+    demos:['matrizSim','riscoEstrat','qualFerr'],
+    prova:[
+      {q:'Sobre risco e questão, é correto:', o:['Questões são riscos que não se materializaram','Uma questão está sempre associada à incerteza','O risco está sempre associado a uma incerteza e pode ter efeito positivo ou negativo','Uma questão é sempre um evento futuro'], a:2, p:'Questão já aconteceu.'},
+      {q:'Na análise qualitativa de riscos:', o:['Calcula-se numericamente o impacto exato','Só se tratam os riscos de maior impacto','Ela é imprecisa para priorizar','Para cada risco identificado, avaliam-se a probabilidade e o impacto'], a:3, p:'Severidade do risco.'},
+      {q:'Sobre as estratégias para os riscos:', o:['Só os riscos negativos são tratados','Mitigar anula a probabilidade','Transferir passa o ônus para terceiros caso o risco se materialize','Aceitar é ignorar'], a:2, p:'Ex.: seguro.'},
+      {q:'O plano de resposta aos riscos:', o:['É um documento dinâmico, atualizado quando surgem novos riscos','Só trata ameaças','É feito uma vez e não muda','É feito só no encerramento'], a:0, p:'Riscos se encerram e surgem.'},
+      {q:'Sobre os conceitos da qualidade:', o:['Não conformidade é só descumprir lei','Ação corretiva antecipa problemas futuros','A causa raiz é a que causou o problema e, eliminada, evita que ele se repita','Ação preventiva não investiga a causa'], a:2, p:'Causa fundamental.'},
+      {q:'Sobre as ferramentas da qualidade:', o:['O 5W1H determina causas na fábrica','O diagrama de árvore decompõe em causas primárias, secundárias e terciárias e aponta ações','Pareto age sobre todas as causas igualmente','Ishikawa mapeia gargalos de prazo'], a:1, p:'Pareto prioriza os poucos vitais.'},
+      {q:'O cliente apresentou requisitos incompletos. A empresa deve:', o:['Assumir que está completo','Entender sozinha, pois é especialista','Esclarecer com o cliente antes de seguir com o contrato','Seguir só as normas'], a:2, p:'Evita problemas futuros.'},
+      {q:'Para evitar divergências na entrega, é importante:', o:['Validar com o cliente o conteúdo dos entregáveis ainda no planejamento','Validar só na entrega','Não validar, só seguir o contrato','Validar em qualquer fase'], a:0, p:'Entendimento comum desde cedo.'}],
+    videos:['matriz de probabilidade e impacto riscos','estratégias de resposta a riscos PMBOK','ação corretiva vs preventiva causa raiz','ferramentas da qualidade pareto ishikawa 5w2h']
+  }]},
 ];
 
 /* ============ jogos e simuladores ============ */
@@ -4040,6 +4146,159 @@ sprintSim: el => {
   }
   el.addEventListener('input', run); run();
 }
+});
+
+/* ============ disciplina 10: gerenciamento de projetos ============ */
+Object.assign(IMG, {
+egpEstrut: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="A autoridade do gerente de projetos cresce da estrutura funcional, passando pelas matriciais, até a orientada a projetos e o EGP">
+  ${AR('areg')}
+  <text x="10" y="22" class="t-d" font-size="15">QUEM MANDA NO PROJETO?</text>
+  ${[['Funcional','quase nenhuma'],['Matriz fraca','baixa'],['Matriz equilibrada','dividida'],['Matriz forte','moderada a alta'],['Projetos / EGP','alta a quase total']].map(([t,s],i)=>`<g class="seq d${i}"><rect x="10" y="${36+i*36}" width="${90+i*36}" height="30" rx="4" fill="${['var(--card)','var(--hl-y)','var(--hl-y)','var(--hl-b)','var(--hl-g)'][i]}" stroke="var(--ink)"/>
+  <text x="16" y="${55+i*36}" font-size="11.5" font-weight="800" style="fill:${i?'var(--on-hl)':'var(--ink)'}">${t}</text></g>
+  <text x="${106+i*36}" y="${55+i*36}" font-size="10" class="t-m">${i<3?s:''}</text>`).join('')}
+  <text x="10" y="236" font-size="11.5" class="t-m">A barra é a autoridade do gerente (GP).</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="Os 5 grupos de processos do PMBOK: iniciação, planejamento, execução, monitoramento e controle, encerramento">
+  ${AR('areg2')}
+  <text x="10" y="22" class="t-d" font-size="15">5 GRUPOS DE PROCESSOS</text>
+  ${[['Iniciação','termo de abertura','var(--hl-p)'],['Planejamento','escopo, EAP, cronograma','var(--hl-y)'],['Execução','orientar a equipe','var(--hl-b)'],['Monitoramento e controle','','var(--hl-g)'],['Encerramento','entrega e lições','var(--card)']].map(([t,s,c],i)=>`<g class="seq d${i}"><rect x="10" y="${34+i*36}" width="240" height="30" rx="5" fill="${c}" stroke="var(--ink)"/><text x="18" y="${53+i*36}" font-size="12" font-weight="800" style="fill:${i<4?'var(--on-hl)':'var(--ink)'}">${t}</text><text x="242" y="${53+i*36}" text-anchor="end" font-size="10.5" style="fill:${i<4?'var(--on-hl)':'var(--ink)'}">${s}</text></g>`).join('')}
+  <text x="10" y="226" font-size="11" class="t-m">EGP: suporte (consultoria), controle</text>
+  <text x="10" y="242" font-size="11" class="t-m">(exige padrões) e diretivo (gerencia).</text>
+</svg></div>`,
+
+cronoEap: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="A EAP decompõe o projeto em entregas e as entregas em pacotes de trabalho">
+  <text x="10" y="22" class="t-d" font-size="15">EAP (WBS)</text>
+  ${box(70, 34, 120, 34, 'var(--hl-p)', 'App de delivery', '1º nível: o projeto', 'seq d0')}
+  ${[['Cadastro',10],['Pedidos',92],['Pagamento',174]].map(([t,x],i)=>`${box(x, 96, 76, 32, 'var(--hl-y)', t, '', 'seq d1')}<path d="M130 70 L${x+38} 94" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}
+  ${[['tela',10],['API',50],['carrinho',92],['status',132],['Pix',174],['cartão',214]].map(([t,x])=>`<rect class="seq d2" x="${x}" y="158" width="38" height="26" rx="4" fill="var(--hl-b)" stroke="var(--ink)"/><text class="seq d2" x="${x+19}" y="175" text-anchor="middle" font-size="9.5" font-weight="800" style="fill:var(--on-hl)">${t}</text><path d="M${x+19} 156 V130" stroke="var(--ink)" stroke-width="1.2"/>`).join('')}
+  <text x="10" y="210" font-size="11.5" font-weight="800">2º nível: entregas · 3º: pacotes</text>
+  <text x="10" y="228" font-size="11.5" class="t-m">É o último passo do escopo e o guia</text>
+  <text x="10" y="243" font-size="11.5" class="t-m">para validar o escopo com o cliente.</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="Os 7 processos do cronograma em ordem, do planejar ao controlar">
+  <text x="10" y="22" class="t-d" font-size="15">CRONOGRAMA EM 7 PASSOS</text>
+  ${['Planejar o gerenciamento','Definir as atividades','Sequenciar (diagrama de rede)','Estimar os recursos','Estimar as durações','Desenvolver o cronograma','Controlar o cronograma'].map((t,i)=>`<g class="seq d${i%5}"><circle cx="22" cy="${44+i*28}" r="11" fill="${i===6?'var(--hl-g)':'var(--hl-b)'}" stroke="var(--ink)"/><text x="22" y="${48+i*28}" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--on-hl)">${i+1}</text><text x="40" y="${48+i*28}" font-size="11.5" font-weight="800">${t}</text></g>`).join('')}
+  <text x="10" y="242" font-size="11" class="t-m">Antes de tudo: termo de abertura (integração).</text>
+</svg></div>`,
+
+evmGraf: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 300 250" role="img" aria-label="Gráfico de valor agregado com as curvas de valor planejado, valor agregado e custo real ao longo do tempo">
+  <text x="10" y="22" class="t-d" font-size="15">VALOR AGREGADO (EVM)</text>
+  <path d="M40 210 V40 M40 210 H290" stroke="var(--ink)" stroke-width="2"/>
+  <text x="165" y="226" text-anchor="middle" font-size="11" class="t-m">tempo →</text>
+  <path d="M40 210 C100 200 160 140 280 50" fill="none" stroke="var(--hl-b)" stroke-width="3"/>
+  <path class="seq d1" d="M40 210 C90 202 140 170 190 150" fill="none" stroke="var(--hl-g)" stroke-width="3"/>
+  <path class="seq d2" d="M40 210 C90 196 140 150 190 120" fill="none" stroke="var(--bad)" stroke-width="3"/>
+  <path d="M190 40 V210" stroke="var(--ink-2)" stroke-dasharray="4 3"/>
+  <text x="252" y="76" font-size="11" font-weight="800" style="fill:var(--hl-b)">VP</text>
+  <text class="seq d1" x="196" y="158" font-size="11" font-weight="800" style="fill:var(--hl-g)">VA</text>
+  <text class="seq d2" x="196" y="118" font-size="11" font-weight="800" style="fill:var(--bad)">CR</text>
+  <text x="46" y="56" font-size="11">VP: quanto era pra ter feito ($)</text>
+  <text x="46" y="72" font-size="11">VA: quanto foi feito, em $ do plano</text>
+  <text x="46" y="88" font-size="11">CR: quanto custou de verdade</text>
+  <text x="10" y="244" font-size="11" class="t-m">Aqui: VA &lt; VP (atrasado) e CR &gt; VA (caro).</text>
+</svg>
+<svg viewBox="0 0 220 250" role="img" aria-label="As quatro fórmulas do valor agregado e como ler os índices">
+  <text x="10" y="22" class="t-d" font-size="15">AS 4 CONTAS</text>
+  ${[['IDC = VA ÷ CR','custo','var(--hl-y)'],['IDP = VA ÷ VP','prazo','var(--hl-b)'],['VC = VA − CR','variação de custo','var(--hl-y)'],['VPR = VA − VP','variação de prazo','var(--hl-b)']].map(([f,s,c],i)=>`<g class="seq d${i}"><rect x="10" y="${34+i*42}" width="200" height="36" rx="5" fill="${c}" stroke="var(--ink)"/><text x="18" y="${56+i*42}" font-size="13" font-weight="800" style="fill:var(--on-hl)">${f}</text><text x="202" y="${56+i*42}" text-anchor="end" font-size="10" style="fill:var(--on-hl)">${s}</text></g>`).join('')}
+  <text x="10" y="216" font-size="12" font-weight="800">Índice &gt; 1 (ou variação &gt; 0): bom.</text>
+  <text x="10" y="236" font-size="12" class="t-m">Índice &lt; 1: caro ou atrasado.</text>
+</svg></div>`,
+
+riscoMatriz: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="Matriz de probabilidade e impacto: quanto mais alto e à direita, mais severo o risco">
+  <text x="10" y="22" class="t-d" font-size="15">PROBABILIDADE × IMPACTO</text>
+  ${[0,1,2].map(r=>[0,1,2].map(c=>{const s=(2-r)+c; return `<rect x="${50+c*64}" y="${36+r*52}" width="62" height="50" fill="${s>=3?'var(--hl-p)':s===2?'var(--hl-y)':'var(--hl-g)'}" stroke="var(--ink)"/><text x="${81+c*64}" y="${66+r*52}" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--on-hl)">${s>=3?'alto':s===2?'médio':'baixo'}</text>`}).join('')).join('')}
+  <text x="146" y="208" text-anchor="middle" font-size="11" class="t-m">impacto →</text>
+  <text x="34" y="112" text-anchor="middle" font-size="11" class="t-m" transform="rotate(-90 34 112)">probabilidade →</text>
+  <circle class="pulse" cx="234" cy="46" r="6" fill="var(--bad)"/>
+  <text x="10" y="232" font-size="11.5" font-weight="800">Qualitativa: nota de severidade.</text>
+  <text x="10" y="247" font-size="11.5" class="t-m">Quantitativa: números ($, dias).</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="Estratégias para ameaças: prevenir, mitigar, transferir e aceitar. Para oportunidades: explorar, melhorar, compartilhar e aceitar">
+  <text x="10" y="22" class="t-d" font-size="15">RESPOSTAS AOS RISCOS</text>
+  <text x="10" y="44" font-size="12.5" font-weight="800" style="fill:var(--bad)">Ameaça (−)</text>
+  <text x="136" y="44" font-size="12.5" font-weight="800" style="fill:var(--ok)">Oportunidade (+)</text>
+  ${[['Prevenir','Explorar'],['Mitigar','Melhorar'],['Transferir','Compartilhar'],['Aceitar','Aceitar']].map(([a,b],i)=>`<g class="seq d${i+1}"><rect x="10" y="${54+i*38}" width="116" height="30" rx="5" fill="var(--hl-p)" stroke="var(--ink)"/><text x="68" y="${74+i*38}" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--on-hl)">${a}</text>
+  <rect x="136" y="${54+i*38}" width="116" height="30" rx="5" fill="var(--hl-g)" stroke="var(--ink)"/><text x="194" y="${74+i*38}" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--on-hl)">${b}</text></g>`).join('')}
+  <text x="10" y="222" font-size="11" class="t-m">Transferir = passar o ônus (ex.: seguro).</text>
+  <text x="10" y="238" font-size="11" class="t-m">O plano de resposta é vivo: muda sempre.</text>
+</svg></div>`
+});
+
+Object.assign(DEMOS, {
+estruturaGP: S('Jogo: quanta autoridade tem o gerente do projeto?', 'Depende da estrutura organizacional.',
+  ['Baixa ou nenhuma','Dividida','Alta'],
+  [['Estrutura funcional (por departamentos)',0],['Matriz fraca',0],['Matriz equilibrada',1,'Controle dividido entre o gerente funcional e o GP.'],['Estrutura orientada a projetos',2],['Estrutura EGP',2,'De alta a quase total.'],['Estrutura orgânica ou simples',0]]),
+
+egpTipo: S('Jogo: qual tipo de EGP (escritório de projetos)?', 'Suporte, controle ou diretivo.',
+  ['Suporte','Controle','Diretivo'],
+  [['Dá consultoria, treinamento, modelos e lições aprendidas',0],['Exige que os projetos sigam metodologia e padrões',1],['Gerencia os projetos diretamente',2],['É por onde as empresas costumam começar',0],['Tem o maior grau de controle e influência',2]]),
+
+grupoProc: S('Jogo: qual grupo de processos?', 'Os 5 grupos do PMBOK.',
+  ['Iniciação','Planejamento','Execução','Monitoramento e controle','Encerramento'],
+  [['Escrever o termo de abertura do projeto',0],['Montar a EAP e o cronograma',1],['Orientar e gerenciar o trabalho do projeto',2,'O GP orienta a equipe; não é ele quem executa as tarefas.'],['Comparar o realizado com o planejado e corrigir',3],['Entregar ao cliente e registrar as lições aprendidas',4]]),
+
+cronoOrdem: el => ordem(el, { titulo: 'Jogo: os processos do cronograma em ordem', ins: 'A questão da aula pede essa ordem. Toque no que vem primeiro.',
+  passos: ['Planejar o gerenciamento do cronograma', 'Definir as atividades', 'Sequenciar as atividades', 'Estimar os recursos das atividades', 'Estimar as durações das atividades', 'Desenvolver o cronograma', 'Controlar o cronograma'] }),
+
+conflito: S('Jogo: qual técnica de conflito?', 'Do melhor (resolver de vez) ao pior (fugir).',
+  ['Confronto (colaborar)','Força (impor)','Compromisso','Suavização (panos quentes)','Retirada (evitar)'],
+  [['Sentar com os dois lados até achar a melhor solução, que dura',0,'A melhor técnica, mais demorada e mais duradoura.'],['O diretor decide sozinho porque não há tempo',1],['Cada lado abre mão de algo',2],['"Calma, não é tão grave", pra acalmar por hoje',3],['Adiar a conversa indefinidamente',4,'A pior: só empurra o problema.']]),
+
+evmSim: el => {
+  el.innerHTML = `<h3>Simulador: o projeto está bem?</h3>
+  <p class="ins">Mexa no valor planejado (VP), no valor agregado (VA) e no custo real (CR) e veja os índices. Comece com o exemplo da prova: VP 4.000, VA 4.800, CR 3.000.</p>
+  ${[['vp','VP (planejado)',4000],['va','VA (agregado)',4800],['cr','CR (custo real)',3000]].map(([k,t,v])=>`<label class="row">${t}: <input type="range" min="1000" max="8000" step="100" value="${v}" data-k="${k}" aria-label="${t}"> <b data-v="${k}"></b></label>`).join('')}
+  <div class="ev-o" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px"></div><p class="fb ev-fb" aria-live="polite"></p>`;
+  function run() {
+    const g = k => +$(`[data-k="${k}"]`, el).value; const vp = g('vp'), va = g('va'), cr = g('cr');
+    ['vp', 'va', 'cr'].forEach(k => $(`[data-v="${k}"]`, el).textContent = g(k).toLocaleString('pt-BR'));
+    const idc = va / cr, idp = va / vp, f = x => x.toFixed(2).replace('.', ',');
+    const card = (t, v, ok) => `<div class="game-item" style="border-left:6px solid ${ok ? 'var(--ok)' : 'var(--bad)'}"><small>${t}</small><br><b style="font-size:20px">${v}</b></div>`;
+    $('.ev-o', el).innerHTML = card('IDC = VA ÷ CR', f(idc), idc >= 1) + card('IDP = VA ÷ VP', f(idp), idp >= 1) + card('VC = VA − CR', (va - cr).toLocaleString('pt-BR'), va >= cr) + card('VPR = VA − VP', (va - vp).toLocaleString('pt-BR'), va >= vp);
+    const c = idc > 1 ? 'gastando <b>menos</b> que o orçado' : idc < 1 ? 'gastando <b>mais</b> que o orçado' : 'gastando exatamente o orçado';
+    const p = idp > 1 ? '<b>adiantado</b> (fazendo mais que o planejado)' : idp < 1 ? '<b>atrasado</b>' : 'em dia';
+    const fb = $('.ev-fb', el); fb.className = 'fb ev-fb ' + (idc >= 1 && idp >= 1 ? 'ok' : 'no');
+    fb.innerHTML = `O projeto está ${c} e ${p}.`;
+  }
+  el.addEventListener('input', run); run();
+},
+
+estimativa: S('Jogo: qual técnica de estimativa de custo?', 'Análoga, paramétrica ou bottom-up.',
+  ['Análoga','Paramétrica','Bottom-up'],
+  [['"O último app parecido custou 80 mil, então este deve custar uns 80 mil"',0,'Rápida e barata, mas pouco precisa; usada quando há pouca informação.'],['"Cada tela custa 2 mil; são 30 telas"',1,'Relação estatística entre dados históricos e uma variável.'],['Estimar cada pacote de trabalho no menor nível e somar tudo',2],['Custo do metro quadrado × área da obra',1],['Usar o custo real de projetos anteriores semelhantes',0]]),
+
+riscoEstrat: S('Jogo: qual estratégia de resposta ao risco?', 'Para ameaças e para oportunidades.',
+  ['Prevenir','Mitigar','Transferir','Aceitar','Explorar'],
+  [['Não embarcar no voo que pode atrasar',0,'Anula o risco.'],['Trocar a solda por um processo com menos defeitos',1,'Diminui a probabilidade.'],['Contratar seguro para o equipamento que vem de navio',2,'Passa o ônus para outro.'],['Reservar uma verba de contingência e seguir em frente',3,'Aceitação ativa.'],['Garantir que a chance de fechar um contrato extra aconteça',4,'Para oportunidades.']]),
+
+matrizSim: el => {
+  el.innerHTML = `<h3>Simulador: qual a severidade do risco?</h3>
+  <p class="ins">Na análise qualitativa, cada risco ganha uma nota de probabilidade e de impacto (1 a 5). A severidade é a multiplicação.</p>
+  <label class="row">Probabilidade: <input type="range" min="1" max="5" value="3" data-m="p" aria-label="Probabilidade"> <b data-mv="p"></b></label>
+  <label class="row">Impacto: <input type="range" min="1" max="5" value="4" data-m="i" aria-label="Impacto"> <b data-mv="i"></b></label>
+  <div class="game-item ms-o" style="margin-top:10px"></div>`;
+  const N = ['', 'muito baixa', 'baixa', 'média', 'alta', 'muito alta'];
+  function run() {
+    const p = +$('[data-m="p"]', el).value, i = +$('[data-m="i"]', el).value, s = p * i;
+    $('[data-mv="p"]', el).textContent = p + ' (' + N[p] + ')'; $('[data-mv="i"]', el).textContent = i + ' (' + N[i] + ')';
+    const [cor, t, a] = s >= 15 ? ['var(--bad)', 'ALTA', 'Prioridade máxima: plano de resposta já e um dono para o risco.'] : s >= 8 ? ['var(--hl-y)', 'MÉDIA', 'Plano de resposta e monitoramento frequente.'] : ['var(--ok)', 'BAIXA', 'Pode ir para uma lista de observação.'];
+    $('.ms-o', el).style.borderLeft = '8px solid ' + cor;
+    $('.ms-o', el).innerHTML = `Severidade = ${p} × ${i} = <b style="font-size:22px">${s}</b> → <b>${t}</b><br>${a}`;
+  }
+  el.addEventListener('input', run); run();
+},
+
+qualFerr: S('Jogo: qual ferramenta ou conceito da qualidade?', 'Ferramentas da qualidade e o vocabulário que cai.',
+  ['Diagrama de árvore','Pareto','Causa e efeito (Ishikawa)','5W2H','Ação corretiva','Ação preventiva'],
+  [['Decompõe o problema em causas primárias, secundárias e terciárias e aponta ações',0],['Mostra que 80% dos defeitos vêm de 20% das causas, pra priorizar',1],['Espinha de peixe: máquina, método, material, mão de obra…',2],['Plano de ação: o quê, por quê, onde, quando, quem, como e quanto',3],['Eliminar a causa raiz de um problema que já aconteceu',4],['Agir sobre um problema que ainda pode acontecer',5]])
 });
 
 /* ============ quiz ============ */
