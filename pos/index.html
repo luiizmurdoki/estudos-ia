@@ -1489,9 +1489,126 @@ const DISC = [
       {q:'N-gramas são úteis para:', o:['Prever e gerar texto e detectar plágio','Comprimir imagens','Criar contêineres','Treinar GPUs'], a:0, p:'Sequências de palavras revelam padrões de escrita.'}],
     videos:['TF-IDF explicado de forma simples','n-gramas PLN explicado','hugging face transformers GPT-2 colab tutorial','gradio chatbot python tutorial']
   }]},
-{ id:'d7', n:7, sem:2, cor:'b', status:'breve', nome:'Governança, Preparação e Visualização de Dados', curto:'Governança e Visualização',
-  resumo:'Big data, dados abertos, dashboards que funcionam e governança de dados (metadados e qualidade).',
-  aulas:[{t:'Big Data e o apoio à decisão', s:'Os Vs, infraestrutura e estratégia'},{t:'Fundamentos de dados abertos', s:'Histórico, aspectos técnicos e fontes'},{t:'Dashboards e visualização de dados', s:'Tipos de análise e boas práticas'},{t:'Governança de dados', s:'Gestão × governança, metadados e qualidade'}]},
+{ id:'d7', n:7, sem:2, cor:'b', status:'pronto', nome:'Governança, Preparação e Visualização de Dados', curto:'Governança e Visualização',
+  resumo:'Big data e seus Vs, dados abertos (leis e 5 estrelas), análise e dashboards sem saturação, e governança de dados: papéis, metadados, qualidade e LGPD.',
+  aulas:[
+  { id:'a1', t:'Big Data e o apoio à decisão', pdf:'02319.pdf', min:20,
+    frase:'Big Data não é só "muito dado": é dado <span class="mark">grande, rápido e variado</span> que, bem tratado, <span class="mark">vira decisão</span>.',
+    img:'bigdata', leg:'À esquerda, os 7 Vs (os 3 de cima são os pilares). À direita, os tipos de dado chegando, o Data Lake guardando tudo cru e o Data Warehouse servindo os relatórios.',
+    conceitos:[
+      {k:'O que é Big Data', hot:1, d:'Coletar, analisar e interpretar um <b>grande volume</b> de dados, de <b>grande variedade</b> e gerados em <b>alta velocidade</b>, pra apoiar decisões (prever comportamento de clientes, por exemplo).'},
+      {k:'Os Vs', hot:1, d:'Pilares: <b>volume</b>, <b>velocidade</b> (processar rápido pra gerar a informação a tempo) e <b>variedade</b>. Estudos recentes somam <b>veracidade</b> (o dado é confiável?), <b>valor</b>, <b>visualização</b> e <b>variabilidade</b>: 7 Vs.'},
+      {k:'Tipos de dado', hot:1, d:'<b>Estruturado</b>: estrutura rígida (tabela de CPF). <b>Semiestruturado</b>: tem estrutura, mas flexível (JSON, XML). <b>Não estruturado</b>: e-mail, vídeo, áudio.'},
+      {k:'Data Lake × Data Warehouse', hot:1, d:'<b>Data Lake</b>: repositório massivo pra <b>qualquer tipo</b> de dado, cru, com muito poder de processamento. <b>Data Warehouse</b>: dados limpos, integrados e <b>orientados por assunto</b>, pra relatórios.'},
+      {k:'Hadoop e MapReduce', hot:1, d:'<b>Hadoop</b>: plataforma aberta que guarda (HDFS) e processa dados em <b>várias máquinas</b>. <b>MapReduce</b>: divide o trabalho (map) e junta os resultados (reduce).'},
+      {k:'NoSQL', hot:1, d:'Bancos <b>não relacionais</b> com <b>esquema flexível</b> e vários modelos: documento (MongoDB), chave-valor (DynamoDB), colunar e grafo. Podem ser indexados.'},
+      {k:'Estratégia de Big Data', d:'Fatores críticos: <b>infraestrutura</b> sólida, <b>ferramentas</b> de análise e <b>pessoas</b> habilitadas. Usos: varejo, saúde, EAD (entender como os alunos aprendem).'},
+      {k:'E a LGPD?', d:'Coletar e tratar dados pessoais só com uma <b>base legal</b> (o consentimento é uma delas).'}],
+    gancho:'Os 3 Vs de raiz: Volume (muito), Velocidade (rápido), Variedade (de todo tipo). Lago guarda cru; armazém guarda arrumado.',
+    pegadinhas:[
+      '<b>Volume</b> é a quantidade, não o "valor obtido". Valor é outro V.',
+      'JSON e XML são <b>semiestruturados</b>; e-mail e vídeo são <b>não estruturados</b>.',
+      'NoSQL tem esquema <b>flexível</b>: não exige esquema fixo antes de começar. Firebird, SQLite e Access são relacionais.'],
+    demos:['vs','estrutura','lake'],
+    prova:[
+      {q:'Sobre os Vs do Big Data, qual afirmação está correta?', o:['Volume se refere ao valor obtido a partir dos dados','Velocidade se refere ao processamento ágil para gerar as informações necessárias','Variedade é a confiabilidade dos dados','Os Vs são sempre exatamente três'], a:1, p:'Volume = quantidade; os estudos recentes citam 7 Vs.'},
+      {q:'1. JSON e XML; 2. Tabela de cadastros de CPF; 3. E-mail e vídeo do YouTube. São, respectivamente, dados:', o:['Semiestruturados; estruturados; não estruturados','Estruturados; não estruturados; semiestruturados','Não estruturados; estruturados; semiestruturados','Estruturados; semiestruturados; não estruturados'], a:0, p:'Rígido = estruturado; flexível com forma = semi.'},
+      {q:'O Data Lake:', o:['É um armazém orientado por assunto','É um conjunto de bancos relacionais ligados','É um repositório que guarda qualquer tipo de dado, com muito poder de processamento','É o resultado da mineração de dados'], a:2, p:'Orientado por assunto é o Data Warehouse.'},
+      {q:'Sobre bancos NoSQL, é correto afirmar:', o:['Não podem ser indexados','São relacionais','Exigem esquema fixo antes de qualquer operação','Usam diversos modelos para acessar e gerenciar dados, como documento e grafo'], a:3, p:'Esquema flexível e vários modelos de dados.'},
+      {q:'Na LGPD, a coleta e o tratamento de dados pessoais:', o:['São livres para empresas','Precisam de uma base legal, como o consentimento do titular','Só valem para fins jornalísticos','São proibidos'], a:1, p:'Sem base legal, não pode.'},
+      {q:'Quais são fatores críticos de sucesso de uma estratégia de Big Data?', o:['Infraestrutura sólida, ferramentas analíticas e pessoas habilitadas','Só comprar servidores','Só contratar cientistas de dados','Guardar todos os dados para sempre'], a:0, p:'Hardware, software e gente.'},
+      {q:'O que faz o MapReduce?', o:['Desenha mapas','Divide um processamento grande entre várias máquinas e junta os resultados','Cria tabelas relacionais','Criptografa os dados'], a:1, p:'Map divide, reduce junta.'}],
+    videos:['big data explicado os Vs','data lake vs data warehouse diferença','hadoop mapreduce explicado simples','nosql o que é tipos']
+  },
+  { id:'a2', t:'Fundamentos de dados abertos', pdf:'02491.pdf', min:20,
+    frase:'Dado aberto é dado que <span class="mark">qualquer um pode achar, usar e compartilhar</span>, num formato que <span class="mark">a máquina consegue ler</span>.',
+    img:'estrelas', leg:'À esquerda, a escada das 5 estrelas de Tim Berners-Lee: cada degrau exige o anterior. À direita, as 3 leis de David Eaves.',
+    conceitos:[
+      {k:'O que é dado aberto', hot:1, d:'Dado que pode ser <b>livremente usado, reutilizado e redistribuído</b> por qualquer pessoa, citando a <b>fonte original</b> (Open Definition). Licenças proprietárias e "direitos reservados" não combinam com isso.'},
+      {k:'As 3 leis (David Eaves)', hot:1, d:'1. Se não pode ser <b>encontrado e indexado</b> na web, não existe. 2. Se não está em formato <b>compreensível por máquina</b>, não pode ser reaproveitado. 3. Se a lei não permite <b>replicar</b>, não é útil.'},
+      {k:'Os 8 princípios', hot:1, d:'Criados em 2007 (Sebastopol): <b>completos</b>, <b>primários</b>, <b>atuais</b>, <b>acessíveis</b>, <b>processáveis por máquina</b>, acesso <b>não discriminatório</b>, formatos <b>não proprietários</b> e <b>licenças livres</b>.'},
+      {k:'As 5 estrelas', hot:1, d:'1★ na web com licença aberta (até PDF). 2★ estruturado (planilha). 3★ formato <b>não proprietário</b> (CSV). 4★ usa <b>URIs</b>. 5★ <b>ligado</b> a outros dados.'},
+      {k:'Formatos', hot:1, d:'CSV, <b>JSON</b> (o padrão que mais cresce pra integrar dados na web), XML, RDF e ODS. Formatos proprietários atrapalham o reuso.'},
+      {k:'Metadados (padrão brasileiro)', hot:1, d:'Obrigatórios: <b>título</b>, <b>descrição</b>, catálogo de origem, órgão responsável e categorias (VCGE). Autoria, referências, metodologia e etiquetas são <b>desejáveis</b>.'},
+      {k:'Fontes', d:'Dados científicos, de governo, de empresas e de universidades. Exemplos: <b>dados.gov.br</b>, Data.gov (EUA), Portal da União Europeia, <b>Banco Mundial</b> (API que combina com outras fontes), <b>Kaggle</b> e <b>DBpedia</b> (a Wikipédia como dados ligados).'},
+      {k:'Licenças e dados ligados', d:'<b>Creative Commons</b>: deixa usar e redistribuir a obra sem medo de violar direitos autorais. <b>Linked Data</b>: boas práticas e tecnologias pra publicar e <b>interligar</b> dados estruturados na web.'}],
+    gancho:'Aberto = achável + legível por máquina + licença que deixa copiar. As estrelas sobem: PDF, planilha, CSV, URI, ligado.',
+    pegadinhas:[
+      'São <b>3 leis</b> e <b>8 princípios</b> (não o contrário).',
+      'Um PDF na web com licença aberta já tem <b>1 estrela</b>: é aberto, só que difícil de reusar.',
+      '"Descrição" é metadado <b>obrigatório</b>; "autoria" é só desejável.'],
+    demos:['estrelasSim','leis'],
+    prova:[
+      {q:'Os dados abertos têm relação com:', o:['Livre acesso e licenças proprietárias','Reuso e direitos reservados','Fonte original e reuso','Licenças proprietárias e fonte original'], a:2, p:'Licenças proprietárias não combinam com dado aberto.'},
+      {q:'Sobre as leis e os princípios de dados abertos, é correto afirmar:', o:['Dado aberto é o dado disponível em formato compreensível por máquina','O dado é aberto mesmo se não puder ser replicado','As leis são oito','Os princípios são três'], a:0, p:'São 3 leis e 8 princípios.'},
+      {q:'Qual é um metadado obrigatório no padrão brasileiro?', o:['Autoria','Referências','Descrição','Etiquetas'], a:2, p:'Título, descrição, catálogo, órgão e categorias.'},
+      {q:'Que padrão aberto está virando modelo para integração de dados na web?', o:['ODS','RDF','CSV','JSON'], a:3, p:'O mais usado na integração de dados na web.'},
+      {q:'A fonte de dados abertos do Banco Mundial permite:', o:['Busca só por países','Download em um único formato','Combinações com outras fontes de dados','Apenas listar metadados'], a:2, p:'A API permite combinar ao vivo com outras fontes.'},
+      {q:'Qual fonte permite pesquisa semântica e exploração de relacionamentos dos recursos da Wikipédia?', o:['DBpedia','Kaggle','Data.gov','LODUM'], a:0, p:'A Wikipédia como dados ligados.'},
+      {q:'Sobre o Creative Commons:', o:['É uma declaração privada sobre literatura de pesquisa','É a única licença pública','Protege quem usa ou redistribui a obra de preocupações com violação de direitos autorais','Proíbe a distribuição gratuita'], a:2, p:'Permite compartilhar obras com direitos autorais.'},
+      {q:'O que são dados abertos ligados (Linked Data)?', o:['Tecnologias e boas práticas para publicar e interligar dados estruturados na web','Qualquer site com dados','Dados só em PDF','Bancos relacionais'], a:0, p:'É a 5ª estrela.'},
+      {q:'Um órgão publica uma tabela em CSV, com licença aberta, mas sem URIs. Quantas estrelas ela tem?', o:['1','2','3','5'], a:2, p:'Formato não proprietário = 3 estrelas.'}],
+    videos:['dados abertos o que são','5 estrelas dados abertos Tim Berners-Lee','portal brasileiro de dados abertos dados.gov.br','linked data explicado']
+  },
+  { id:'a3', t:'Dashboards e visualização de dados', pdf:'07347.pdf', min:20,
+    frase:'Um dashboard é o <span class="mark">painel do carro</span> do gestor: poucos indicadores, os certos, sem enfeite, pra <span class="mark">decidir rápido</span>.',
+    img:'analise', leg:'À esquerda, os 3 tipos de análise (Sharda): descrever, prever e prescrever. À direita, o mesmo gráfico antes e depois de tirar a saturação.',
+    conceitos:[
+      {k:'Pra que serve a análise de dados', hot:1, d:'Gerar subsídios para a <b>tomada de decisão</b> e <b>resolver problemas reais</b> da empresa. Sem um problema de negócio por trás, é só número bonito.'},
+      {k:'3 tipos de análise', hot:1, d:'<b>Descritiva</b>: o cenário atual (relatórios, dashboards). <b>Preditiva</b>: possíveis cenários futuros (mineração de dados). <b>Prescritiva</b>: simula caminhos e define ações (modelos e simulações).'},
+      {k:'Linguagens e ferramentas', hot:1, d:'<b>Python</b>: gratuito, fácil de aprender, cheio de fóruns. <b>R</b>: estatística. <b>SQL</b>: consultar bancos. Ferramentas de dashboard: <b>Power BI</b>, Tableau, Excel e Google Data Studio.'},
+      {k:'Conheça o público', hot:1, d:'Antes de qualquer gráfico: <b>quem vai ver</b> e o que essa pessoa precisa decidir. Pra diretoria, o essencial e comparações (este ano × anos anteriores, produtos mais importantes).'},
+      {k:'Eliminar a saturação', hot:1, d:'Saturação é usar <b>elementos demais</b> pra explicar algo. Tirar grade pesada, cores sem motivo e rótulos repetidos deixa <b>em destaque o que importa</b>.'},
+      {k:'O dashboard', hot:1, d:'Ferramenta <b>confiável, integrada e ágil</b> de apoio à decisão, que o gestor consulta quando precisa. Antes de criar: entenda o <b>contexto</b>, os dados mais relevantes e como compará-los.'},
+      {k:'Escolhendo o gráfico', d:'Comparar categorias: barras. Evolução no tempo: linha. Parte do todo: pizza (com poucas fatias). Relação entre duas variáveis: dispersão. Um número-chave: cartão de KPI.'}],
+    gancho:'Painel do carro: velocidade, combustível, temperatura. Ninguém dirige olhando 40 ponteiros. Menos é mais.',
+    pegadinhas:[
+      'Tirar a saturação <b>não</b> é "mostrar só o básico": é destacar o que realmente se quer mostrar.',
+      'O dashboard serve pra <b>decidir</b>, não pra mostrar que a empresa tem tecnologia nem pra consolidar todos os dados possíveis.',
+      'A primeira coisa ao criar um dashboard é <b>entender o contexto</b>, não escolher as cores da moda.'],
+    demos:['tipoAnalise','saturacao','dashOrdem'],
+    prova:[
+      {q:'Qual o melhor argumento para criar um setor de análise de dados na empresa?', o:['Ter mais tecnologia que os concorrentes','A análise gera subsídios para decisões e para resolver problemas reais da empresa','Guardar todos os dados possíveis','Fazer gráficos bonitos'], a:1, p:'Análise alinhada a problemas reais.'},
+      {q:'Qual linguagem é gratuita, intuitiva e com curva de aprendizagem menor para analisar dados?', o:['JavaScript','Python','SQL','Assembly'], a:1, p:'Criada em 1991 e uma das mais usadas do mundo.'},
+      {q:'Os diretores pediram uma apresentação das vendas do semestre comparando com outros anos e destacando os principais produtos. Como prepará-la?', o:['Mostrar todos os dados disponíveis em tabelas','Focar no que o público precisa decidir, com comparações claras e destaque para os principais produtos','Usar o máximo de gráficos diferentes','Ler a planilha inteira'], a:1, p:'Considere o público e o contexto.'},
+      {q:'Por que eliminar os pontos de saturação antes de escolher a visualização?', o:['Para enriquecer com mais elementos','Para inserir só tabelas','Para excluir as cores','Para tirar o desnecessário e destacar o que realmente se quer mostrar'], a:3, p:'Saturação = elementos demais.'},
+      {q:'Qual a vantagem de criar dashboards para uma empresa?', o:['Mostrar que tem recursos tecnológicos','Consolidar todos os dados possíveis com atualizações diárias','Ter uma ferramenta confiável, integrada e ágil para apoiar a tomada de decisão','Substituir os gestores'], a:2, p:'Como o painel do carro para o motorista.'},
+      {q:'O que considerar antes de construir um dashboard?', o:['Entender o contexto, quais dados são mais relevantes e como compará-los','Usar as cores mais populares do mercado','Criar uma grande tabela com tudo','Copiar o dashboard de outra empresa'], a:0, p:'Por isso o analista de negócio deve participar.'},
+      {q:'Uma análise que simula caminhos possíveis para definir as próximas ações é:', o:['Descritiva','Diagnóstica','Preditiva','Prescritiva'], a:3, p:'Descreve → prevê → prescreve.'}],
+    videos:['tipos de análise de dados descritiva preditiva prescritiva','como fazer um bom dashboard boas práticas','storytelling com dados saturação','power bi para iniciantes']
+  },
+  { id:'a4', t:'Governança de dados', pdf:'46785.pdf', min:25,
+    frase:'Governança de dados é tratar dado como <span class="mark">patrimônio da empresa</span>: tem dono, tem regra, tem qualidade medida e <span class="mark">respeita a LGPD</span>.',
+    img:'govDados', leg:'À esquerda, quem define as regras (governança) e quem executa (gestão). À direita, as 6 dimensões que dizem se um dado é bom.',
+    conceitos:[
+      {k:'Ciclo de vida dos dados', hot:1, d:'Da criação ao descarte, com iteração contínua. Característica essencial: <b>diversidade nos requisitos</b> (cada tipo de dado tem necessidades diferentes).'},
+      {k:'Gestão × governança', hot:1, d:'<b>Gestão de dados</b>: atividades operacionais e técnicas pra organizar, guardar e acessar os dados (o "como"). <b>Governança de dados</b>: estratégica e de negócio; define políticas, riscos e decisões (o "o quê", o "por quê" e o "quem").'},
+      {k:'Princípios', hot:1, d:'Dados são <b>ativos valiosos</b> da organização. Governança garante qualidade, segurança e uso eficaz. Exemplo real: o <b>GovData</b>, plataforma de análise de dados da administração pública.'},
+      {k:'DAMA-DMBOK', hot:1, d:'Guia de referência da DAMA International (sem fins lucrativos) que <b>padroniza a prática</b> da gestão de dados com conhecimento consolidado por profissionais experientes.'},
+      {k:'Papéis', hot:1, d:'Área estratégica: <b>comitê de curadores</b> (políticas). Negócio: <b>curador de negócio</b> (metadados, qualidade) e <b>curador corporativo</b> (glossário). Técnica: <b>curador técnico</b> (integração) e <b>DPO</b>, o encarregado da LGPD.'},
+      {k:'Estruturas de apoio', d:'<b>Conselho</b> de governança, <b>escritório</b> ou comitê de gestão de dados, ferramentas de governança e alinhamento estratégico. Benefício: dados mais <b>confiáveis</b> e papéis claros. (Ferramenta de BI ajuda, mas não é o essencial.)'},
+      {k:'Metadados', hot:1, d:'Dados sobre os dados: de <b>negócio</b> (o que significa), <b>técnicos</b> (tipo, tamanho, origem) e <b>operacionais</b> (quando carregou). Aumentam a <b>confiança</b> nos dados e reduzem custos.'},
+      {k:'Qualidade de dados', hot:1, d:'Dimensões: <b>completude</b>, <b>precisão</b> (exatidão: bate com a realidade), <b>consistência</b>, <b>atualidade</b>, <b>confiabilidade</b> e <b>usabilidade</b>. Processo: definir padrões → avaliar → monitorar → melhorar.'},
+      {k:'LGPD', hot:1, d:'Protege a liberdade e a privacidade. Direitos do titular: <b>acesso, retificação, exclusão, portabilidade</b> e <b>oposição</b> ao tratamento.'}],
+    gancho:'Governança = o síndico que faz as regras do prédio. Gestão = o zelador que limpa e conserta. E o DPO cuida da LGPD.',
+    pegadinhas:[
+      'Na apostila, uma questão marca como certa "a gestão cuida do o quê e por quê; a governança do como", mas a própria explicação diz o contrário. O certo: <b>governança = estratégia (o quê, por quê, quem)</b>; <b>gestão = operação (como)</b>.',
+      'Hardware de última geração <b>não</b> é o que melhora a qualidade dos dados: repositório central, BI e treinamento sim.',
+      'Contratar consultores externos <b>sem envolver a equipe interna</b> não ajuda a governança.'],
+    demos:['govGestao','qualidade','papeis'],
+    prova:[
+      {q:'Qual é uma característica essencial do ciclo de vida dos dados?', o:['Os dados não mudam','Evolução linear','Diversidade nos requisitos','Eliminação permanente de todos os dados'], a:2, p:'Cada tipo de dado tem requisitos distintos.'},
+      {q:'Qual é um exemplo concreto de governança de dados na prática?', o:['Implantar um sistema de gestão de projetos','Uma plataforma de análise de dados da administração pública (GovData)','Comprar computadores novos','Trocar o e-mail da empresa'], a:1, p:'Transparência e uso eficiente das informações públicas.'},
+      {q:'Qual é a responsabilidade do encarregado de proteção de dados (DPO)?', o:['Definir metadados','Projetar a integração dos sistemas','Disseminar a cultura de proteção de dados e garantir a conformidade com a LGPD','Vender os dados'], a:2, p:'Também recebe reclamações dos titulares.'},
+      {q:'Qual é a principal diferença entre gestão e governança de dados?', o:['A gestão é estratégica e a governança é operacional','A gestão cuida das atividades operacionais e técnicas; a governança define políticas, riscos e decisões estratégicas','São a mesma coisa','A governança só cuida da limpeza dos dados'], a:1, p:'Atenção: o gabarito do PDF da Estácio marca uma alternativa que inverte isso, contrariando a própria explicação da apostila.'},
+      {q:'Sobre o DAMA-DMBOK, é correto afirmar:', o:['É só para iniciantes','Padroniza a prática da gestão de dados com conhecimentos consolidados e boas práticas','Só trata de arquitetura de dados','É de uma empresa com fins lucrativos'], a:1, p:'Manual de referência da área.'},
+      {q:'Os princípios da governança de dados tratam os dados como:', o:['Recursos dispensáveis','Ativos valiosos da organização','Problema da TI','Custo a cortar'], a:1, p:'Recursos estratégicos que geram valor.'},
+      {q:'Qual é um benefício das estruturas de apoio à governança de dados?', o:['Criar produtos inovadores','Melhorar a qualidade e a confiabilidade dos dados','Eliminar a TI','Dispensar políticas'], a:1, p:'Papéis claros e comunicação melhor.'},
+      {q:'Qual é um dos principais benefícios dos metadados?', o:['Aumentar a complexidade','Reduzir a eficiência','Melhorar a confiança nos dados','Restringir o acesso'], a:2, p:'Dão contexto e consistência.'},
+      {q:'Qual é uma dimensão importante da qualidade dos dados?', o:['Exatidão (precisão)','Popularidade dos dados','Complexidade técnica','Adequação às normas fiscais'], a:0, p:'O dado precisa bater com a realidade.'},
+      {q:'Qual é um direito do titular de dados pessoais pela LGPD?', o:['Explorar comercialmente os dados','Tratamento indiscriminado de dados sensíveis','Acesso, retificação, exclusão, portabilidade e oposição','Nenhum'], a:2, p:'Mais controle e transparência para o titular.'}],
+    videos:['governança de dados o que é','DAMA DMBOK explicado','qualidade de dados dimensões','metadados o que são exemplos']
+  }]},
 { id:'d8', n:8, sem:2, cor:'g', status:'breve', nome:'Direito Cibernético, LGPD e Ética', curto:'Direito, LGPD e Ética',
   resumo:'As leis do mundo digital: Marco Civil, LGPD, crimes cibernéticos, compliance, contratos digitais e fake news.',
   aulas:[{t:'Fundamentos do direito cibernético', s:'Constituição, Marco Civil da Internet e LGPD'},{t:'Direito cibernético privado', s:'Propriedade intelectual, contratos, consumidor e trabalho'},{t:'Direito penal cibernético', s:'Compliance, Lei Anticorrupção e lavagem de dinheiro'},{t:'Política e direito cibernético', s:'Fake news, constitucionalismo e jurisdição digital'}]},
@@ -3216,6 +3333,172 @@ pyCalc: el => {
 bibliotecas: S('Jogo: qual biblioteca?', 'Cada biblioteca do Python tem a sua função.',
   ['NumPy','Pandas','Matplotlib','Seaborn','Plotly','SciPy'],
   [['Arrays numéricos e computação científica (não faz gráfico)',0,'Questão da aula: NumPy não é de gráfico.'],['DataFrames: ler, limpar e agrupar tabelas',1],['plt.hist(vendas_mensais); plt.show()',2],['Gráficos estatísticos bonitos com pouco código, feito em cima do Matplotlib',3],['Gráficos interativos, ótimos no Jupyter',4],['binom.pmf, poisson.pmf e norm.cdf',5]])
+});
+
+/* ============ disciplina 7: governança, preparação e visualização de dados ============ */
+Object.assign(IMG, {
+bigdata: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 250 260" role="img" aria-label="Os 7 Vs do Big Data: volume, velocidade e variedade no centro; veracidade, valor, visualização e variabilidade em volta">
+  <text x="10" y="22" class="t-d" font-size="15">OS 7 Vs DO BIG DATA</text>
+  ${[['Volume',125,74,'var(--hl-y)'],['Velocidade',72,120,'var(--hl-y)'],['Variedade',178,120,'var(--hl-y)']].map(([t,x,y,c],i)=>`<g class="seq d${i}"><circle cx="${x}" cy="${y}" r="38" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--on-hl)">${t}</text></g>`).join('')}
+  ${[['Veracidade',10,176],['Valor',130,176],['Visualização',10,206],['Variabilidade',130,206]].map(([t,x,y],i)=>`<g class="seq d${i+2}"><rect x="${x}" y="${y}" width="112" height="24" rx="5" fill="var(--hl-b)" stroke="var(--ink)"/><text x="${x+56}" y="${y+16}" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--on-hl)">${t}</text></g>`).join('')}
+  <text x="10" y="250" font-size="12" class="t-m">Os 3 de cima são os pilares originais.</text>
+</svg>
+<svg viewBox="0 0 250 260" role="img" aria-label="Dados chegam de várias fontes; o Data Lake guarda tudo cru e o Data Warehouse guarda tudo organizado para relatórios">
+  ${AR('arbd')}
+  <text x="10" y="22" class="t-d" font-size="15">LAGO × ARMAZÉM</text>
+  ${[['tabelas','estruturado','var(--hl-g)'],['JSON, XML','semiestruturado','var(--hl-y)'],['vídeo, e-mail','não estruturado','var(--hl-p)']].map(([t,s,c],i)=>`<rect x="10" y="${36+i*40}" width="92" height="34" rx="5" fill="${c}" stroke="var(--ink)"/><text x="56" y="${51+i*40}" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--on-hl)">${t}</text><text x="56" y="${64+i*40}" text-anchor="middle" font-size="9.5" style="fill:var(--on-hl)">${s}</text>`).join('')}
+  <path class="flow" d="M104 90 H134" stroke="var(--pen)" stroke-width="3" marker-end="url(#arbd)"/>
+  <rect x="138" y="40" width="104" height="64" rx="30" fill="var(--hl-b)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="190" y="66" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--on-hl)">Data Lake</text><text x="190" y="82" text-anchor="middle" font-size="10.5" style="fill:var(--on-hl)">tudo cru</text>
+  <rect x="138" y="120" width="104" height="48" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="190" y="140" text-anchor="middle" font-size="12" font-weight="800">Data Warehouse</text><text x="190" y="156" text-anchor="middle" font-size="10.5" class="t-m">limpo, por assunto</text>
+  <path d="M190 104 V118" stroke="var(--ink)" stroke-width="2" marker-end="url(#arbd)"/>
+  <text x="10" y="196" font-size="12" font-weight="800">Hadoop: HDFS guarda, MapReduce</text>
+  <text x="10" y="212" font-size="12" font-weight="800">divide o trabalho entre máquinas.</text>
+  <text x="10" y="236" font-size="12" class="t-m">NoSQL: esquema flexível (documento,</text>
+  <text x="10" y="252" font-size="12" class="t-m">chave-valor, coluna, grafo).</text>
+</svg></div>`,
+
+estrelas: () => {
+  const N = [['PDF','na web, licença aberta'],['XLS','estruturado, legível por máquina'],['CSV','formato não proprietário'],['URI','cada coisa tem um endereço'],['LOD','ligado a outros dados']];
+  return `<div class="fig-panels">
+<svg viewBox="0 0 330 250" role="img" aria-label="As 5 estrelas dos dados abertos de Tim Berners-Lee, em escada: PDF, planilha, CSV, URI e dados ligados">
+  <text x="10" y="22" class="t-d" font-size="15">AS 5 ESTRELAS (TIM BERNERS-LEE)</text>
+  ${N.map(([f,t],i)=>`<g class="seq d${i}"><rect x="${10+i*62}" y="${190-i*30}" width="58" height="${30+i*30}" fill="${['var(--hl-p)','var(--hl-y)','var(--hl-g)','var(--hl-b)','var(--hl-b)'][i]}" stroke="var(--ink)"/>
+  <text x="${39+i*62}" y="${210-i*30}" text-anchor="middle" font-size="12.5" font-weight="800" style="fill:var(--on-hl)">${f}</text>
+  <text x="${39+i*62}" y="${182-i*30}" text-anchor="middle" font-size="12" style="fill:var(--warn,#e0a800)">${'★'.repeat(i+1)}</text></g>`).join('')}
+  <text x="10" y="242" font-size="11.5" class="t-m">Cada degrau soma uma exigência ao de baixo.</text>
+</svg>
+<svg viewBox="0 0 250 250" role="img" aria-label="As 3 leis de David Eaves para dados abertos">
+  <text x="10" y="22" class="t-d" font-size="15">AS 3 LEIS (DAVID EAVES)</text>
+  ${[['Se não dá pra achar e','indexar na web, não existe.'],['Se não é legível por','máquina, não dá pra reusar.'],['Se a lei não deixa','copiar, não é útil.']].map(([a,b],i)=>`<g class="seq d${i+1}"><circle cx="24" cy="${58+i*58}" r="14" fill="var(--hl-y)" stroke="var(--ink)"/><text x="24" y="${63+i*58}" text-anchor="middle" font-size="14" font-weight="800" style="fill:var(--on-hl)">${i+1}</text>
+  <text x="46" y="${54+i*58}" font-size="12.5" font-weight="800">${a}</text><text x="46" y="${70+i*58}" font-size="12.5" font-weight="800">${b}</text></g>`).join('')}
+  <text x="10" y="222" font-size="12" class="t-m">E 8 princípios: completos, primários,</text>
+  <text x="10" y="238" font-size="12" class="t-m">atuais, acessíveis, licença livre…</text>
+</svg></div>`;
+},
+
+analise: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="Os 3 tipos de análise em escada: descritiva (o que aconteceu), preditiva (o que vai acontecer) e prescritiva (o que fazer)">
+  <text x="10" y="22" class="t-d" font-size="15">3 TIPOS DE ANÁLISE</text>
+  ${[['Descritiva','o que está','acontecendo?','relatórios e dashboards','var(--hl-y)'],['Preditiva','o que vai','acontecer?','mineração de dados','var(--hl-b)'],['Prescritiva','o que','devo fazer?','modelos e simulações','var(--hl-g)']].map(([t,a,b,c,f],i)=>`<g class="seq d${i+1}"><rect x="${10+i*82}" y="${150-i*45}" width="78" height="${60+i*45}" rx="4" fill="${f}" stroke="var(--ink)"/>
+  <text x="${49+i*82}" y="${168-i*45}" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--on-hl)">${t}</text>
+  <text x="${49+i*82}" y="${184-i*45}" text-anchor="middle" font-size="10.5" style="fill:var(--on-hl)">${a}</text><text x="${49+i*82}" y="${197-i*45}" text-anchor="middle" font-size="10.5" style="fill:var(--on-hl)">${b}</text></g>`).join('')}
+  <text x="10" y="232" font-size="11.5" class="t-m">Quanto mais alto, mais valor (e mais difícil).</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="O mesmo gráfico antes, cheio de enfeites, e depois, limpo e com o destaque no que importa">
+  <text x="10" y="22" class="t-d" font-size="15">TIRE A SATURAÇÃO</text>
+  <text x="10" y="44" font-size="12" font-weight="800" style="fill:var(--bad)">antes</text>
+  <rect x="10" y="50" width="112" height="100" fill="var(--paper)" stroke="var(--ink-2)"/>
+  ${[0,1,2,3,4].map(i=>`<line x1="10" x2="122" y1="${60+i*20}" y2="${60+i*20}" stroke="var(--ink-2)" stroke-dasharray="2 2"/>`).join('')}
+  ${[40,62,30,75,50].map((h,i)=>`<rect x="${16+i*21}" y="${148-h}" width="16" height="${h}" fill="${['var(--hl-p)','var(--hl-y)','var(--hl-g)','var(--hl-b)','var(--bad)'][i]}" stroke="var(--ink)"/>`).join('')}
+  <text x="138" y="44" font-size="12" font-weight="800" style="fill:var(--ok)">depois</text>
+  <path d="M138 150 H250" stroke="var(--ink-2)"/>
+  ${[40,62,30,75,50].map((h,i)=>`<rect class="${i===3?'pulse':''}" x="${142+i*21}" y="${148-h}" width="16" height="${h}" fill="${i===3?'var(--hl-y)':'var(--line)'}"/>`).join('')}
+  <text x="205" y="66" text-anchor="middle" font-size="11" font-weight="800">abril: recorde</text>
+  <text x="10" y="180" font-size="12" font-weight="800">Um dashboard é o painel do carro:</text>
+  <text x="10" y="198" font-size="12" font-weight="800">poucos indicadores, os certos.</text>
+  <text x="10" y="222" font-size="11.5" class="t-m">Conheça o público e o contexto antes</text>
+  <text x="10" y="238" font-size="11.5" class="t-m">de escolher qualquer gráfico.</text>
+</svg></div>`,
+
+govDados: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 250 260" role="img" aria-label="Governança de dados define as regras e a gestão de dados executa no dia a dia">
+  <text x="10" y="22" class="t-d" font-size="15">GOVERNANÇA × GESTÃO</text>
+  ${box(10, 36, 230, 62, 'var(--hl-p)', 'Governança de dados', 'o quê, por quê e quem: políticas', 'seq d1')}
+  <path class="flow" d="M80 98 V120" stroke="var(--pen)" stroke-width="3"/><path class="flow" d="M170 120 V98" stroke="var(--pen)" stroke-width="3"/>
+  <text x="88" y="114" font-size="10.5" class="t-m">direciona</text><text x="176" y="114" font-size="10.5" class="t-m">reporta</text>
+  ${box(10, 122, 230, 62, 'var(--hl-b)', 'Gestão de dados', 'como: guardar, integrar, limpar', 'seq d2')}
+  <text x="10" y="210" font-size="12" font-weight="800">DAMA-DMBOK: o guia de referência</text>
+  <text x="10" y="228" font-size="12" class="t-m">Dados são ATIVOS da empresa,</text>
+  <text x="10" y="244" font-size="12" class="t-m">com dono, regra e qualidade medida.</text>
+</svg>
+<svg viewBox="0 0 250 260" role="img" aria-label="As dimensões da qualidade de dados: completude, precisão, consistência, atualidade, confiabilidade e usabilidade">
+  <text x="10" y="22" class="t-d" font-size="15">QUALIDADE: 6 DIMENSÕES</text>
+  ${[['Completude','nada faltando'],['Precisão','bate com a realidade'],['Consistência','igual em todo sistema'],['Atualidade','dado do dia'],['Confiabilidade','seguro pra usar'],['Usabilidade','fácil de achar e entender']].map(([t,s],i)=>`<g class="seq d${i%5}"><rect x="10" y="${34+i*34}" width="230" height="28" rx="5" fill="${i%2?'var(--hl-g)':'var(--hl-y)'}" stroke="var(--ink)"/>
+  <text x="18" y="${53+i*34}" font-size="12.5" font-weight="800" style="fill:var(--on-hl)">${t}</text><text x="232" y="${53+i*34}" text-anchor="end" font-size="11" style="fill:var(--on-hl)">${s}</text></g>`).join('')}
+  <text x="10" y="252" font-size="11" class="t-m">Padrão → avaliar → monitorar → melhorar.</text>
+</svg></div>`
+});
+
+Object.assign(DEMOS, {
+vs: S('Jogo: qual V do Big Data?', 'Os 3 pilares (volume, velocidade, variedade) e os outros Vs.',
+  ['Volume','Velocidade','Variedade','Veracidade','Valor'],
+  [['Petabytes de fotos guardados todo dia',0],['Detectar uma fraude no cartão em milissegundos',1,'Processar rápido, enquanto o dado chega.'],['Misturar tabela de vendas, áudio de atendimento e posts',2],['Desconfiar de um sensor que manda temperatura de 900 °C',3,'Os dados precisam ser verdadeiros e confiáveis.'],['Os dados viraram uma decisão que aumentou as vendas',4],['Processamento ágil para gerar as informações necessárias',1,'Questão da aula: velocidade não é só a chegada dos dados.']]),
+
+estrutura: S('Jogo: estruturado, semi ou não estruturado?', 'Quanto de "forma" o dado tem?',
+  ['Estruturado','Semiestruturado','Não estruturado'],
+  [['Tabela de cadastro de CPF',0],['Um arquivo JSON vindo de uma API',1],['Vídeo do YouTube',2],['XML de nota fiscal eletrônica',1],['Texto livre de um e-mail',2],['Planilha de estoque com colunas fixas',0]]),
+
+lake: S('Jogo: Data Lake, Data Warehouse ou NoSQL?', 'Onde guardar isso?',
+  ['Data Lake','Data Warehouse','NoSQL'],
+  [['Jogar tudo cru, de qualquer tipo, pra analisar depois',0],['Dados limpos e organizados por assunto pra relatórios de vendas',1],['Banco com esquema flexível pra um app (MongoDB, DynamoDB)',2,'NoSQL usa vários modelos: documento, grafo, chave-valor.'],['Armazenamento massivo com processamento pra achar correlações',0,'Questão da aula: definição de Data Lake.'],['Histórico consolidado de 10 anos pro BI da diretoria',1]]),
+
+estrelasSim: el => {
+  const R = [['Está na web com licença aberta (mesmo um PDF)', '★ Disponível'], ['É estruturado e legível por máquina (ex.: planilha .xls)', '★★ Estruturado'], ['Usa formato não proprietário (ex.: CSV)', '★★★ Formato aberto'], ['Usa URIs para identificar cada coisa', '★★★★ Endereçável'], ['Está ligado a outros dados (Linked Data)', '★★★★★ Dados ligados']];
+  el.innerHTML = `<h3>Simulador: quantas estrelas tem o seu dado?</h3>
+  <p class="ins">Marque o que a publicação cumpre. As estrelas são uma escada: só sobe um degrau quem cumpriu os de baixo.</p>
+  <div style="display:grid;gap:6px">${R.map(([t], i) => `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-e="${i}"> ${t}</label>`).join('')}</div>
+  <div class="game-item es-out" style="margin-top:10px"></div>`;
+  function run() {
+    const c = $$('[data-e]', el).map(x => x.checked); let n = 0; while (n < 5 && c[n]) n++;
+    const pula = c.findIndex((v, i) => v && i > n);
+    $('.es-out', el).innerHTML = n ? `<span style="font-size:26px;color:#e0a800">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span><br>${R[n - 1][1]}${pula > -1 ? `<br><small>Você marcou o degrau ${pula + 1}, mas falta o ${n + 1}: não conta.</small>` : ''}` : 'Nenhuma estrela: sem licença aberta na web, o dado não é aberto.';
+  }
+  el.addEventListener('change', run); run();
+},
+
+leis: S('Jogo: aberto ou não? Por quê?', 'Use as 3 leis e os 8 princípios dos dados abertos.',
+  ['É aberto','Não: não dá pra achar','Não: máquina não lê','Não: a licença proíbe'],
+  [['Planilha CSV no portal dados.gov.br com licença Creative Commons',0],['Relatório só em foto escaneada, num site com licença livre',2,'Imagem de tabela não é processável por máquina.'],['Base ótima, mas escondida numa intranet sem link',1,'Se não pode ser encontrado e indexado na web, não existe.'],['JSON público com "proibida a reprodução"',3],['API do Banco Mundial que combina dados com outras fontes',0]]),
+
+tipoAnalise: S('Jogo: descritiva, preditiva ou prescritiva?', 'O que a análise responde?',
+  ['Descritiva','Preditiva','Prescritiva'],
+  [['Dashboard com as vendas do mês por loja',0],['Estimar quantos clientes vão cancelar no próximo trimestre',1],['Simular cenários e recomendar o preço ideal de cada produto',2],['Relatório de quantos chamados o suporte atendeu ontem',0],['Prever a demanda de sorvete pela previsão do tempo',1],['Indicar a melhor rota pra cada entregador amanhã',2,'Prescreve uma ação.']]),
+
+saturacao: el => {
+  const T = [['grade', 'Linhas de grade'], ['cores', 'Uma cor diferente por barra'], ['rotulos', 'Valor em cima de todas as barras'], ['borda', 'Moldura grossa em volta'], ['destaque', 'Destacar só o mês que importa']];
+  el.innerHTML = `<h3>Simulador: limpe o gráfico</h3>
+  <p class="ins">Eliminar a saturação é tirar o que não ajuda a decidir. Ligue e desligue os enfeites e veja quando o recado (abril foi recorde) fica mais claro.</p>
+  <div class="chips">${T.map(([k, t], i) => `<button class="cbtn${i < 4 ? ' sel' : ''}" type="button" data-k="${k}">${t}</button>`).join('')}</div>
+  <div class="sa-g"></div><p class="fb sa-fb" aria-live="polite"></p>`;
+  const on = { grade: 1, cores: 1, rotulos: 1, borda: 1, destaque: 0 }, V = [40, 55, 48, 92, 60, 52], M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun'];
+  function run() {
+    const C = ['var(--hl-p)', 'var(--hl-y)', 'var(--hl-g)', 'var(--hl-b)', 'var(--bad)', 'var(--pen)'];
+    $('.sa-g', el).innerHTML = `<svg viewBox="0 0 320 170" style="width:100%;max-width:520px" role="img" aria-label="Gráfico de vendas por mês">
+      ${on.borda ? '<rect x="2" y="2" width="316" height="166" fill="none" stroke="var(--ink)" stroke-width="5"/>' : ''}
+      ${on.grade ? [0, 1, 2, 3, 4].map(i => `<line x1="20" x2="310" y1="${30 + i * 25}" y2="${30 + i * 25}" stroke="var(--ink-2)" stroke-dasharray="3 3"/>`).join('') : ''}
+      <path d="M20 140 H310" stroke="var(--ink-2)"/>
+      ${V.map((v, i) => { const dest = on.destaque && i === 3, cor = on.destaque ? (dest ? 'var(--hl-y)' : 'var(--line)') : on.cores ? C[i] : 'var(--hl-b)';
+        return `<rect x="${30 + i * 47}" y="${140 - v}" width="34" height="${v}" fill="${cor}" stroke="${on.cores && !on.destaque ? 'var(--ink)' : 'none'}"/><text x="${47 + i * 47}" y="156" text-anchor="middle" font-size="11" class="t-m">${M[i]}</text>${on.rotulos || dest ? `<text x="${47 + i * 47}" y="${134 - v}" text-anchor="middle" font-size="11" font-weight="800">${v}${dest ? ' ← recorde' : ''}</text>` : ''}`; }).join('')}
+    </svg>`;
+    const lixo = ['grade', 'cores', 'rotulos', 'borda'].filter(k => on[k]).length;
+    $$('[data-k]', el).forEach(b => b.classList.toggle('sel', !!on[b.dataset.k]));
+    const fb = $('.sa-fb', el); fb.className = 'fb sa-fb ' + (!lixo && on.destaque ? 'ok' : '');
+    fb.innerHTML = !lixo && on.destaque ? '<b>Agora sim!</b> Sem saturação, o olho vai direto pra abril.' : `Ainda há ${lixo} enfeite(s) competindo pela atenção${on.destaque ? '' : ', e nada está destacado'}.`;
+  }
+  el.addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.k; if (k) { on[k] = on[k] ? 0 : 1; run(); } });
+  run();
+},
+
+dashOrdem: el => ordem(el, { titulo: 'Jogo: monte o dashboard na ordem', ins: 'Do problema até o painel no ar. Toque no que vem primeiro.',
+  passos: ['Entender o contexto e quem vai usar', 'Definir as perguntas e os indicadores (KPIs)', 'Coletar e preparar os dados', 'Escolher o gráfico certo pra cada indicador', 'Montar o layout sem saturação', 'Validar com os usuários', 'Atualizar e acompanhar'] }),
+
+govGestao: S('Jogo: governança ou gestão de dados?', 'Quem define a regra ou quem executa?',
+  ['Governança','Gestão'],
+  [['Criar a política de quem pode acessar dados de clientes',0],['Fazer o backup do banco toda noite',1],['Montar o conselho de governança de dados',0],['Limpar registros duplicados no CRM',1],['Decidir quais dados são ativos estratégicos e quem é o dono de cada um',0],['Integrar o sistema de vendas com o de estoque',1]]),
+
+qualidade: S('Jogo: qual dimensão da qualidade falhou?', 'As 6 dimensões da aula.',
+  ['Completude','Precisão','Consistência','Atualidade','Confiabilidade','Usabilidade'],
+  [['Metade dos clientes está sem e-mail cadastrado',0],['O endereço no sistema não é onde o cliente mora',1,'Precisão (exatidão): o dado não bate com a realidade.'],['O CPF aparece de um jeito no CRM e de outro no financeiro',2],['O estoque mostrado é de três meses atrás',3],['Qualquer pessoa consegue alterar a base sem registro',4],['Ninguém entende o que significa a coluna "cod_x7"',5,'Faltam metadados que expliquem o dado.']]),
+
+papeis: S('Jogo: qual papel na governança de dados?', 'Os papéis da aula, por área.',
+  ['Comitê de curadores','Curador de negócio','Curador corporativo','DPO (encarregado)','Curador técnico'],
+  [['Define políticas e toma decisões estratégicas sobre os dados',0],['Representa a área de negócio: define metadados e aponta problemas de qualidade',1],['Gestor com poder de decisão que mantém o glossário de termos de negócio',2],['Recebe reclamações dos titulares e fala com a ANPD (LGPD)',3],['Projeta a integração dos dados e domina as ferramentas de extração',4]])
 });
 
 /* ============ quiz ============ */
