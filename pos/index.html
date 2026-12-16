@@ -1121,9 +1121,219 @@ const DISC = [
       {q:'Quantos processos tem o COBIT 5 no total?', o:['34','37 (5 de governança + 32 de gestão)','4','7'], a:1, p:'34 era o COBIT 4.1, da aula anterior. Pegadinha clássica.'}],
     videos:['COBIT 5 explicado EDM APO BAI DSS MEA','ISO 38500 governança de TI explicada','TOGAF ADM explicado','BABOK análise de negócios explicado']
   }]},
-{ id:'d5', n:5, sem:1, cor:'y', status:'breve', nome:'Análise de Dados Quantitativos', curto:'Dados Quantitativos',
-  resumo:'Estatística sem medo: média e dispersão, probabilidade, Bayes, distribuições, testes de hipótese e Python.',
-  aulas:[{t:'Análise exploratória', s:'Média, mediana, moda e dispersão'},{t:'Probabilidades', s:'Regras da adição e da multiplicação'},{t:'Probabilidade condicional e independência', s:'Regra de Bayes'},{t:'Variáveis aleatórias discretas', s:'Bernoulli, binomial, geométrica, hipergeométrica, Poisson'},{t:'Intervalos de confiança e testes de hipótese', s:''},{t:'Análise de dados com Pandas', s:'Preparação, manipulação e gráficos'},{t:'Python aplicado à estatística', s:'Gráficos e probabilidade no Python'}]},
+{ id:'d5', n:5, sem:1, cor:'y', status:'pronto', nome:'Análise de Dados Quantitativos', curto:'Dados Quantitativos',
+  resumo:'Estatística sem medo: média e dispersão, probabilidade, Bayes, distribuições, intervalos de confiança, testes de hipótese e tudo isso no Python.',
+  aulas:[
+  { id:'a1', t:'Análise exploratória: posição e dispersão', pdf:'01.pdf', min:25,
+    frase:'Antes de qualquer modelo, <span class="mark">olhe os dados</span>: onde fica o centro (média, mediana, moda) e o quanto eles se <span class="mark">espalham</span> (desvio-padrão).',
+    img:'exploratoria', leg:'À esquerda, os 4 tipos de variável. No meio, por que a média e a mediana se separam quando há cauda. À direita, o boxplot, que resume tudo em 5 números.',
+    conceitos:[
+      {k:'População, amostra, dados brutos e rol', hot:1, d:'<b>População</b>: todos com uma característica em comum. <b>Amostra</b>: uma parte dela. <b>Dados brutos</b>: sem ordem. <b>Rol</b>: os dados brutos em ordem.'},
+      {k:'Tipos de variável', hot:1, d:'<b>Qualitativa</b>: nominal (sem ordem: cor) ou ordinal (com ordem: escolaridade). <b>Quantitativa</b>: discreta (se conta: nº de filhos) ou contínua (se mede: peso).'},
+      {k:'Distribuição de frequência', hot:1, d:'Os dados arrumados em <b>classes</b> com suas frequências: absoluta (Fi), relativa (fi% = Fi ÷ total), acumulada (Fac: vai somando) e o <b>ponto médio</b> da classe (média dos limites).'},
+      {k:'Gráficos', hot:1, d:'<b>Histograma</b>: o gráfico típico das distribuições de frequência (barras coladas). Barras para categorias, linha para séries no tempo, setores para porcentagens e <b>boxplot</b> pra ver quartis e outliers.'},
+      {k:'Média, mediana e moda', hot:1, d:'<b>Média</b>: soma ÷ quantidade. <b>Mediana</b>: o valor do meio do rol. <b>Moda</b>: o que mais se repete. Se multiplicar todos os dados por 2, as três ficam multiplicadas por 2.'},
+      {k:'Assimetria', d:'Com cauda à direita, a média é puxada pra cauda: <b>moda &lt; mediana &lt; média</b>. A mediana é <b>robusta</b>: um valor gigante quase não mexe nela.'},
+      {k:'Quartis e boxplot', hot:1, d:'<b>Q1</b> deixa 25% dos dados abaixo, <b>Q2</b> é a mediana e <b>Q3</b> deixa 75% abaixo. O boxplot mostra mínimo, Q1, mediana, Q3, máximo e os pontos fora da curva.'},
+      {k:'Dispersão', hot:1, d:'<b>Amplitude</b> = maior − menor. <b>Variância</b>: média dos desvios ao quadrado (unidade ao quadrado). <b>Desvio-padrão</b>: raiz da variância, na <b>mesma unidade</b> dos dados.'},
+      {k:'Coeficiente de variação', hot:1, d:'<b>CV = desvio-padrão ÷ média</b>, em %. Serve pra comparar dispersões de grupos diferentes. Até 15%: baixa; 15 a 30%: moderada; acima de 30%: <b>alta</b>.'}],
+    gancho:'Centro: média (sensível), mediana (o meio, robusta), moda (a mais popular). Espalhamento: desvio-padrão. Comparar grupos: CV.',
+    pegadinhas:[
+      'Distribuição de frequência é o arranjo em <b>classes</b> com frequências, não "dados em ordem decrescente" (isso nem é rol, que é crescente).',
+      'Quem tem a mesma unidade dos dados é o <b>desvio-padrão</b>, não a variância.',
+      'Histograma ≠ gráfico de barras comum: no histograma as barras ficam <b>coladas</b>, porque as classes são contínuas.'],
+    demos:['tiposVar','medidas','grafico'],
+    prova:[
+      {q:'Dados sobre o peso de navios são uma variável:', o:['Quantitativa discreta','Quantitativa contínua','Qualitativa nominal','Qualitativa ordinal'], a:1, p:'Peso se mede e pode ter qualquer valor real.'},
+      {q:'Qual destas afirmações é FALSA?', o:['Amostra é uma porção da população','Rol é um conjunto de dados brutos ordenados','Dados brutos não têm ordem aparente','Distribuição de frequência é o arranjo dos dados em ordem decrescente'], a:3, p:'É o arranjo em classes com suas frequências.'},
+      {q:'Classes 0–10, 10–20, 20–40 e 40–80 com Fi 280, 320, 180 e 220. Qual o ponto médio da 3ª classe?', o:['20','25','30','40'], a:2, p:'(20 + 40) ÷ 2 = 30.'},
+      {q:'Na mesma distribuição, qual a frequência acumulada da 3ª classe?', o:['280','600','780','1000'], a:2, p:'280 + 320 + 180.'},
+      {q:'Qual o gráfico típico das distribuições de frequência?', o:['Setores','Linha','Histograma','Dispersão'], a:2, p:'Barras justapostas com as classes no eixo horizontal.'},
+      {q:'Vendas do dia (rol de 25 valores, de 5 a 90). A média é 38, a mediana 25 e a moda 25. Por que a média é maior que a mediana?', o:['Porque há valores altos puxando a média (cauda à direita)','Porque a moda é 25','Porque a amostra é pequena','Porque a mediana está errada'], a:0, p:'A média sente os valores extremos; a mediana, não.'},
+      {q:'Os dados de uma planilha foram multiplicados por 2 sem querer. O que acontece?', o:['Só a média dobra','Média, mediana e moda ficam multiplicadas por 2','Nada muda','Só a moda dobra'], a:1, p:'Todos os valores dobram, então o centro dobra.'},
+      {q:'Nas vendas do dia, o desvio-padrão é cerca de R$ 26. Isso significa:', o:['A dispersão dos valores em torno da média é de aproximadamente R$ 26','A média é R$ 26','A variância é R$ 26','Metade das vendas é de R$ 26'], a:0, p:'Mesma unidade dos dados: reais.'},
+      {q:'Um CV de 31% indica:', o:['Baixa dispersão','Dispersão moderada','Alta dispersão','Que não dá pra medir'], a:2, p:'Acima de 30% é alta.'}],
+    videos:['média mediana e moda explicação simples','desvio padrão explicado de forma simples','boxplot como ler quartis','histograma distribuição de frequência']
+  },
+  { id:'a2', t:'Probabilidades: regras da adição e do produto', pdf:'02.pdf', min:25,
+    frase:'Probabilidade é <span class="mark">casos favoráveis ÷ casos possíveis</span>. "Ou" pede <span class="mark">soma</span>, "e" pede <span class="mark">multiplicação</span>, e "pelo menos um" é 1 menos "nenhum".',
+    img:'probab', leg:'À esquerda, a regra da adição: some A e B e tire a interseção, que senão seria contada duas vezes. À direita, a definição clássica e as três regras de bolso.',
+    conceitos:[
+      {k:'Experimento, espaço amostral e evento', hot:1, d:'<b>Experimento aleatório</b>: não dá pra prever o resultado (jogar um dado). <b>Espaço amostral (S)</b>: todos os resultados possíveis {1,…,6}. <b>Evento</b>: um pedaço de S ("sair par").'},
+      {k:'Probabilidade clássica e frequentista', hot:1, d:'<b>Clássica</b>: P(A) = n(A) ÷ n(S), quando todos os resultados têm a mesma chance. <b>Frequentista</b>: a proporção de vezes que A acontece quando o experimento se repete muitas vezes.'},
+      {k:'Axiomas', d:'0 ≤ P(A) ≤ 1; P(S) = 1; se A e B não se cruzam, P(A∪B) = P(A) + P(B).'},
+      {k:'Mutuamente excludentes', hot:1, d:'Não acontecem juntos (A∩B = ∅). Aí a regra da adição vira soma simples: P(A∪B) = 1/3 + 1/2 = 5/6.'},
+      {k:'Regra da adição geral', hot:1, d:'<b>P(A∪B) = P(A) + P(B) − P(A∩B)</b>. Exemplo: mulher OU prefere a marca A.'},
+      {k:'Complementar', hot:1, d:'<b>P(Ā) = 1 − P(A)</b>. Atalho para "pelo menos um": 1 − P(nenhum).'},
+      {k:'Regra do produto e independência', hot:1, d:'Eventos <b>independentes</b>: P(A∩B) = P(A)·P(B). Ex.: o físico (3/4) e o engenheiro (5/7) resolvem sozinhos; P(ninguém resolver) = 1/4 · 2/7, então P(resolvida) = 13/14.'},
+      {k:'Partição', d:'Eventos que não se sobrepõem, cobrem todo o espaço amostral e nenhum é vazio, como fatias de uma pizza.'},
+      {k:'Contagem', d:'Quando o espaço é grande, use <b>combinação</b> C(n,k) = n! ÷ (k!(n−k)!). Ex.: comissão de 3 engenheiros (de 20) e 2 matemáticos (de 10) entre 30: C(20,3)·C(10,2) ÷ C(30,5) ≈ 0,36.'},
+      {k:'Diagrama de árvore', d:'Desenha cada etapa e multiplica pelos galhos. Jogar moeda até 3 caras seguidas e terminar no 3º lance: (1/2)³ = 1/8.'}],
+    gancho:'"OU" soma (e tira a interseção). "E" multiplica (se forem independentes). "PELO MENOS UM" = 1 − nenhum.',
+    pegadinhas:[
+      '<b>Excludentes</b> (não acontecem juntos) é diferente de <b>independentes</b> (um não muda a chance do outro). Excludentes com chance positiva são sempre <b>dependentes</b>.',
+      'Na adição geral, não esqueça de <b>subtrair a interseção</b>.',
+      '"Divisível por 7 entre 1 e 100" são 14 números: 14/100 = 7/50, não 1/7.'],
+    demos:['dadosSim','regras'],
+    prova:[
+      {q:'P(A) = 1/3 e P(B) = 1/2, e A e B são mutuamente excludentes. Qual é P(A∪B)?', o:['1/6','1/2','3/4','5/6'], a:3, p:'Sem interseção: 1/3 + 1/2 = 5/6.'},
+      {q:'O pai é AA e a mãe é Aa. Qual a probabilidade de o filho ser AA?', o:['1/3','1/2','2/3','3/4'], a:1, p:'Combinações: AA, Aa, AA, Aa → 2 de 4.'},
+      {q:'Um casal quer 3 filhos: 1 menino e 2 meninas. Qual a probabilidade?', o:['3/8','1/2','5/8','7/8'], a:0, p:'MFF, FMF, FFM: 3 de 8 possibilidades.'},
+      {q:'Um número de 1 a 100 é sorteado. Qual a probabilidade de ser divisível por 7?', o:['1/7','3/20','7/50','1/4'], a:2, p:'São 14 números: 14/100.'},
+      {q:'E de ser primo?', o:['6/25','1/4','3/5','3/4'], a:1, p:'Há 25 primos entre 1 e 100.'},
+      {q:'Em lotes de 100 camisas, 5 têm defeito no tamanho e 7 no fio (nenhuma tem os dois). Qual a chance de uma camisa ter defeito?', o:['1/20','7/100','3/25','8/25'], a:2, p:'Disjuntos: 12/100.'},
+      {q:'De 100 funcionários, 30 têm menos de 80 kg e menos de 1,70 m. Qual a probabilidade de sortear um deles?', o:['1/10','1/5','3/10','1/2'], a:2, p:'30/100.'},
+      {q:'O físico resolve com 3/4 e o engenheiro com 5/7, de forma independente. Qual a chance de a questão ser resolvida?', o:['9/14','11/14','13/14','1/7'], a:2, p:'1 − (1/4)(2/7) = 1 − 1/14.'},
+      {q:'Lançando uma moeda até sair 3 caras seguidas, qual a chance de o jogo terminar no 3º lance?', o:['1/8','1/4','1/2','7/8'], a:0, p:'Cara, cara, cara: (1/2)³.'}],
+    videos:['probabilidade básica explicada','regra da adição probabilidade','eventos independentes e mutuamente exclusivos diferença','diagrama de árvore probabilidade']
+  },
+  { id:'a3', t:'Probabilidade condicional, independência e Bayes', pdf:'03.pdf', min:25,
+    frase:'Condicional é <span class="mark">recalcular sabendo de uma pista</span>: o universo encolhe pro que já aconteceu. Bayes faz o caminho de volta: <span class="mark">do efeito pra causa</span>.',
+    img:'bayes', leg:'A árvore do exemplo das fábricas: multiplique ao longo dos galhos, some os ramos de "defeito" (probabilidade total) e divida o ramo da fábrica A por essa soma.',
+    conceitos:[
+      {k:'Probabilidade condicional', hot:1, d:'<b>P(A|B) = P(A∩B) ÷ P(B)</b>: a chance de A sabendo que B aconteceu. Toda condicional também é uma probabilidade: vale tudo dos axiomas.'},
+      {k:'Lendo tabelas', hot:1, d:'Numa tabela de dupla entrada, a condição diz <b>qual linha ou coluna vira o total</b>. Ex.: homem dado pré-pago = 15 ÷ 32 (32 é o total do pré-pago).'},
+      {k:'Regra do produto', hot:1, d:'P(A∩B) = P(B)·P(A|B). Sem reposição, a segunda retirada depende da primeira: 2 peças defeituosas de 10 (3 ruins) = 3/10 · 2/9 = 1/15.'},
+      {k:'Independência', hot:1, d:'A e B são independentes quando <b>P(A∩B) = P(A)·P(B)</b>, ou seja, P(A|B) = P(A). Se A e B são independentes, os complementares também são.'},
+      {k:'Teorema da probabilidade total', hot:1, d:'Se as causas formam uma partição, <b>P(D) = Σ P(causa)·P(D|causa)</b>. Ex.: P(defeito) = 1/3·0,05 + 2/3·0,08 = 0,07.'},
+      {k:'Teorema de Bayes', hot:1, d:'<b>P(causa|efeito) = P(causa)·P(efeito|causa) ÷ P(efeito)</b>. Fábrica A dado defeito = 5/21. Use Bayes quando conhece as chances "da causa pro efeito" e quer o contrário.'},
+      {k:'Exemplo do notebook', d:'Classe A compra com 3/4, B com 1/5, C com 1/20; a marca Y é escolhida por 1/10, 3/5 e 3/10. Vendeu um Y: P(classe B) = 0,12 ÷ 0,21 = <b>4/7</b>.'},
+      {k:'Na IA', d:'Bayes é a base do classificador <b>Naive Bayes</b> (filtro de spam) e do raciocínio "atualizar a crença quando chega uma evidência nova".'}],
+    gancho:'Condicional = a pista encolhe o universo. Bayes = árvore: multiplica nos galhos, soma os que interessam, divide.',
+    pegadinhas:[
+      'P(A|B) <b>não</b> é P(B|A). Chance de positivo dado doente ≠ chance de doente dado positivo.',
+      'Para saber "mulher <b>dado que</b> está desempregada", divida pelo total de desempregados, não pelo total de mulheres.',
+      'Quando a doença é rara, mesmo um teste bom gera <b>muitos falsos positivos</b>. Teste no simulador.'],
+    demos:['bayesSim','independe'],
+    prova:[
+      {q:'Numa cidade, 60% são mulheres (20% delas desempregadas) e 40% homens (10% desempregados). Qual a probabilidade de uma pessoa ser mulher, dado que está desempregada?', o:['0,12','0,20','0,60','0,75'], a:3, p:'0,12 ÷ (0,12 + 0,04) = 0,75.'},
+      {q:'25% da população é pobre; as mulheres são 75% dos pobres e 50% da população. Qual a proporção de pobres entre as mulheres?', o:['0,125','0,25','0,375','0,75'], a:2, p:'(0,75 · 0,25) ÷ 0,5.'},
+      {q:'Um lote tem 10 peças, 3 com defeito. Tirando 2 sem reposição, qual a chance de as duas serem defeituosas?', o:['1/15','3/50','9/100','7/90'], a:0, p:'3/10 · 2/9 = 6/90.'},
+      {q:'Das 50 mulheres, 26 têm olhos castanhos e 14 são morenas de olhos castanhos. Júlia tem olhos castanhos. Qual a chance de ser morena?', o:['14/30','18/50','7/13','7/25'], a:2, p:'14 ÷ 26.'},
+      {q:'Dois dados: qual a chance de a soma ser 6, dado que os dois resultados são pares?', o:['1/6','2/9','1/2','2/3'], a:1, p:'Pares: 9 combinações; soma 6: (2,4) e (4,2).'},
+      {q:'A fábrica A fez 500 peças (5% com defeito) e a B fez 1000 (8%). Uma peça defeituosa foi sorteada. Qual a chance de ser da A?', o:['5/21','8/21','11/21','13/21'], a:0, p:'Bayes: (1/3 · 0,05) ÷ 0,07.'},
+      {q:'Classe A compra notebook com 3/4, B com 1/5, C com 1/20; a marca Y é escolhida por 1/10, 3/5 e 3/10, respectivamente. Vendeu-se um Y. Qual a chance de o comprador ser da classe B?', o:['1/7','1/4','1/2','4/7'], a:3, p:'0,12 ÷ (0,075 + 0,12 + 0,015).'},
+      {q:'10% dos homens e 5% das mulheres ganham mais de 10 salários; 60% são homens. Para achar P(mulher | ganha mais de 10 salários), qual teorema usar?', o:['Regra da adição','Teorema do produto','Teorema da probabilidade total','Teorema de Bayes'], a:3, p:'Do efeito (salário) de volta pra causa (sexo).'},
+      {q:'Pré-pago: 15 homens e 17 mulheres. Pós-pago: 33 homens e 35 mulheres. Qual a chance de ser homem, dado que é pré-pago?', o:['3/20','8/25','15/32','23/32'], a:2, p:'15 ÷ 32.'}],
+    videos:['probabilidade condicional explicação','teorema de Bayes explicado com exemplo','teorema da probabilidade total','naive bayes intuição']
+  },
+  { id:'a4', t:'Variáveis aleatórias discretas e suas distribuições', pdf:'04.pdf', min:25,
+    frase:'Uma variável aleatória <span class="mark">transforma o resultado em número</span>. Cada tipo de experimento tem sua <span class="mark">distribuição pronta</span>: Bernoulli, binomial, geométrica, hipergeométrica e Poisson.',
+    img:'distribuicoes', leg:'As quatro formas mais cobradas. Cada barra é P(X = k). Embaixo de cada uma, a média (valor esperado) e a variância.',
+    conceitos:[
+      {k:'Variável aleatória discreta', hot:1, d:'Uma função que dá um <b>número</b> a cada resultado e assume valores contáveis. 4 lançamentos de moeda: X = nº de caras ∈ {0, 1, 2, 3, 4}.'},
+      {k:'Função de probabilidade e acumulada', d:'<b>P(X = x)</b> para cada valor (as barras somam 1). A <b>acumulada</b> F(x) = P(X ≤ x).'},
+      {k:'Valor esperado e variância', hot:1, d:'<b>E(X) = Σ x·P(x)</b>: a média de longo prazo. Jogo do dado (ganha 10 com 6, perde 5 com o resto): E = 10/6 − 25/6 = −2,5 por rodada. <b>Var(X) = E(X²) − [E(X)]²</b>.'},
+      {k:'Bernoulli', hot:1, d:'Uma tentativa só, com sucesso (1) ou fracasso (0). E(X) = p; Var = p(1−p).'},
+      {k:'Binomial', hot:1, d:'<b>n tentativas independentes</b>, mesma chance p; X = nº de sucessos. P(X=k) = C(n,k)·p<sup>k</sup>·(1−p)<sup>n−k</sup>. <b>E = n·p</b>; Var = n·p·(1−p). Ex.: 2 caras em 10 lançamentos ≈ 0,04.'},
+      {k:'Geométrica', hot:1, d:'Quantas tentativas até o <b>primeiro sucesso</b>. P(X=k) = (1−p)<sup>k−1</sup>·p. <b>E = 1/p</b>; Var = (1−p)/p². Produto achado com chance 1/3: média de 3 idas, variância 6.'},
+      {k:'Hipergeométrica', hot:1, d:'Retiradas <b>sem reposição</b> de uma população finita. P(X=k) = C(K,k)·C(N−K,n−k) ÷ C(N,n). Ex.: 2 brancas tirando 5 de uma urna com 10 brancas e 20 pretas ≈ 0,36.'},
+      {k:'Poisson', hot:1, d:'Contagem de eventos num <b>intervalo</b> (tempo, área, páginas). P(X=k) = e<sup>−λ</sup>λ<sup>k</sup>/k!. <b>Média = variância = λ</b>. Mudou o intervalo? Ajuste o λ (5 por hora = 5/6 em 10 minutos).'},
+      {k:'Poisson no lugar da binomial', d:'Quando n é grande e p é pequeno, a binomial fica parecida com uma Poisson de λ = n·p. Ex.: 1000 visitas com defeito 0,01 → λ = 10.'}],
+    gancho:'Uma tentativa: Bernoulli. Conta sucessos em n: binomial. Espera o 1º: geométrica. Sem reposição: hipergeométrica. Eventos no tempo: Poisson.',
+    pegadinhas:[
+      'Sem reposição numa população pequena é <b>hipergeométrica</b>, não binomial.',
+      'Na Poisson, <b>ajuste o λ ao intervalo</b> pedido: 2 por dia vira 14 por semana.',
+      'O valor esperado <b>não precisa</b> ser um valor possível (um dado tem média 3,5).'],
+    demos:['distSim','qualDist'],
+    prova:[
+      {q:'Uma moeda é jogada 4 vezes e X é o número de caras. Quais os valores possíveis de X?', o:['{0, 1, 2, 3}','{1, 2, 3, 4}','{0, 1, 2, 3, 4}','{0, …, 5}'], a:2, p:'Pode não sair nenhuma cara.'},
+      {q:'E qual o valor esperado do número de caras?', o:['1','2','5/2','3'], a:1, p:'n·p = 4 · 1/2.'},
+      {q:'Num jogo, sair 6 no dado dá R$ 10; qualquer outra face tira R$ 5. Qual o ganho esperado em duas rodadas?', o:['−5','0','5','10'], a:0, p:'−2,5 por rodada.'},
+      {q:'Um estudante faz 1, 2, 3 ou 4 disciplinas com chances 1/20, 1/4, 2/5 e 3/10, pagando R$ 300 cada. Qual a despesa esperada?', o:['R$ 525','R$ 735','R$ 885','R$ 910'], a:2, p:'E = 2,95 disciplinas × 300.'},
+      {q:'Uma moeda honesta é lançada 10 vezes. Qual a probabilidade de exatamente 2 caras?', o:['0,01','0,04','0,10','0,15'], a:1, p:'C(10,2)/1024 = 45/1024.'},
+      {q:'Um casal quer 5 filhos. Qual a chance de, no máximo, um ser menino?', o:['0,112','0,157','0,188','0,250'], a:2, p:'(1 + 5)/32.'},
+      {q:'Qual a probabilidade de ter que lançar um dado 4 vezes para sair o 2 pela primeira vez?', o:['0,10','0,15','0,20','0,25'], a:0, p:'Geométrica: (5/6)³ · 1/6 ≈ 0,096.'},
+      {q:'A chance de achar um produto no mercado é 1/3. Qual a média e a variância do número de idas até achá-lo?', o:['1 e 3','2 e 4','3 e 6','3 e 9'], a:2, p:'E = 1/p = 3; Var = (2/3)/(1/9) = 6.'},
+      {q:'Uma urna tem 10 bolas brancas e 20 pretas. Tirando 5 sem reposição, qual a probabilidade de 2 serem brancas?', o:['0,05','0,125','0,25','0,36'], a:3, p:'C(10,2)·C(20,3) ÷ C(30,5) ≈ 0,36. Atenção: o gabarito do PDF da Estácio marca 0,25, mas a conta dá 0,36.'},
+      {q:'Um posto recebe em média 2 chamadas por dia. Qual a chance de receber exatamente 3 num dia?', o:['0,10','0,15','0,18','0,25'], a:2, p:'Poisson: e⁻² · 2³/3! ≈ 0,180.'},
+      {q:'Uma ouvidoria recebe 5 reclamações por hora. Qual a chance de receber só uma em 10 minutos?', o:['0,36','0,42','0,48','0,60'], a:0, p:'λ = 5/6: (5/6)·e^(−5/6) ≈ 0,36.'},
+      {q:'A doença tem 1 caso a cada 100 mil habitantes. Numa cidade de 500 mil, qual a chance de exatamente 2 casos?', o:['0,04','0,08','0,12','0,16'], a:1, p:'λ = 5: e⁻⁵ · 25/2 ≈ 0,084.'}],
+    videos:['variável aleatória discreta valor esperado','distribuição binomial explicada','distribuição de Poisson explicada','distribuição geométrica e hipergeométrica']
+  },
+  { id:'a5', t:'Intervalos de confiança e testes de hipótese', pdf:'05.pdf', min:25,
+    frase:'Com uma amostra a gente <span class="mark">chuta um intervalo</span> onde o valor verdadeiro deve estar, e <span class="mark">julga uma afirmação</span> como num tribunal: o réu (H0) é inocente até as provas dizerem o contrário.',
+    img:'ictest', leg:'À esquerda, a curva normal: 95% no meio (não rejeito) e 2,5% em cada ponta (rejeito). À direita, os dois jeitos de errar num teste.',
+    conceitos:[
+      {k:'Estimador pontual × intervalar', hot:1, d:'<b>Pontual</b>: um número só (a média da amostra estima a média da população). <b>Intervalar</b>: uma faixa [inferior, superior] com um nível de confiança.'},
+      {k:'Intervalo de confiança', hot:1, d:'<b>Estimativa ± margem de erro</b>. Com variância conhecida (ou amostra grande): x̄ ± z·σ/√n. "95% de confiança" quer dizer: se repetir muitas amostras, <b>95% dos intervalos</b> pegam o valor verdadeiro.'},
+      {k:'Largura do intervalo', hot:1, d:'<b>Mais confiança</b> (99%) → intervalo <b>mais largo</b>. <b>Amostra maior</b> → mais estreito (a margem cai com √n: quadruplicar n corta a margem pela metade).'},
+      {k:'t de Student', hot:1, d:'Quando a população é normal mas a <b>variância é desconhecida</b> e a amostra é pequena, troca-se z pela distribuição <b>t</b> (com n−1 graus de liberdade). Com n grande, a t fica igual à normal.'},
+      {k:'Teorema central do limite', d:'Com amostra grande, a média amostral fica aproximadamente <b>normal</b>, qualquer que seja a distribuição original. Por isso dá pra usar z.'},
+      {k:'Hipóteses', hot:1, d:'<b>H0</b> (nula): o "nada mudou", sempre com a igualdade. <b>H1</b> (alternativa): o que se quer mostrar. O teste pode ser <b>bilateral</b> (≠) ou <b>unilateral</b> (&gt; ou &lt;).'},
+      {k:'Erros tipo I e tipo II', hot:1, d:'<b>Tipo I</b>: rejeitar H0 verdadeira (prob. α). <b>Tipo II</b>: não rejeitar H0 falsa (prob. β). α é o <b>nível de significância</b> (0,05 é o comum).'},
+      {k:'Região crítica e p-valor', hot:1, d:'A <b>região de rejeição</b> são as pontas da curva. O <b>p-valor</b> é a chance de ver um resultado tão extremo quanto o observado se H0 fosse verdadeira. <b>p-valor &lt; α → rejeita H0</b>.'}],
+    gancho:'Tribunal: H0 é inocente. Erro I = condenar inocente (α). Erro II = soltar culpado (β). p pequeno = prova forte = condena.',
+    pegadinhas:[
+      '"95% de confiança" <b>não</b> é "95% de chance de a média estar neste intervalo específico": é a taxa de acerto do método.',
+      'Não rejeitar H0 <b>não prova</b> que H0 é verdadeira; só faltou evidência.',
+      'Diminuir α (menos erro tipo I) <b>aumenta</b> β (mais erro tipo II), com a mesma amostra.'],
+    demos:['icSim','erroTipo'],
+    prova:[
+      {q:'A média de uma amostra usada para estimar a média da população é um estimador:', o:['Intervalar','Pontual','De hipótese','De variância'], a:1, p:'Um número só.'},
+      {q:'O que significa um intervalo com 95% de confiança?', o:['A média verdadeira muda em 5% dos casos','Se repetirmos o processo muitas vezes, cerca de 95% dos intervalos conterão o valor verdadeiro','95% dos dados estão no intervalo','A amostra tem 95 elementos'], a:1, p:'É a taxa de acerto do método.'},
+      {q:'Com a mesma amostra, passar de 95% para 99% de confiança deixa o intervalo:', o:['Mais estreito','Igual','Mais largo','Sem margem de erro'], a:2, p:'Pra acertar mais vezes, a rede precisa ser maior.'},
+      {q:'O que acontece com a margem de erro se quadruplicarmos o tamanho da amostra?', o:['Cai pela metade','Cai a um quarto','Dobra','Não muda'], a:0, p:'A margem depende de 1/√n: √4 = 2.'},
+      {q:'População normal, variância desconhecida e amostra pequena. Qual distribuição usar no intervalo para a média?', o:['Normal padrão (z)','t de Student','Poisson','Binomial'], a:1, p:'A t compensa a incerteza de estimar a variância.'},
+      {q:'O erro tipo I é:', o:['Não rejeitar H0 quando ela é falsa','Rejeitar H0 quando ela é verdadeira','Aceitar H1 quando ela é verdadeira','Calcular errado o p-valor'], a:1, p:'Sua probabilidade é α.'},
+      {q:'O nível de significância α corresponde à probabilidade de:', o:['Erro tipo I','Erro tipo II','Acertar','A amostra ser normal'], a:0, p:'Escolhido antes do teste, em geral 5%.'},
+      {q:'Num teste com α = 0,05, o p-valor deu 0,03869. A decisão é:', o:['Rejeitar H0','Não rejeitar H0','Aumentar α','Repetir até dar 0,05'], a:0, p:'p-valor menor que α.'},
+      {q:'Com amostra grande, a distribuição t de Student:', o:['Fica cada vez mais parecida com a normal','Vira uma Poisson','Fica mais achatada','Deixa de existir'], a:0, p:'Por isso com n grande se usa z.'}],
+    videos:['intervalo de confiança explicado','teste de hipótese explicado simples','p-valor o que é','erro tipo 1 e tipo 2 explicação']
+  },
+  { id:'a6', t:'Análise de dados com Python e Pandas', pdf:'06.pdf', min:25,
+    frase:'O Pandas é uma <span class="mark">planilha que obedece código</span>: você lê a tabela, limpa o que está faltando, transforma, agrupa e desenha, tudo em poucas linhas.',
+    img:'pandas', leg:'À esquerda, um DataFrame: índice, colunas, uma Series (a coluna azul) e um dado faltando (NaN). À direita, o caminho de toda análise.',
+    conceitos:[
+      {k:'Ambiente', hot:1, d:'Crie um <b>ambiente virtual</b> (venv) pra separar as bibliotecas de cada projeto; saia com <b>deactivate</b>. Instale com pip. O <b>Jupyter</b> é o caderno interativo mais usado em análise.'},
+      {k:'Sintaxe que cai', hot:1, d:'O <b>with</b> delimita um <b>escopo</b> (ex.: abrir e fechar um arquivo sozinho). Laços (for), condicionais (if) e funções anônimas (<b>lambda</b>).'},
+      {k:'Series e DataFrame', hot:1, d:'<b>Series</b>: uma coluna com índice. <b>DataFrame</b>: tabela de várias Series. O <b>index</b> funciona como a chave da tabela: acelera consultas, junções e agregações.'},
+      {k:'Preparação de dados', hot:1, d:'Tratar <b>nulos e corrompidos</b>: remover o registro (dropna) ou preencher (fillna, por exemplo com a média). <b>Regularização</b>: remover pontos fora da curva e colocar os dados <b>na mesma escala</b>.'},
+      {k:'Manipulação', hot:1, d:'<b>apply</b> aplica uma função a cada valor (lambda x: x*x eleva ao quadrado). <b>groupby</b> agrupa e resume. <b>merge</b> junta tabelas por uma chave. Filtros com df[df["idade"] &gt; 30].'},
+      {k:'Visualização', hot:1, d:'<b>Matplotlib</b> (a base), <b>Seaborn</b> (estatística bonita) e <b>Plotly</b> (gráficos <b>interativos</b>). Escolha pelo tipo de dado: <b>numérico</b> → histograma e dispersão; <b>categórico</b> → barras e pizza; <b>temporal</b> → linha.'}],
+    gancho:'Ler → olhar → limpar → transformar → agrupar → desenhar. E NaN não some sozinho: ou dropna, ou fillna.',
+    pegadinhas:[
+      'Pra sair do ambiente virtual é <b>deactivate</b>.',
+      'O index <b>não</b> é só estético: é o indexador que acelera e permite junções.',
+      'Regularizar = tirar outliers e <b>pôr em escala</b> (não tirar de escala).'],
+    demos:['pandasCmd','etapas'],
+    prova:[
+      {q:'Qual comando sai de um ambiente virtual do Python?', o:['quit','exit venv','deactivate','~venv'], a:2, p:'Criar com venv, sair com deactivate.'},
+      {q:'O constructo with do Python se refere a que tipo de estrutura?', o:['Laço','Condicional','Atribuição','Escopo'], a:3, p:'Delimita o escopo, como na leitura de um arquivo.'},
+      {q:'No pré-processamento, o objetivo da regularização dos dados é:', o:['Apagar os dados','Embaralhar os dados','Remover pontos fora da curva e colocar os dados em escala','Remover outliers e tirar os dados de escala'], a:2, p:'Tudo na mesma escala, sem ruído de tamanho.'},
+      {q:'Qual técnica é viável para lidar com dados nulos?', o:['Remover o registro com dados faltantes','Embaralhar o registro','Rotacionar os dados','Fundir os nulos'], a:0, p:'Ou preencher com a média da coluna, por exemplo.'},
+      {q:'Qual a função do index de um DataFrame?', o:['É só estético','Indexar o DataFrame, facilitando o acesso aos registros e otimizando consultas','Fazer checksum','Medir performance'], a:1, p:'Funciona como uma chave primária.'},
+      {q:'O que faz df["C"].apply(lambda x: x*x) numa coluna de números?', o:['Tira a raiz quadrada','Transforma em texto','Eleva cada valor ao quadrado','Apaga a coluna'], a:2, p:'O apply passa a função em cada valor.'},
+      {q:'Para que serve o Plotly?', o:['Gerir arquivos','Criar modelos de machine learning','Gerar visualizações de dados interativas','Dividir os dados em treino e teste'], a:2, p:'Ótimo em notebooks Jupyter.'},
+      {q:'Quais categorias de dados guiam a escolha do gráfico?', o:['Numéricos, categóricos e temporais','Numéricos, rotulados e cronológicos','Complexos, irracionais e temporais','Imaginários e categóricos'], a:0, p:'Numérico → histograma; categórico → barras; temporal → linha.'}],
+    videos:['pandas python tutorial iniciante português','dataframe pandas groupby merge explicado','tratar dados faltantes pandas dropna fillna','matplotlib seaborn plotly diferença']
+  },
+  { id:'a7', t:'Python aplicado à estatística', pdf:'07.pdf', min:20,
+    frase:'Tudo o que você fez com fórmula nas aulas anteriores, o Python faz em <span class="mark">uma linha</span>: o SciPy calcula as probabilidades e o Matplotlib <span class="mark">desenha as distribuições</span>.',
+    img:'scipy', leg:'A diferença que mais cai: em variável discreta a probabilidade é a altura da barra (pmf); em contínua, é a área debaixo da curva (cdf), e a altura da curva é a pdf.',
+    conceitos:[
+      {k:'Bibliotecas de gráfico', hot:1, d:'<b>Matplotlib</b>, <b>Seaborn</b>, <b>Plotly</b> e <b>Bokeh</b>. O <b>NumPy</b> não faz gráfico: é para arrays numéricos e computação científica.'},
+      {k:'Comandos do Matplotlib', hot:1, d:'<b>plt.hist(dados)</b> para histograma, plt.bar para barras, plt.plot para linhas, plt.scatter para dispersão e <b>plt.show()</b> para exibir.'},
+      {k:'SciPy: pmf, pdf e cdf', hot:1, d:'<b>pmf</b>: P(X = k) em variável <b>discreta</b> (binom.pmf, poisson.pmf). <b>pdf</b>: a densidade de uma variável <b>contínua</b> (norm.pdf). <b>cdf</b>: a acumulada P(X ≤ x) (norm.cdf, expon.cdf).'},
+      {k:'Discretas no Python', d:'binom.pmf(2, 10, 0.5) ≈ 0,044; poisson.pmf(70, 50) ≈ 0,001; geom e hypergeom seguem a mesma ideia. Também há .mean(), .var() e .std().'},
+      {k:'Contínuas', hot:1, d:'<b>Normal</b> (o sino), <b>exponencial</b> (tempo até um evento; média = 1/λ) e <b>uniforme</b>. Celular com vida média de 2 anos: expon.cdf(1, scale=2) ≈ 0,39 de durar menos de 1 ano.'},
+      {k:'Discreta × contínua', d:'Na contínua, a probabilidade de <b>um ponto exato</b> é zero: só faz sentido perguntar por intervalos (área).'}],
+    gancho:'Discreta = barra = pmf. Contínua = área = cdf (e a altura da curva é a pdf). NumPy calcula; Matplotlib desenha.',
+    pegadinhas:[
+      'A densidade da normal é <b>norm.pdf</b>; norm.cdf dá a probabilidade acumulada.',
+      'No SciPy, a exponencial usa <b>scale = 1/λ</b> (a média), não o λ.',
+      'Histograma no Matplotlib é <b>plt.hist</b>, não plt.histogram.'],
+    demos:['pyCalc','scipyFunc','bibliotecas'],
+    prova:[
+      {q:'Qual destas bibliotecas NÃO serve para fazer gráficos?', o:['Matplotlib','Seaborn','Plotly','NumPy'], a:3, p:'NumPy é para arrays e cálculo científico.'},
+      {q:'Como criar e exibir um histograma de vendas_mensais com o Matplotlib?', o:['plt.hist(vendas_mensais); plt.show()','plt.histogram(vendas_mensais); plt.show()','plt.create_hist(vendas_mensais)','plt.bar(vendas_mensais)'], a:0, p:'hist + show.'},
+      {q:'Uma ouvidoria recebe em média 50 denúncias por hora (Poisson). Qual a chance de receber 70 em uma hora?', o:['0,030','0,008','0,001','0,068'], a:2, p:'poisson.pmf(70, 50) ≈ 0,0014.'},
+      {q:'Qual é a função de probabilidade da binomial no SciPy?', o:['binom.pmf','binom.cdf','binom.mean','binom.std'], a:0, p:'pmf = P(X = k).'},
+      {q:'A vida de um celular segue uma exponencial com média de 2 anos. Qual a chance de durar menos de 1 ano?', o:['0,2231','0,3935','0,8975','0,9975'], a:1, p:'1 − e^(−1/2).'},
+      {q:'Qual é a função de densidade da normal no SciPy?', o:['norm.pdf','norm.cdf','norm.mean','norm.var'], a:0, p:'pdf = densidade; cdf = acumulada.'},
+      {q:'Numa variável contínua, qual a probabilidade de X ser exatamente igual a um valor?', o:['1','0,5','Zero','Depende da média'], a:2, p:'Só intervalos têm área.'}],
+    videos:['scipy stats distribuições python','matplotlib histograma tutorial','distribuição normal python scipy','pmf pdf cdf diferença']
+  }]},
 { id:'d6', n:6, sem:2, cor:'p', status:'pronto', nome:'PLN e Sistemas de Recuperação de Informação', curto:'PLN e Recuperação',
   resumo:'Linguagem natural a fundo: tokenização, entidades, CBOW e Skip-Gram, gramáticas e NLTK, Transformers e GPT, IA na nuvem e um chatbot com LLM.',
   aviso:'Esta disciplina continua de onde parou a <a href="#d1-a6">aula 6 de Fundamentos de IA</a>. Se o básico (corpus, tokens, stopwords) estiver nebuloso, faça aquela primeiro: são 15 minutos.',
@@ -2667,6 +2877,345 @@ deploy: el => ordem(el, { titulo: 'Jogo: monte a prática na ordem', ins: 'Da co
 conteiner: S('Jogo: qual serviço de contêiner?', 'Quanto de servidor você quer gerenciar?',
   ['EC2 + Docker','ECS','Fargate','Lambda'],
   [['Quero controle total: eu instalo o Docker na minha máquina',0,'Foi o que fizemos na prática.'],['Quero rodar contêineres sem gerenciar servidor e com escala automática',2,'Questão da aula: Fargate com ECS.'],['O serviço da AWS que orquestra (organiza) os contêineres',1],['Só quero rodar uma função quando chegar um arquivo, sem contêiner nem servidor',3,'Serverless / FaaS.']])
+});
+
+/* ============ disciplina 5: análise de dados quantitativos ============ */
+const fmt = (v, c = 2) => (+v.toFixed(c)).toLocaleString('pt-BR');
+const comb = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+const fact = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+const barras = (vals, labels, cor = 'var(--hl-b)', W = 320, H = 150, dest = -1) => {
+  const mx = Math.max(...vals, 1e-9), bw = (W - 30) / vals.length;
+  return `<svg viewBox="0 0 ${W} ${H + 22}" style="width:100%;max-width:520px" role="img" aria-label="Gráfico de barras">
+    <path d="M24 ${H} H${W - 4}" stroke="var(--ink-2)"/>
+    ${vals.map((v, i) => { const h = v / mx * (H - 16); return `<rect x="${26 + i * bw + 1}" y="${H - h}" width="${Math.max(bw - 3, 1)}" height="${h}" rx="2" fill="${i === dest ? 'var(--hl-y)' : cor}" stroke="var(--ink)" stroke-width=".6"/>`; }).join('')}
+    ${labels.map((l, i) => l === '' ? '' : `<text x="${26 + i * bw + bw / 2}" y="${H + 15}" text-anchor="middle" font-size="10.5" class="t-m">${l}</text>`).join('')}
+  </svg>`;
+};
+
+Object.assign(IMG, {
+exploratoria: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 250 250" role="img" aria-label="Tipos de variável: qualitativa nominal e ordinal; quantitativa discreta e contínua">
+  <text x="10" y="22" class="t-d" font-size="15">QUE TIPO DE DADO É?</text>
+  ${box(70, 34, 110, 30, 'var(--card)', 'Variável')}
+  <path d="M100 64 L58 84 M150 64 L192 84" stroke="var(--ink)" stroke-width="1.5"/>
+  ${box(8, 84, 110, 30, 'var(--hl-p)', 'Qualitativa', '', 'seq d1')}${box(132, 84, 110, 30, 'var(--hl-b)', 'Quantitativa', '', 'seq d1')}
+  <path d="M40 114 L30 134 M86 114 L96 134 M164 114 L154 134 M210 114 L220 134" stroke="var(--ink)" stroke-width="1.5"/>
+  ${box(2, 134, 56, 44, 'var(--hl-p)', 'Nominal', '', 'seq d2')}${box(64, 134, 56, 44, 'var(--hl-p)', 'Ordinal', '', 'seq d2')}
+  ${box(128, 134, 58, 44, 'var(--hl-b)', 'Discreta', '', 'seq d3')}${box(190, 134, 58, 44, 'var(--hl-b)', 'Contínua', '', 'seq d3')}
+  <text x="4" y="196" font-size="10.5" class="t-m">cor, sexo</text><text x="64" y="196" font-size="10.5" class="t-m">P, M, G</text>
+  <text x="128" y="196" font-size="10.5" class="t-m">nº de filhos</text><text x="192" y="196" font-size="10.5" class="t-m">peso, altura</text>
+  <text x="10" y="226" font-size="12" class="t-m">Discreta = se conta. Contínua = se mede.</text>
+  <text x="10" y="244" font-size="12" class="t-m">Ordinal = tem ordem; nominal = não tem.</text>
+</svg>
+<svg viewBox="0 0 250 250" role="img" aria-label="Histograma assimétrico à direita: a moda fica à esquerda, depois a mediana e a média puxada pela cauda">
+  <text x="10" y="22" class="t-d" font-size="15">CAUDA PUXA A MÉDIA</text>
+  <path d="M16 190 H240" stroke="var(--ink-2)"/>
+  ${[60,110,92,66,44,30,20,12,8].map((h,i)=>`<rect x="${20+i*24}" y="${190-h}" width="22" height="${h}" fill="var(--hl-b)" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
+  ${[['moda',55,'var(--ok)',200],['mediana',86,'var(--pen)',214],['média',110,'var(--bad)',228]].map(([t,x,c,y],i)=>`<g class="seq d${i+1}"><line x1="${x}" y1="56" x2="${x}" y2="192" stroke="${c}" stroke-width="3" stroke-dasharray="${i?'6 4':''}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="12" font-weight="800" style="fill:${c}">${t}</text></g>`).join('')}
+  <text x="140" y="70" font-size="11.5" class="t-m">assimétrica</text><text x="140" y="85" font-size="11.5" class="t-m">à direita:</text><text x="140" y="100" font-size="11.5" font-weight="800">moda &lt; mediana</text><text x="140" y="115" font-size="11.5" font-weight="800">&lt; média</text>
+</svg>
+<svg viewBox="0 0 250 250" role="img" aria-label="Diagrama de caixa com mínimo, primeiro quartil, mediana, terceiro quartil, máximo e um ponto fora da curva">
+  <text x="10" y="22" class="t-d" font-size="15">BOXPLOT EM 5 NÚMEROS</text>
+  <line x1="30" y1="110" x2="80" y2="110" stroke="var(--ink)" stroke-width="2"/><line x1="170" y1="110" x2="200" y2="110" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="30" y1="96" x2="30" y2="124" stroke="var(--ink)" stroke-width="2"/><line x1="200" y1="96" x2="200" y2="124" stroke="var(--ink)" stroke-width="2"/>
+  <rect class="pulse" x="80" y="86" width="90" height="48" fill="var(--hl-y)" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="112" y1="86" x2="112" y2="134" stroke="var(--bad)" stroke-width="3"/>
+  <circle cx="232" cy="110" r="6" fill="var(--hl-p)" stroke="var(--ink)"/>
+  ${[['mín',30,70],['Q1',80,56],['mediana',112,70],['Q3',170,56],['máx',200,70]].map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="800">${t}</text>`).join('')}
+  <text x="232" y="152" text-anchor="middle" font-size="11" class="t-m">outlier</text>
+  <text x="125" y="160" text-anchor="middle" font-size="11.5" class="t-m">a caixa = 50% do meio (Q3 − Q1)</text>
+  <text x="10" y="200" font-size="12" font-weight="800">Desvio-padrão: o quanto os</text><text x="10" y="216" font-size="12" font-weight="800">dados se espalham da média.</text>
+  <text x="10" y="240" font-size="12" class="t-m">CV = desvio ÷ média (acima de 30% = alta)</text>
+</svg>
+</div>`,
+
+probab: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 250 240" role="img" aria-label="Diagrama de Venn: A ou B é A mais B menos a interseção, que senão seria contada duas vezes">
+  <text x="10" y="22" class="t-d" font-size="15">REGRA DA ADIÇÃO</text>
+  <rect x="10" y="34" width="230" height="130" rx="8" fill="var(--paper)" stroke="var(--ink)"/><text x="18" y="52" font-size="12" font-weight="800">S (espaço amostral)</text>
+  <circle cx="98" cy="104" r="48" fill="var(--hl-b)" fill-opacity=".75" stroke="var(--ink)" stroke-width="1.5"/>
+  <circle cx="152" cy="104" r="48" fill="var(--hl-p)" fill-opacity=".75" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="76" y="110" font-size="16" font-weight="800" style="fill:var(--on-hl)">A</text><text x="166" y="110" font-size="16" font-weight="800" style="fill:var(--on-hl)">B</text>
+  <text class="pulse" x="125" y="108" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--on-hl)">A∩B</text>
+  <text x="125" y="192" text-anchor="middle" font-size="14" font-weight="800">P(A∪B) = P(A) + P(B) − P(A∩B)</text>
+  <text x="125" y="214" text-anchor="middle" font-size="12" class="t-m">excludentes (sem interseção):</text>
+  <text x="125" y="230" text-anchor="middle" font-size="12" class="t-m">P(A∪B) = P(A) + P(B)</text>
+</svg>
+<svg viewBox="0 0 250 240" role="img" aria-label="Um dado: o evento par tem 3 das 6 faces, então a probabilidade é 3 sextos">
+  <text x="10" y="22" class="t-d" font-size="15">CASOS FAVORÁVEIS ÷ POSSÍVEIS</text>
+  ${[1,2,3,4,5,6].map((n,i)=>`<g class="${n%2?'':'pulse'}"><rect x="${14+i*38}" y="48" width="32" height="32" rx="6" fill="${n%2?'var(--card)':'var(--hl-g)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${30+i*38}" y="70" text-anchor="middle" font-size="15" font-weight="800" style="fill:${n%2?'var(--ink)':'var(--on-hl)'}">${n}</text></g>`).join('')}
+  <text x="125" y="112" text-anchor="middle" font-size="14" font-weight="800">P(par) = 3/6 = 1/2</text>
+  <text x="10" y="146" font-size="12.5" font-weight="800">Complementar: P(Ā) = 1 − P(A)</text>
+  <text x="10" y="168" font-size="12.5" font-weight="800">Independentes: P(A∩B) = P(A)·P(B)</text>
+  <text x="10" y="196" font-size="12" class="t-m">"ou" → soma (adição)</text>
+  <text x="10" y="214" font-size="12" class="t-m">"e" → multiplica (produto)</text>
+  <text x="10" y="232" font-size="12" class="t-m">"pelo menos um" → 1 − nenhum</text>
+</svg>
+</div>`,
+
+bayes: () => `
+<div class="fig-scroll">
+<svg viewBox="0 0 600 262" role="img" aria-label="Árvore de Bayes: fábrica A faz um terço e erra 5%; fábrica B faz dois terços e erra 8%; sabendo que a peça é defeituosa, a chance de ser da A é 5 de 21">
+  ${AR('arb')}
+  <text x="10" y="22" class="t-d" font-size="15">BAYES: VOLTAR DO EFEITO PRA CAUSA</text>
+  <circle cx="40" cy="130" r="10" fill="var(--ink)"/>
+  <path d="M48 124 L150 72 M48 136 L150 188" stroke="var(--ink)" stroke-width="2"/>
+  <text x="74" y="86" font-size="12.5" font-weight="800">1/3</text><text x="74" y="186" font-size="12.5" font-weight="800">2/3</text>
+  ${box(150, 52, 96, 40, 'var(--hl-b)', 'Fábrica A', '500 peças')}${box(150, 168, 96, 40, 'var(--hl-p)', 'Fábrica B', '1000 peças')}
+  <path d="M246 66 L330 46 M246 78 L330 100 M246 182 L330 162 M246 194 L330 216" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="270" y="48" font-size="11.5" font-weight="800">5%</text><text x="270" y="166" font-size="11.5" font-weight="800">8%</text>
+  ${box(330, 30, 92, 30, 'var(--hl-y)', 'defeito', '', 'pulse')}${box(330, 86, 92, 30, 'var(--card)', 'ok')}
+  ${box(330, 148, 92, 30, 'var(--hl-y)', 'defeito', '', 'pulse')}${box(330, 202, 92, 30, 'var(--card)', 'ok')}
+  <text x="432" y="50" font-size="12" font-weight="700">1/3 × 0,05 ≈ 0,017</text>
+  <text x="432" y="168" font-size="12" font-weight="700">2/3 × 0,08 ≈ 0,053</text>
+  <text x="432" y="104" font-size="11.5" class="t-m">P(defeito) = soma</text><text x="432" y="120" font-size="11.5" class="t-m">dos ramos amarelos</text><text x="432" y="136" font-size="11.5" class="t-m">= 0,07 (prob. total)</text>
+  <text x="300" y="254" text-anchor="middle" font-size="13.5" font-weight="800">P(A | defeito) = 0,017 ÷ 0,07 = 5/21 ≈ 24%</text>
+</svg></div>`,
+
+distribuicoes: () => {
+  const mini = (x, y, vals, cor, t, f) => { const mx = Math.max(...vals); return `<g><text x="${x}" y="${y}" font-size="13" font-weight="800">${t}</text>
+    <path d="M${x} ${y + 76} H${x + 260}" stroke="var(--ink-2)"/>
+    ${vals.map((v, i) => `<rect class="seq d${i % 5}" x="${x + 4 + i * (250 / vals.length)}" y="${y + 76 - v / mx * 58}" width="${250 / vals.length - 3}" height="${v / mx * 58}" fill="${cor}" stroke="var(--ink)" stroke-width=".6"/>`).join('')}
+    <text x="${x}" y="${y + 94}" font-size="11.5" class="t-m">${f}</text></g>`; };
+  const bin = [...Array(11)].map((_, k) => comb(10, k) / 1024), geo = [...Array(10)].map((_, k) => (2 / 3) ** k / 3), poi = [...Array(10)].map((_, k) => Math.exp(-2) * 2 ** k / fact(k));
+  return `<div class="fig-scroll"><svg viewBox="0 0 600 250" role="img" aria-label="Quatro distribuições discretas: Bernoulli, binomial, geométrica e Poisson">
+  <text x="10" y="20" class="t-d" font-size="15">AS DISTRIBUIÇÕES DISCRETAS</text>
+  ${mini(10, 40, [0.7, 0.3], 'var(--hl-p)', 'Bernoulli: 1 tentativa', 'fracasso ou sucesso · E = p')}
+  ${mini(320, 40, bin, 'var(--hl-b)', 'Binomial: n tentativas', 'nº de sucessos · E = n·p · Var = n·p·(1−p)')}
+  ${mini(10, 150, geo, 'var(--hl-g)', 'Geométrica: até o 1º sucesso', 'E = 1/p · Var = (1−p)/p²')}
+  ${mini(320, 150, poi, 'var(--hl-y)', 'Poisson: eventos num intervalo', 'média = variância = λ')}
+  </svg></div>`;
+},
+
+ictest: () => {
+  const pts = [...Array(61)].map((_, i) => { const x = -3 + i * 0.1; return [40 + (x + 3) * 40, 170 - Math.exp(-x * x / 2) * 130]; });
+  const path = 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L');
+  const area = (a, b) => { const s = pts.filter(p => p[0] >= a && p[0] <= b); return `M${a} 170 L` + s.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L') + ` L${b} 170 Z`; };
+  return `<div class="fig-panels">
+<svg viewBox="0 0 320 250" role="img" aria-label="Curva normal: 95% no meio é a região onde não rejeitamos; as duas pontas de 2,5% formam a região de rejeição">
+  <text x="10" y="22" class="t-d" font-size="15">CONFIANÇA E SIGNIFICÂNCIA</text>
+  <path d="${area(81.6, 238.4)}" fill="var(--hl-g)"/>
+  <path class="pulse" d="${area(40, 81.6)}" fill="var(--hl-p)"/><path class="pulse" d="${area(238.4, 280)}" fill="var(--hl-p)"/>
+  <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M30 170 H290" stroke="var(--ink-2)"/>
+  <text x="160" y="130" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--on-hl)">95%</text>
+  <text x="81.6" y="188" text-anchor="middle" font-size="11" font-weight="800">−1,96</text><text x="238.4" y="188" text-anchor="middle" font-size="11" font-weight="800">+1,96</text>
+  <text x="44" y="150" font-size="11" font-weight="800">α/2</text><text x="256" y="150" font-size="11" font-weight="800">α/2</text>
+  <text x="10" y="216" font-size="12" class="t-m">Meio: não rejeito H0 (intervalo de confiança).</text>
+  <text x="10" y="234" font-size="12" class="t-m">Pontas: rejeito H0. α = nível de significância.</text>
+</svg>
+<svg viewBox="0 0 250 250" role="img" aria-label="Tabela dos erros: rejeitar H0 verdadeira é erro tipo 1; não rejeitar H0 falsa é erro tipo 2">
+  <text x="10" y="22" class="t-d" font-size="15">OS DOIS ERROS</text>
+  <text x="120" y="48" text-anchor="middle" font-size="11.5" font-weight="800">H0 verdadeira</text>
+  ${box(80, 56, 80, 60, 'var(--hl-p)', 'Erro tipo I', 'prob. = α', 'seq d1')}${box(166, 56, 80, 60, 'var(--hl-g)', 'Acertou', '', 'seq d2')}
+  ${box(80, 122, 80, 60, 'var(--hl-g)', 'Acertou', '', 'seq d3')}${box(166, 122, 80, 60, 'var(--hl-y)', 'Erro tipo II', 'prob. = β', 'seq d4')}
+  <text x="206" y="48" text-anchor="middle" font-size="11.5" font-weight="800">H0 falsa</text>
+  <text x="74" y="84" text-anchor="end" font-size="11.5" font-weight="800">Rejeito</text><text x="74" y="98" text-anchor="end" font-size="11.5" font-weight="800">H0</text>
+  <text x="74" y="150" text-anchor="end" font-size="11.5" font-weight="800">Não</text><text x="74" y="164" text-anchor="end" font-size="11.5" font-weight="800">rejeito</text>
+  <text x="10" y="212" font-size="12" font-weight="800">p-valor &lt; α → rejeito H0</text>
+  <text x="10" y="232" font-size="12" class="t-m">Tipo I = condenar um inocente.</text>
+</svg></div>`;
+},
+
+pandas: () => `
+<div class="fig-scroll">
+<svg viewBox="0 0 600 250" role="img" aria-label="Um DataFrame do Pandas com índice, colunas e uma coluna destacada como Series, e o caminho ler, limpar, manipular e visualizar">
+  ${AR('arp')}
+  <text x="10" y="22" class="t-d" font-size="15">O DATAFRAME E O CAMINHO DA ANÁLISE</text>
+  <rect x="10" y="36" width="250" height="150" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+  ${['index','nome','idade','cidade'].map((t,i)=>`<rect x="${10+[0,50,120,180][i]}" y="36" width="${[50,70,60,80][i]}" height="26" fill="${i?'var(--hl-y)':'var(--paper)'}" stroke="var(--ink)" stroke-width=".8"/><text x="${14+[0,50,120,180][i]}" y="54" font-size="11.5" font-weight="800" style="fill:${i?'var(--on-hl)':'var(--ink)'}">${t}</text>`).join('')}
+  ${[['0','Ana','34','Rio'],['1','Bia','NaN','SP'],['2','Caio','29','BH'],['3','Davi','41','Rio']].map((r,j)=>r.map((t,i)=>`<rect x="${10+[0,50,120,180][i]}" y="${62+j*31}" width="${[50,70,60,80][i]}" height="31" fill="${t==='NaN'?'var(--hl-p)':i===2?'var(--hl-b)':'none'}" stroke="var(--line)"/><text x="${14+[0,50,120,180][i]}" y="${82+j*31}" font-size="12" style="fill:${i===2?'var(--on-hl)':'var(--ink)'}" font-weight="${t==='NaN'?800:500}">${t}</text>`).join('')).join('')}
+  <text x="10" y="206" font-size="11.5" class="t-m">a coluna azul sozinha = uma Series</text>
+  <text x="10" y="226" font-size="11.5" class="t-m">NaN = dado faltando: tratar com dropna() ou fillna()</text>
+  ${[['read_csv','ler','var(--hl-y)'],['dropna / fillna','limpar','var(--hl-p)'],['groupby / merge','manipular','var(--hl-b)'],['plot / plotly','visualizar','var(--hl-g)']].map(([c,t,f],i)=>`
+  <g class="seq d${i+1}"><rect x="300" y="${38+i*52}" width="186" height="40" rx="7" fill="${f}" stroke="var(--ink)"/><text x="312" y="${56+i*52}" font-size="13" font-weight="800" style="fill:var(--on-hl)">${t}</text><text x="312" y="${71+i*52}" font-size="11" style="fill:var(--on-hl)">${c}</text></g>
+  ${i<3?`<path d="M393 ${78+i*52} V${90+i*52}" stroke="var(--ink)" stroke-width="2" marker-end="url(#arp)"/>`:''}`).join('')}
+  <text x="500" y="60" font-size="11.5" class="t-m">import</text><text x="500" y="76" font-size="11.5" class="t-m">pandas</text><text x="500" y="92" font-size="11.5" class="t-m">as pd</text>
+</svg></div>`,
+
+scipy: () => {
+  const bars = [...Array(9)].map((_, k) => Math.exp(-3) * 3 ** k / fact(k));
+  const pts = [...Array(61)].map((_, i) => { const x = -3 + i * 0.1; return [30 + (x + 3) * 36, 170 - Math.exp(-x * x / 2) * 110]; });
+  return `<div class="fig-panels">
+<svg viewBox="0 0 250 240" role="img" aria-label="Variável discreta: barras, cada barra é uma probabilidade, usa pmf">
+  <text x="10" y="22" class="t-d" font-size="15">DISCRETA → pmf</text>
+  <path d="M20 170 H240" stroke="var(--ink-2)"/>
+  ${bars.map((v, k) => `<rect x="${24 + k * 24}" y="${170 - v / 0.25 * 110}" width="18" height="${v / 0.25 * 110}" fill="${k === 3 ? 'var(--hl-y)' : 'var(--hl-b)'}" stroke="var(--ink)" stroke-width=".7" class="${k === 3 ? 'pulse' : ''}"/><text x="${33 + k * 24}" y="186" text-anchor="middle" font-size="10.5" class="t-m">${k}</text>`).join('')}
+  <text x="10" y="210" font-size="12" font-weight="800">poisson.pmf(3, 3) ≈ 0,224</text>
+  <text x="10" y="230" font-size="11.5" class="t-m">altura da barra = P(X = 3)</text>
+</svg>
+<svg viewBox="0 0 250 240" role="img" aria-label="Variável contínua: curva, a probabilidade é a área até um ponto, usa cdf; a altura da curva é a pdf">
+  <text x="10" y="22" class="t-d" font-size="15">CONTÍNUA → pdf e cdf</text>
+  <path class="pulse" d="M30 170 L${pts.filter(p => p[0] <= 138).map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')} L138 170 Z" fill="var(--hl-g)"/>
+  <path d="M${pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M20 170 H240" stroke="var(--ink-2)"/>
+  <text x="84" y="150" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--on-hl)">área</text>
+  <text x="10" y="200" font-size="12" font-weight="800">norm.cdf(0) = 0,5 (a área)</text>
+  <text x="10" y="218" font-size="11.5" class="t-m">norm.pdf = a altura da curva</text>
+  <text x="10" y="234" font-size="11.5" class="t-m">P(X = um ponto exato) = 0</text>
+</svg></div>`;
+}
+});
+
+Object.assign(DEMOS, {
+tiposVar: S('Jogo: que tipo de variável?', 'Qualitativa (nominal ou ordinal) ou quantitativa (discreta ou contínua)?',
+  ['Nominal','Ordinal','Discreta','Contínua'],
+  [['O peso de navios',3,'Questão da aula: peso se mede, não se conta.'],['Número de filhos de uma família',2],['Escolaridade: fundamental, médio, superior',1,'Tem ordem natural.'],['Cor dos olhos',0],['Tempo de espera numa fila (em minutos)',3],['Tamanho da camisa: P, M, G',1],['Quantidade de reclamações por hora',2],['Cidade onde a pessoa mora',0]]),
+
+medidas: el => {
+  el.innerHTML = `<h3>Simulador: média, mediana, moda e dispersão</h3>
+  <p class="ins">Já vem com o rol das vendas da aula. Troque os números (separados por vírgula) e veja tudo recalcular. Teste pôr um valor gigante, como 900, e veja quem muda mais: a média ou a mediana.</p>
+  <input class="md-in" type="text" value="5, 8, 10, 10, 12, 15, 18, 20, 20, 24, 25, 25, 25, 30, 38, 45, 52, 52, 60, 65, 70, 70, 79, 84, 90" aria-label="Números" style="width:100%;font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)">
+  <div class="md-plot"></div><div class="md-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px"></div>`;
+  function run() {
+    const v = ($('.md-in', el).value.match(/-?\d+([.,]\d+)?/g) || []).map(x => +x.replace(',', '.')).sort((a, b) => a - b), n = v.length;
+    if (n < 2) { $('.md-out', el).innerHTML = '<p class="fb no">Digite pelo menos 2 números.</p>'; $('.md-plot', el).innerHTML = ''; return; }
+    const m = v.reduce((s, x) => s + x, 0) / n, med = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
+    const cnt = {}; v.forEach(x => cnt[x] = (cnt[x] || 0) + 1); const mx = Math.max(...Object.values(cnt));
+    const moda = mx > 1 ? Object.keys(cnt).filter(k => cnt[k] === mx).map(Number) : [];
+    const varA = v.reduce((s, x) => s + (x - m) ** 2, 0) / (n - 1), dp = Math.sqrt(varA), cv = dp / Math.abs(m) * 100;
+    const lo = v[0], hi = v[n - 1], X = x => 14 + (x - lo) / ((hi - lo) || 1) * 292;
+    $('.md-plot', el).innerHTML = `<svg viewBox="0 0 320 70" style="width:100%;max-width:560px" role="img" aria-label="Os pontos na reta, com a média e a mediana marcadas">
+      <path d="M10 46 H310" stroke="var(--ink-2)"/>${v.map((x, i) => `<circle cx="${X(x)}" cy="${40 - (v.slice(0, i).filter(y => y === x).length) * 7}" r="3.5" fill="var(--hl-b)" stroke="var(--ink)" stroke-width=".6"/>`).join('')}
+      <line x1="${X(m)}" y1="8" x2="${X(m)}" y2="52" stroke="var(--bad)" stroke-width="2.5"/><text x="${X(m)}" y="66" text-anchor="middle" font-size="10" font-weight="800" style="fill:var(--bad)">média</text>
+      <line x1="${X(med)}" y1="8" x2="${X(med)}" y2="52" stroke="var(--pen)" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${X(med)}" y="8" text-anchor="middle" font-size="10" font-weight="800" style="fill:var(--pen)">mediana</text></svg>`;
+    $('.md-out', el).innerHTML = [['n', n], ['Média', fmt(m)], ['Mediana', fmt(med)], ['Moda', moda.length ? moda.map(x => fmt(x)).join(' e ') : 'não tem'], ['Amplitude', fmt(hi - lo)], ['Variância', fmt(varA)], ['Desvio-padrão', fmt(dp)], ['CV', fmt(cv, 1) + '% ' + (cv < 15 ? '(baixa)' : cv <= 30 ? '(moderada)' : '(alta)')]].map(([k, x]) => `<div class="game-item" style="font-size:16px;padding:10px"><span class="steps-lbl">${k}</span><br><b>${x}</b></div>`).join('');
+  }
+  el.addEventListener('input', run); run();
+},
+
+dadosSim: el => {
+  el.innerHTML = `<h3>Simulador: jogue dois dados mil vezes</h3>
+  <p class="ins">A probabilidade frequentista é o que acontece quando você repete muitas vezes. Qual soma sai mais? A teoria diz: 7, com 6 chances em 36.</p>
+  <div class="row"><button class="btn" type="button" data-n="1">Jogar 1 vez</button><button class="btn" type="button" data-n="100">Jogar 100</button><button class="btn" type="button" data-n="1000">Jogar 1000</button><button class="btn ghost" type="button" data-n="0">Zerar</button></div>
+  <div class="ds-g"></div><p class="fb ds-fb" aria-live="polite"></p>`;
+  let c = Array(13).fill(0), tot = 0, ult = '';
+  function draw() {
+    $('.ds-g', el).innerHTML = barras(c.slice(2), [...Array(11)].map((_, i) => String(i + 2)), 'var(--hl-b)', 320, 140, 5);
+    $('.ds-fb', el).innerHTML = tot ? `${ult}${tot} jogadas. Soma 7 saiu em <b>${fmt(c[7] / tot * 100, 1)}%</b> das vezes (teoria: 16,7%).` : 'Toque num botão pra começar.';
+  }
+  el.addEventListener('click', e => { const n = e.target.dataset && e.target.dataset.n; if (n == null) return;
+    if (+n === 0) { c = Array(13).fill(0); tot = 0; ult = ''; }
+    for (let i = 0; i < +n; i++) { const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6); c[a + b]++; tot++; ult = `Última: ${a} + ${b} = ${a + b}. `; }
+    draw(); });
+  draw();
+},
+
+regras: S('Jogo: qual regra usar?', 'Leia a pergunta e escolha a regra que resolve.',
+  ['Adição (ou)','Produto (e)','Complementar','Condicional'],
+  [['P de tirar 1 OU 6 num dado',0,'Eventos excludentes: soma 1/6 + 1/6.'],['P de dar cara E cara em duas moedas',1,'Independentes: multiplica 1/2 × 1/2.'],['P de sair PELO MENOS uma cara em 3 lançamentos',2,'1 − P(nenhuma cara) = 1 − 1/8.'],['P de ser mulher SABENDO QUE está desempregada',3],['Defeito no tamanho (5) ou no fio (7) em 100 camisas, sem camisa com os dois',0,'12/100 = 3/25.'],['O físico resolve (3/4) e o engenheiro também (5/7)',1],['A questão ser resolvida por pelo menos um deles',2,'1 − (1/4)(2/7) = 13/14.']]),
+
+bayesSim: el => {
+  el.innerHTML = `<h3>Simulador: o teste deu positivo. E agora?</h3>
+  <p class="ins">Mil pessoas fazem um exame. Mexa em quantas têm a doença e na qualidade do teste. A pergunta de Bayes: dado que deu positivo, qual a chance de ter mesmo a doença?</p>
+  ${[['by-p', 'Têm a doença (prevalência, %)', 1, 0.5, 30, 0.5], ['by-s', 'O teste acerta quem tem (sensibilidade, %)', 95, 50, 100, 1], ['by-f', 'Falso positivo em quem não tem (%)', 5, 0, 30, 1]].map(([id, t, v, a, b, s]) => `<label class="steps-lbl" for="${id}">${t}: <b data-v="${id}">${v}</b></label><input id="${id}" type="range" min="${a}" max="${b}" step="${s}" value="${v}" style="width:100%">`).join('')}
+  <div class="by-g" style="margin-top:8px"></div><div class="game-item by-out"></div>`;
+  function run() {
+    const g = id => +$('#' + id, el).value; ['by-p', 'by-s', 'by-f'].forEach(id => $(`[data-v="${id}"]`, el).textContent = fmt(g(id), 1));
+    const doentes = 1000 * g('by-p') / 100, vp = doentes * g('by-s') / 100, fp = (1000 - doentes) * g('by-f') / 100;
+    const nvp = Math.round(vp), nfp = Math.round(fp), nd = Math.round(doentes); const pr = nvp / ((nvp + nfp) || 1);
+    $('.by-g', el).innerHTML = `<div style="display:grid;grid-template-columns:repeat(50,1fr);gap:1px;max-width:520px" aria-hidden="true">${[...Array(1000)].map((_, i) => `<i style="display:block;aspect-ratio:1;border-radius:2px;background:${i < nvp ? 'var(--bad)' : i < nd ? 'var(--hl-p)' : i < nd + nfp ? 'var(--hl-y)' : 'var(--line)'}"></i>`).join('')}</div>
+      <p class="cap"><b style="color:var(--bad)">■</b> doente e positivo · <b style="color:var(--hl-p)">■</b> doente e negativo · <b style="color:var(--hl-y)">■</b> saudável mas positivo · cinza: saudável e negativo</p>`;
+    $('.by-out', el).innerHTML = `Positivos: ${nvp} doentes + ${nfp} saudáveis.<br>P(doença | positivo) = ${nvp} ÷ ${nvp + nfp} = <span class="mark">${fmt(pr * 100, 1)}%</span>${pr < 0.5 ? '<br><small>Quando a doença é rara, a maioria dos positivos é alarme falso!</small>' : ''}`;
+  }
+  el.addEventListener('input', run); run();
+},
+
+independe: S('Jogo: dependentes ou independentes?', 'Um acontecer muda a chance do outro?',
+  ['Independentes','Dependentes'],
+  [['Duas moedas jogadas ao mesmo tempo',0],['Tirar 2 cartas do baralho sem devolver a primeira',1,'Sem reposição, a segunda depende da primeira.'],['Tirar 2 moedas da gaveta COM reposição',0],['Chover hoje e o trânsito ficar lento',1],['O físico e o engenheiro resolvendo a questão, cada um sozinho',0,'Um não interfere no outro.'],['Preferir a marca A e ser mulher, quando P(A∩M) ≠ P(A)·P(M)',1,'Questão da aula: 0,1 ≠ 1/3 × 1/2.']]),
+
+distSim: el => {
+  el.innerHTML = `<h3>Simulador: monte a distribuição</h3>
+  <p class="ins">Escolha a distribuição e mexa nos parâmetros. A barra amarela é a mais provável.</p>
+  <div class="chips" role="group" aria-label="Distribuição">${['Binomial', 'Geométrica', 'Poisson'].map((t, i) => `<button class="cbtn${i ? '' : ' sel'}" type="button" data-t="${i}">${t}</button>`).join('')}</div>
+  <div class="dz-ctl"></div><div class="dz-g"></div><div class="game-item dz-out" style="font-size:16px"></div>`;
+  let t = 0;
+  const ctl = [[['dz-n', 'n (tentativas)', 10, 1, 30, 1], ['dz-p', 'p (chance de sucesso)', 0.5, 0.05, 0.95, 0.05]], [['dz-p', 'p (chance de sucesso)', 0.33, 0.05, 0.9, 0.01]], [['dz-l', 'λ (média no intervalo)', 2, 0.5, 15, 0.5]]];
+  function setCtl() { $('.dz-ctl', el).innerHTML = ctl[t].map(([id, tt, v, a, b, s]) => `<label class="steps-lbl" for="${id}">${tt}: <b data-v="${id}">${v}</b></label><input id="${id}" type="range" min="${a}" max="${b}" step="${s}" value="${v}" style="width:100%">`).join(''); $$('[data-t]', el).forEach(b => b.classList.toggle('sel', +b.dataset.t === t)); run(); }
+  function run() {
+    const g = id => +$('#' + id, el).value; ctl[t].forEach(([id]) => $(`[data-v="${id}"]`, el).textContent = fmt(g(id)));
+    let P, L, E, V, txt;
+    if (t === 0) { const n = g('dz-n'), p = g('dz-p'); P = [...Array(n + 1)].map((_, k) => comb(n, k) * p ** k * (1 - p) ** (n - k)); L = P.map((_, k) => n > 20 && k % 2 ? '' : String(k)); E = n * p; V = n * p * (1 - p); txt = `X = nº de sucessos em ${n} tentativas`; }
+    else if (t === 1) { const p = g('dz-p'), K = 15; P = [...Array(K)].map((_, i) => (1 - p) ** i * p); L = P.map((_, i) => String(i + 1)); E = 1 / p; V = (1 - p) / p ** 2; txt = 'X = em qual tentativa sai o 1º sucesso'; }
+    else { const l = g('dz-l'), K = Math.max(10, Math.ceil(l * 2.2)); P = [...Array(K)].map((_, k) => Math.exp(-l) * l ** k / fact(k)); L = P.map((_, k) => K > 22 && k % 2 ? '' : String(k)); E = l; V = l; txt = 'X = quantos eventos no intervalo'; }
+    const mx = P.indexOf(Math.max(...P));
+    $('.dz-g', el).innerHTML = barras(P, L, 'var(--hl-b)', 320, 140, mx);
+    $('.dz-out', el).innerHTML = `${txt}<br>Média E(X) = <b>${fmt(E)}</b> · Variância = <b>${fmt(V)}</b> · mais provável: X = <b>${L[mx] || mx}</b> (${fmt(P[mx] * 100, 1)}%)`;
+  }
+  el.addEventListener('input', run);
+  el.addEventListener('click', e => { const v = e.target.dataset && e.target.dataset.t; if (v != null) { t = +v; setCtl(); } });
+  setCtl();
+},
+
+qualDist: S('Jogo: qual distribuição?', 'Leia a situação e escolha o modelo.',
+  ['Bernoulli','Binomial','Geométrica','Hipergeométrica','Poisson'],
+  [['Uma única peça é inspecionada: boa ou ruim?',0],['Nº de caras em 10 lançamentos de moeda',1],['Quantas vezes jogar o dado até sair o primeiro 2',2],['Tirar 5 bolas de uma urna SEM reposição e contar as brancas',3,'Sem reposição e população finita = hipergeométrica.'],['Chamadas que um posto policial recebe por dia',4,'Contagem de eventos num intervalo de tempo.'],['Erros de digitação a cada 5 páginas de jornal',4],['Nº de meninas entre 3 filhos',1],['Idas ao mercado até achar o produto pela primeira vez',2]]),
+
+icSim: el => {
+  el.innerHTML = `<h3>Simulador: o que "95% de confiança" quer dizer</h3>
+  <p class="ins">A média verdadeira é 50 (linha vermelha). Cada traço é o intervalo de uma amostra diferente. Mude a confiança e o tamanho da amostra e conte quantos intervalos pegam a média verdadeira.</p>
+  <div class="chips" role="group" aria-label="Confiança">${[90, 95, 99].map(c => `<button class="cbtn${c === 95 ? ' sel' : ''}" type="button" data-c="${c}">${c}%</button>`).join('')}</div>
+  <label class="steps-lbl" for="ic-n">Tamanho de cada amostra: <b class="ic-nv">30</b></label><input id="ic-n" type="range" min="5" max="200" step="5" value="30" style="width:100%">
+  <div class="row"><button class="btn" type="button" data-novo="1">Sortear 40 amostras</button></div>
+  <div class="ic-g"></div><p class="fb ic-fb" aria-live="polite"></p>`;
+  let c = 95; const z = { 90: 1.645, 95: 1.96, 99: 2.576 }, sig = 10;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  function run() {
+    const n = +$('#ic-n', el).value; $('.ic-nv', el).textContent = n; $$('[data-c]', el).forEach(b => b.classList.toggle('sel', +b.dataset.c === c));
+    const e = z[c] * sig / Math.sqrt(n), X = x => 160 + (x - 50) * 16; let ok = 0;
+    const lin = [...Array(40)].map((_, i) => { const m = 50 + gauss() * sig / Math.sqrt(n), pega = Math.abs(m - 50) <= e; ok += pega;
+      return `<line x1="${X(m - e).toFixed(1)}" x2="${X(m + e).toFixed(1)}" y1="${8 + i * 5}" y2="${8 + i * 5}" stroke="${pega ? 'var(--pen)' : 'var(--bad)'}" stroke-width="${pega ? 2 : 3}"/><circle cx="${X(m).toFixed(1)}" cy="${8 + i * 5}" r="1.8" fill="var(--ink)"/>`; }).join('');
+    $('.ic-g', el).innerHTML = `<svg viewBox="0 0 320 212" style="width:100%;max-width:560px" role="img" aria-label="40 intervalos de confiança"><line x1="160" y1="2" x2="160" y2="208" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>${lin}</svg>`;
+    const fb = $('.ic-fb', el); fb.className = 'fb ic-fb ok';
+    fb.innerHTML = `<b>${ok} de 40</b> intervalos (${fmt(ok / 40 * 100, 0)}%) pegaram a média verdadeira. Margem de erro: ±${fmt(e)}. Mais confiança = intervalo mais largo; amostra maior = mais estreito.`;
+  }
+  el.addEventListener('input', run);
+  el.addEventListener('click', e => { const d = e.target.dataset || {}; if (d.c) { c = +d.c; run(); } if (d.novo) run(); });
+  run();
+},
+
+erroTipo: S('Jogo: erro tipo I, tipo II ou acerto?', 'H0 = "o réu é inocente" / "o remédio não funciona".',
+  ['Erro tipo I','Erro tipo II','Decisão correta'],
+  [['Condenar um réu inocente',0,'Rejeitar H0 verdadeira.'],['Absolver um réu culpado',1,'Não rejeitar H0 falsa.'],['Dizer que o remédio funciona quando na verdade não funciona',0],['O remédio funciona, mas o teste não conseguiu mostrar',1],['p-valor = 0,30 com α = 0,05, e o remédio de fato não funciona: não rejeito H0',2],['Rejeitar H0 quando ela é falsa',2]]),
+
+pandasCmd: S('Jogo: o que esse comando faz?', 'Comandos do Pandas que mais aparecem na aula.',
+  ['Ler dados','Explorar','Limpar','Transformar','Juntar/agrupar'],
+  [['pd.read_csv("vendas.csv")',0],['df.head() e df.describe()',1,'Primeiras linhas e resumo estatístico.'],['df.dropna()',2,'Remove linhas com dados faltando.'],['df["idade"].fillna(df["idade"].mean())',2,'Preenche o que falta com a média da coluna.'],['df["C"].apply(lambda x: x*x)',3,'Eleva cada valor ao quadrado.'],['df.groupby("cidade")["valor"].sum()',4],['pd.merge(clientes, pedidos, on="id")',4,'Junta duas tabelas pela chave.'],['df.info()',1]]),
+
+grafico: S('Jogo: qual gráfico usar?', 'Numérico, categórico ou temporal? Cada tipo de dado pede um gráfico.',
+  ['Histograma','Dispersão','Barras','Linha','Boxplot'],
+  [['Distribuição de frequência das idades dos clientes',0,'O gráfico típico das distribuições de frequência.'],['Relação entre altura e peso de 200 pessoas',1],['Vendas por região (Norte, Sul, Sudeste…)',2,'Dado categórico.'],['Passageiros de janeiro a outubro',3,'Dado temporal pede linha.'],['Achar outliers e ver a mediana e os quartis',4],['Quantidade de alunos por curso',2]]),
+
+etapas: el => ordem(el, { titulo: 'Jogo: o caminho da análise no Python', ins: 'Do ambiente vazio até o gráfico. Toque no que vem primeiro.',
+  passos: ['Criar o ambiente virtual (venv)', 'Instalar e importar pandas e matplotlib', 'Ler o arquivo com read_csv', 'Olhar com head(), info() e describe()', 'Tratar nulos e outliers', 'Transformar e agrupar (apply, groupby)', 'Fazer o gráfico', 'Sair do ambiente com deactivate'] }),
+
+scipyFunc: S('Jogo: qual função do SciPy?', 'pmf, pdf ou cdf?',
+  ['pmf','pdf','cdf'],
+  [['P(X = 3) numa binomial',0,'Probability mass function: variável discreta.'],['A altura da curva normal num ponto',1,'Probability density function: variável contínua.'],['P(X ≤ 1) para o tempo de vida exponencial',2,'Cumulative distribution function: a acumulada.'],['poisson.___(70, 50): exatamente 70 chamadas',0],['norm.___(0) = 0,5',2],['A função de densidade da normal',1]]),
+
+pyCalc: el => {
+  const L = [
+    ['Binomial: 2 caras em 10 lançamentos', 'binom.pmf(2, 10, 0.5)', () => comb(10, 2) * 0.5 ** 10],
+    ['Binomial: no mínimo 2 caras em 10', '1 - binom.cdf(1, 10, 0.5)', () => 1 - (1 + 10) / 1024],
+    ['Poisson: 3 chamadas num dia (média 2)', 'poisson.pmf(3, 2)', () => Math.exp(-2) * 8 / 6],
+    ['Poisson: 1 reclamação em 10 min (5 por hora)', 'poisson.pmf(1, 5/6)', () => 5 / 6 * Math.exp(-5 / 6)],
+    ['Geométrica: 1º "2" no 4º lançamento do dado', 'geom.pmf(4, 1/6)', () => (5 / 6) ** 3 / 6],
+    ['Exponencial: celular dura menos de 1 ano (média 2)', 'expon.cdf(1, scale=2)', () => 1 - Math.exp(-0.5)],
+    ['Hipergeométrica: 2 brancas tirando 5 de 10 brancas + 20 pretas', 'hypergeom.pmf(2, 30, 10, 5)', () => comb(10, 2) * comb(20, 3) / comb(30, 5)]];
+  el.innerHTML = `<h3>Simulador: o Python faz a conta</h3>
+  <p class="ins">Escolha o problema e veja a linha de código do SciPy (from scipy.stats import …) e o resultado. Todos são exercícios das aulas.</p>
+  <div class="chips" role="group" aria-label="Problemas">${L.map((x, i) => `<button class="cbtn${i ? '' : ' sel'}" type="button" data-k="${i}">${x[0]}</button>`).join('')}</div>
+  <div class="game-item pc-out" style="font-family:ui-monospace,Menlo,monospace;font-size:16px"></div>`;
+  const show = k => { $('.pc-out', el).innerHTML = `&gt;&gt;&gt; ${L[k][1]}<br><span class="mark">${L[k][2]().toFixed(4)}</span>`; $$('[data-k]', el).forEach(b => b.classList.toggle('sel', +b.dataset.k === k)); };
+  el.addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.k; if (k != null) show(+k); });
+  show(0);
+},
+
+bibliotecas: S('Jogo: qual biblioteca?', 'Cada biblioteca do Python tem a sua função.',
+  ['NumPy','Pandas','Matplotlib','Seaborn','Plotly','SciPy'],
+  [['Arrays numéricos e computação científica (não faz gráfico)',0,'Questão da aula: NumPy não é de gráfico.'],['DataFrames: ler, limpar e agrupar tabelas',1],['plt.hist(vendas_mensais); plt.show()',2],['Gráficos estatísticos bonitos com pouco código, feito em cima do Matplotlib',3],['Gráficos interativos, ótimos no Jupyter',4],['binom.pmf, poisson.pmf e norm.cdf',5]])
 });
 
 /* ============ quiz ============ */
