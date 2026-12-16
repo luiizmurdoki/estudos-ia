@@ -1609,9 +1609,117 @@ const DISC = [
       {q:'Qual é um direito do titular de dados pessoais pela LGPD?', o:['Explorar comercialmente os dados','Tratamento indiscriminado de dados sensíveis','Acesso, retificação, exclusão, portabilidade e oposição','Nenhum'], a:2, p:'Mais controle e transparência para o titular.'}],
     videos:['governança de dados o que é','DAMA DMBOK explicado','qualidade de dados dimensões','metadados o que são exemplos']
   }]},
-{ id:'d8', n:8, sem:2, cor:'g', status:'breve', nome:'Direito Cibernético, LGPD e Ética', curto:'Direito, LGPD e Ética',
+{ id:'d8', n:8, sem:2, cor:'g', status:'pronto', nome:'Direito Cibernético, LGPD e Ética', curto:'Direito, LGPD e Ética',
   resumo:'As leis do mundo digital: Marco Civil, LGPD, crimes cibernéticos, compliance, contratos digitais e fake news.',
-  aulas:[{t:'Fundamentos do direito cibernético', s:'Constituição, Marco Civil da Internet e LGPD'},{t:'Direito cibernético privado', s:'Propriedade intelectual, contratos, consumidor e trabalho'},{t:'Direito penal cibernético', s:'Compliance, Lei Anticorrupção e lavagem de dinheiro'},{t:'Política e direito cibernético', s:'Fake news, constitucionalismo e jurisdição digital'}]},
+  aulas:[
+  { id:'a1', t:'Fundamentos do direito cibernético', pdf:'01612.pdf', min:20,
+    frase:'A internet tem lei: o <span class="mark">Marco Civil</span> diz como a rede funciona e a <span class="mark">LGPD</span> diz como tratar os dados das pessoas.',
+    img:'dirFund', leg:'À esquerda, o caminho do Marco Civil: terminal, provedor de conexão e aplicações, com o prazo de guarda de cada um. À direita, os personagens da LGPD.',
+    conceitos:[
+      {k:'Ciências da informação', hot:1, d:'<b>Informática</b>: armazenar e processar a informação de forma eletrônica e automática. <b>Telemática</b>: <b>transmitir</b> a informação entre aparelhos (a internet é o exemplo). <b>Ciência da informação</b>: estuda a informação em si.'},
+      {k:'A tecnologia muda o Direito', hot:1, d:'Muda as leis (Marco Civil, LGPD, EC 85/2015), os tribunais (Juízo 100% Digital, CNJ 345/2020) e até a <b>forma de interpretar</b> o Direito (dá pra penhorar criptoativos?).'},
+      {k:'Conceitos do Marco Civil', hot:1, d:'<b>Terminal</b>: qualquer aparelho conectado. <b>Conexão</b>: habilitar o terminal na infraestrutura da internet (feita pelo provedor de conexão). <b>Aplicação</b>: tudo o que se acessa depois de conectado.'},
+      {k:'Guarda de registros', hot:1, d:'Provedor de <b>conexão</b>: <b>1 ano</b>. Provedor de <b>aplicação</b>: <b>6 meses</b>. Registro = data, hora, fuso, IP e porta lógica.'},
+      {k:'Neutralidade e responsabilidade', hot:1, d:'<b>Neutralidade da rede</b>: sem discriminar dados por serviço ou usuário. Pela lei (art. 19), a plataforma responde pelo conteúdo de terceiros se não remover após <b>ordem judicial</b>; nudez íntima basta a notificação. (Em 2025 o STF ampliou esses casos; isso não está na apostila.)'},
+      {k:'Constituição e tecnologia', d:'A tecnologia toca os 3 grupos de normas: <b>estruturação do Estado</b> (voto eletrônico, processo legislativo), <b>direitos fundamentais</b> (privacidade × liberdade) e <b>normas programáticas</b> (o Estado deve fomentar a inovação, arts. 218 e 219).'},
+      {k:'Dado pessoal (LGPD)', hot:1, d:'Informação que identifica uma pessoa <b>direta ou indiretamente</b>: conceito <b>expansionista</b> (o reducionista só aceitaria o dado que já identifica). <b>Sensível</b>: raça, religião, opinião política, saúde, vida sexual, genética, biometria.'},
+      {k:'Personagens da LGPD', hot:1, d:'<b>Titular</b> (dono do dado), <b>controlador</b> (decide), <b>operador</b> (executa em nome do controlador), <b>encarregado</b> (canal com titulares e ANPD) e <b>ANPD</b> (fiscaliza).'}],
+    gancho:'Conexão guarda 1 ano, aplicação guarda 6 meses ("o app esquece mais rápido"). Na LGPD: o controlador manda, o operador faz.',
+    pegadinhas:[
+      '<b>Conexão</b> é a habilitação do terminal na rede; <b>aplicação</b> é o que você usa depois. Não são a mesma coisa.',
+      'A LGPD é <b>expansionista</b>: dado que permite identificar indiretamente (cruzando com outros) também é pessoal.',
+      'Telemática é sobre <b>transmitir</b>; informática é sobre armazenar e processar.'],
+    demos:['conexaoApl','guardaSim','dadoPessoal','lgpdPapeis'],
+    prova:[
+      {q:'Segundo o Marco Civil da Internet, o que identifica a habilitação do usuário à infraestrutura da internet?', o:['Aplicação de internet','Conexão de internet','Terminal','Domínio'], a:1, p:'Feita pelo provedor de conexão.'},
+      {q:'Sobre os impactos das tecnologias da informação no Direito, é correto afirmar:', o:['A telemática estuda o armazenamento da informação','A tecnologia altera também a forma como os intérpretes avaliam o próprio Direito','A tecnologia só muda as leis, não a interpretação','A informática estuda a informação em si'], a:1, p:'Muda leis, tribunais e interpretação.'},
+      {q:'Sobre o conceito de dado pessoal na LGPD:', o:['Só é pessoal o dado que identifica diretamente (reducionista)','Adota o conceito expansionista: toda informação capaz de identificar direta ou indiretamente','Dado de empresa é dado pessoal','Dado anonimizado é sempre pessoal'], a:1, p:'Art. 5º, I, da LGPD.'},
+      {q:'Sobre a Constituição Federal e as tecnologias da informação:', o:['A Constituição não fala de inovação','A tecnologia influencia a estruturação do Estado, os direitos fundamentais e as normas programáticas de inovação','As liberdades sempre prevalecem sobre a privacidade','Só o direito penal é afetado'], a:1, p:'Os três grupos de normas.'},
+      {q:'Por quanto tempo o provedor de aplicação deve guardar os registros de acesso?', o:['1 mês','6 meses','1 ano','5 anos'], a:1, p:'Conexão: 1 ano.'},
+      {q:'Na LGPD, quem toma as decisões sobre o tratamento dos dados pessoais?', o:['Operador','Titular','Controlador','Encarregado'], a:2, p:'O operador só executa em nome dele.'},
+      {q:'Qual destes é dado pessoal sensível?', o:['Nome','E-mail','Convicção religiosa','Endereço'], a:2, p:'Raça, religião, política, saúde, sexo, genética, biometria.'}],
+    videos:['marco civil da internet explicado','LGPD resumo controlador operador encarregado','neutralidade da rede o que é','dado pessoal sensível LGPD exemplos']
+  },
+  { id:'a2', t:'Direito cibernético privado', pdf:'01487.pdf', min:20,
+    frase:'Quem é dono do <span class="mark">software</span>, da <span class="mark">marca</span> e do <span class="mark">contrato</span> que nasce na internet? O Direito privado responde.',
+    img:'dirPriv', leg:'À esquerda, as 3 leis da propriedade intelectual. À direita, a diferença entre publicidade enganosa e abusiva pelo CDC.',
+    conceitos:[
+      {k:'Direito autoral e software', hot:1, d:'<b>Lei 9.610/98</b> protege obras (texto, música, foto). <b>Lei 9.609/98</b> protege software. O <b>registro</b> do software no INPI é <b>opcional</b>.'},
+      {k:'De quem é o software?', hot:1, d:'Feito para o trabalho, no contrato: do <b>empregador</b>. É do <b>empregado</b> quando não tem relação com o contrato e não usa recursos, informações, equipamentos ou segredos do empregador (art. 4º).'},
+      {k:'Propriedade industrial', hot:1, d:'<b>Lei 9.279/96</b>, registro no <b>INPI</b>: marcas, patentes de <b>invenção</b> e de <b>modelo de utilidade</b>, desenho industrial.'},
+      {k:'Marca × domínio', hot:1, d:'A marca só vence o nome de domínio se já tinha proteção <b>antes</b> do domínio: pelo <b>registro prévio</b> ou por ser de <b>alto renome</b>.'},
+      {k:'Documentos e contratos digitais', hot:1, d:'"Digital" e "eletrônico" são conceitos diferentes, mas na prática a diferença <b>não muda a validade</b>. Assinatura com certificado <b>ICP-Brasil</b> (MP 2.200-2/2001) tem presunção de autenticidade.'},
+      {k:'Consumidor na internet', hot:1, d:'<b>Enganosa</b>: apresenta o produto ou o serviço diferente do real. <b>Abusiva</b>: explora uma vulnerabilidade extra, como a de crianças (unboxing com crianças).'},
+      {k:'Startups', d:'Na <b>fase de criação</b>, o <b>memorando de entendimentos</b> regula a relação dos sócios fundadores. Investidores-anjos (pessoas físicas) e o <b>Marco Legal das Startups</b> (LC 182/2021).'},
+      {k:'Trabalho', d:'O <b>teletrabalho</b> está na CLT (desde 2017). Para o TST, o empregador <b>pode acessar</b> equipamentos corporativos para produzir prova: a privacidade é relativizada.'}],
+    gancho:'Autoral = arte (9.610). Software = código (9.609). Industrial = INPI (9.279). Enganosa mente sobre o produto; abusiva explora quem é frágil.',
+    pegadinhas:[
+      'Software <b>não precisa</b> de registro no INPI para ser protegido: é recomendável, mas opcional.',
+      'A marca <b>não vence sempre</b> o domínio: precisa de registro anterior ou alto renome.',
+      'Unboxing com crianças é publicidade <b>abusiva</b>, não enganosa.'],
+    demos:['propInt','publicidade','startupOrdem'],
+    prova:[
+      {q:'Sobre o conflito entre marca e nome de domínio na internet:', o:['A marca sempre prevalece','A marca só prevalece se tiver proteção anterior ao domínio, pelo registro ou por ser de alto renome','O domínio sempre prevalece','Só a marca de alto renome prevalece'], a:1, p:'Registro prévio OU alto renome.'},
+      {q:'Sobre os direitos do software desenvolvido por um empregado:', o:['Sempre pertencem ao empregador','Sempre pertencem ao empregado','Só existem se o software for registrado no INPI','Pertencem ao empregado quando não têm relação com o contrato nem usam recursos do empregador'], a:3, p:'Art. 4º da Lei de Software.'},
+      {q:'Sobre contrato digital e contrato eletrônico:', o:['São idênticos em tudo','São diferentes, e por isso um deles não tem validade','Não são conceitos equivalentes, mas a diferença não tem utilidade prática relevante para a validade','Contrato digital é sempre inválido'], a:2, p:'Diferença conceitual, sem efeito prático.'},
+      {q:'Vídeo de unboxing com crianças para vender brinquedos, pelo CDC, pode ser:', o:['Publicidade enganosa','Publicidade abusiva','Publicidade permitida sempre','Propaganda comparativa'], a:1, p:'Explora a vulnerabilidade da criança.'},
+      {q:'Quando e para que se faz o memorando de entendimentos numa startup?', o:['Na venda da empresa, para fixar o preço','Na fase de criação, para regular a relação dos sócios fundadores','Só depois do primeiro investimento','Para registrar a marca'], a:1, p:'Traz segurança jurídica desde o começo.'},
+      {q:'Sobre direito do trabalho e tecnologia:', o:['O teletrabalho não tem previsão em lei','O TST proíbe o acesso aos equipamentos corporativos','Para o TST, o empregador pode acessar dispositivos corporativos para fins de prova','O custeio é sempre do empregado'], a:2, p:'A privacidade é relativizada no equipamento da empresa.'},
+      {q:'Qual lei trata de marcas e patentes?', o:['Lei 9.610/98','Lei 9.609/98','Lei 9.279/96','Lei 13.709/18'], a:2, p:'Lei da Propriedade Industrial, com registro no INPI.'}],
+    videos:['lei de software 9609 direitos do empregado','marca versus domínio internet conflito','publicidade enganosa e abusiva CDC diferença','memorando de entendimentos startup sócios']
+  },
+  { id:'a3', t:'Direito penal cibernético e compliance', pdf:'01492.pdf', min:20,
+    frase:'Golpe na internet é <span class="mark">crime com nome e artigo</span>. E as empresas, pelo <span class="mark">compliance</span>, precisam se vigiar por dentro.',
+    img:'dirPenal', leg:'À esquerda, a diferença que mais cai: furto mediante fraude (o golpista tira) e estelionato (a vítima entrega). À direita, a autorregulação regulada do compliance.',
+    conceitos:[
+      {k:'Princípios penais', hot:1, d:'<b>Legalidade</b>: só é crime o que a lei diz. <b>Anterioridade</b>: a lei tem que existir antes do fato. <b>Culpabilidade</b>: proíbe a responsabilidade objetiva; exige <b>vontade e consciência</b> do agente.'},
+      {k:'Invasão de dispositivo', hot:1, d:'Art. 154-A do Código Penal, criado pela <b>Lei Carolina Dieckmann</b> (12.737/2012) depois do vazamento das fotos da atriz; pena aumentada pela Lei 14.155/2021.'},
+      {k:'Furto × estelionato', hot:1, d:'<b>Furto mediante fraude</b>: a fraude afasta a vigilância e o agente <b>subtrai</b>. <b>Estelionato</b> (art. 171): a vítima é <b>enganada e entrega</b> (golpe do WhatsApp). Pela internet: 4 a 8 anos.'},
+      {k:'Crimes contra a honra', hot:1, d:'<b>Calúnia</b>: acusar falsamente de um <b>crime</b>. <b>Difamação</b>: fato desonroso que <b>não é crime</b>. <b>Injúria</b>: xingamento, ofende a dignidade. Também valem em redes sociais.'},
+      {k:'Prova digital', d:'Para valer, a prova digital precisa de <b>preservação</b>, <b>integridade</b> e <b>autenticidade</b> (ata notarial, hash, cadeia de custódia).'},
+      {k:'Compliance', hot:1, d:'Estar em <b>conformidade</b> com leis e normas. Fundamento: <b>autorregulação regulada</b>: o Estado dá a moldura e a empresa se regula por dentro (código de conduta, canal de denúncia, treinamento, auditoria).'},
+      {k:'Lei Anticorrupção', hot:1, d:'<b>Lei 12.846/2013</b> (Lei da Empresa Limpa): a empresa responde <b>objetivamente</b> nas esferas <b>civil e administrativa</b> por atos contra a administração pública, mesmo sem punição das pessoas. <b>Não</b> há responsabilidade penal da pessoa jurídica.'}],
+    gancho:'Se a vítima ENTREGOU = estelionato. Se o golpista PEGOU = furto. Calúnia = crime inventado; difamação = fofoca desonrosa.',
+    pegadinhas:[
+      'O golpe do WhatsApp é <b>estelionato</b>, não furto mediante fraude.',
+      'Quem exige vontade e consciência é a <b>culpabilidade</b>, não a legalidade.',
+      'A Lei Anticorrupção <b>não</b> traz responsabilidade penal da empresa (seria inconstitucional).'],
+    demos:['crimeQual','complianceJ'],
+    prova:[
+      {q:'Sobre os princípios do direito penal, é correto afirmar:', o:['O princípio da legalidade exige consciência e vontade do agente','O princípio da culpabilidade exige consciência e vontade do agente direcionadas à conduta criminosa','A culpabilidade exige lei prévia definindo o crime','O direito penal serve só para punir'], a:1, p:'Lei prévia é a anterioridade/legalidade.'},
+      {q:'O golpe do WhatsApp, quando alguém se passa pelo dono do número para pedir dinheiro a parentes, é exemplo de:', o:['Furto mediante fraude','Estelionato','Difamação','Invasão de dispositivo'], a:1, p:'A vítima entrega, enganada.'},
+      {q:'A autorregulação regulada, fundamento do compliance:', o:['É sinônimo de compliance','É sinônimo de ética empresarial','Complementa a regulação do Estado: a organização se regula internamente dentro do quadro legal','Dispensa as leis'], a:2, p:'O Estado dá a moldura.'},
+      {q:'A Lei Anticorrupção NÃO trata de:', o:['Responsabilidade da empresa independente das pessoas envolvidas','Responsabilidade penal da pessoa jurídica','Responsabilidade civil da pessoa jurídica','Responsabilidade administrativa da pessoa jurídica'], a:1, p:'Só civil e administrativa.'},
+      {q:'Postar, mentindo, que uma pessoa desviou dinheiro da empresa (um crime) é:', o:['Calúnia','Difamação','Injúria','Estelionato'], a:0, p:'Imputar falsamente um crime.'},
+      {q:'Qual lei inseriu no Código Penal o crime de invasão de dispositivo informático?', o:['Lei Carolina Dieckmann (12.737/2012)','Marco Civil','LGPD','Lei Anticorrupção'], a:0, p:'Art. 154-A do CP.'}],
+    videos:['lei carolina dieckmann invasão de dispositivo','estelionato x furto mediante fraude diferença','calúnia difamação injúria diferença','compliance o que é lei anticorrupção']
+  },
+  { id:'a4', t:'Política e direito cibernético', pdf:'01863.pdf', min:20,
+    frase:'Na internet, a mesma rede que <span class="mark">lucra com o clique</span> é quem <span class="mark">decide o que sai do ar</span>. Isso precisa de regras de democracia.',
+    img:'dirPol', leg:'À esquerda, o ciclo da economia do clique, que alimenta a desinformação. À direita, as garantias que a jurisdição digital deveria seguir.',
+    conceitos:[
+      {k:'Regras não escritas da democracia', hot:1, d:'Levitsky e Ziblatt (Como as democracias morrem): <b>mútua tolerância</b> (o rival é legítimo) e <b>autocontenção institucional</b> (não usar todo o poder que se tem). Sinais de autoritarismo: rejeitar as regras, negar a legitimidade do oponente, tolerar violência, querer calar a mídia.'},
+      {k:'Desinformação e milícia digital', hot:1, d:'Elementos: criar e postar mentira <b>de propósito</b>, falar para um público descolado da realidade, <b>manipular</b> para lucro político ou financeiro, <b>bolhas</b> do algoritmo. Quem compartilha sem intenção (culposamente) <b>não</b> é elemento do fenômeno.'},
+      {k:'Constitucionalismo digital', hot:1, d:'Duas vertentes: <b>antagônica</b> (a internet como mundo à parte, que não precisaria das leis do mundo real) e <b>harmônica</b> (constituição e democracia convivendo no on-line).'},
+      {k:'Democracia cultural', d:'Ideia de Jack Balkin (Yale): a internet <b>democratiza a produção de cultura</b>, todos podem criar e se apropriar dela. Critica priorizar o conteúdo deliberado em vez das <b>pessoas</b> que deliberam.'},
+      {k:'Contradição brasileira', d:'A internet avança, mas não chega igual a todos (zona rural, qualidade do sinal). Por isso não dá pra dizer que todos podem <b>fiscalizar o poder</b> pela rede.'},
+      {k:'Jurisdição digital', hot:1, d:'A plataforma assume o papel de <b>juíza</b> do conflito on-line. Problema: é o <b>mesmo ator que lucra</b> com o conteúdo (economia do clique, monetização). Deve garantir procedimento, <b>contraditório</b>, motivação pública no local da violação, recurso e acesso à Justiça.'},
+      {k:'Constitucionalismo × democracia', d:'Constitucionalismo = limites ao poder e proteção de direitos (inclusive de minorias). Democracia = <b>regra da maioria</b>. A Constituição de 1988 tem desenho para os dois.'}],
+    gancho:'Quem ganha com o clique não pode julgar sozinho: contraditório, justificativa pública e recurso.',
+    pegadinhas:[
+      'A tia que compartilha fake news <b>sem saber</b> (culposa) não é elemento do fenômeno desinformativo.',
+      'Na jurisdição digital, a justificativa pode (e deve) ser publicada <b>no próprio perfil</b> onde ocorreu a violação.',
+      'A Constituição de 1988 <b>tem</b> desenho institucional para a regra da maioria (e protege minorias).'],
+    demos:['desinfo','jurisdicao'],
+    prova:[
+      {q:'Sobre os princípios implícitos da democracia, é INCORRETO dizer:', o:['Mútua tolerância é aceitar que os partidos são rivais legítimos','Autocontenção institucional é limitar o uso das próprias prerrogativas','Rejeitar as regras e negar legitimidade ao oponente são sinais de democracia saudável','Tolerar violência é sinal de autoritarismo'], a:2, p:'São sinais de autoritarismo.'},
+      {q:'Qual destes NÃO é elemento do fenômeno desinformativo?', o:['Criar e postar mentira deliberadamente','Manipular a percepção para obter lucro','Bolhas criadas pelo algoritmo','O indivíduo que, sem intenção, compartilha o conteúdo'], a:3, p:'A conduta culposa não entra.'},
+      {q:'Sobre a contradição do constitucionalismo digital no Brasil, é INCORRETO dizer:', o:['A internet no campo não acompanha a das cidades','A qualidade do serviço varia entre regiões','Como a internet é igual em todo o país, todos podem fiscalizar o poder amplamente','O acesso desigual limita a participação'], a:2, p:'O acesso não é igual.'},
+      {q:'Sobre a democracia cultural, NÃO é possível dizer que:', o:['Foi idealizada por Jack Balkin','Democratiza os meios de produção da cultura','Fomenta a criatividade e a participação','Prioriza o conteúdo deliberado em vez das pessoas que deliberam'], a:3, p:'Ela critica essa visão.'},
+      {q:'Sobre a tensão entre constitucionalismo e democracia, NÃO é possível dizer que:', o:['O constitucionalismo busca limitar o poder e proteger direitos','A Constituição de 1988 não traz desenho institucional para a regra da maioria','A democracia se expressa pela representação popular','A Constituição protege minorias'], a:1, p:'Ela traz, sim.'},
+      {q:'Na jurisdição digital, é acertado dizer:', o:['Só o suposto ofensor deve ser comunicado','O provedor dispensa procedimento para notificações','A fundamentação pode ser publicada no próprio perfil ou site onde ocorreu a violação','O contraditório é dispensado'], a:2, p:'Mais transparência e publicidade.'}],
+    videos:['como as democracias morrem resumo','constitucionalismo digital explicado','desinformação fake news algoritmo bolhas','moderação de conteúdo plataformas devido processo']
+  }]},
 { id:'d9', n:9, sem:2, cor:'y', status:'breve', nome:'Gerenciamento Ágil e DevOps', curto:'Ágil e DevOps',
   resumo:'Como times entregam software rápido e com qualidade: DevOps, CI/CD, Azure DevOps, PMBOK 7 e Scrum.',
   aulas:[{t:'Fundamentos DevOps', s:'Cultura, entrega contínua e as 3 maneiras'},{t:'DevOps na prática', s:'Azure DevOps'},{t:'Frameworks ágeis no PMBOK', s:'Princípios e domínios de desempenho'},{t:'Práticas gerenciais com Scrum', s:'Pilares, papéis, eventos e artefatos'}]},
@@ -3499,6 +3607,168 @@ qualidade: S('Jogo: qual dimensão da qualidade falhou?', 'As 6 dimensões da au
 papeis: S('Jogo: qual papel na governança de dados?', 'Os papéis da aula, por área.',
   ['Comitê de curadores','Curador de negócio','Curador corporativo','DPO (encarregado)','Curador técnico'],
   [['Define políticas e toma decisões estratégicas sobre os dados',0],['Representa a área de negócio: define metadados e aponta problemas de qualidade',1],['Gestor com poder de decisão que mantém o glossário de termos de negócio',2],['Recebe reclamações dos titulares e fala com a ANPD (LGPD)',3],['Projeta a integração dos dados e domina as ferramentas de extração',4]])
+});
+
+/* ============ disciplina 8: direito cibernético, LGPD e ética ============ */
+Object.assign(IMG, {
+dirFund: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 260" role="img" aria-label="Marco Civil da Internet: o terminal entra na internet pelo provedor de conexão, que guarda registros por 1 ano, e usa aplicações, cujo provedor guarda registros por 6 meses">
+  ${AR('ardf')}
+  <text x="10" y="22" class="t-d" font-size="15">MARCO CIVIL (LEI 12.965/14)</text>
+  ${box(10, 40, 70, 44, 'var(--card)', 'terminal', 'celular, PC')}
+  <path class="flow" d="M82 62 H100" stroke="var(--pen)" stroke-width="3" marker-end="url(#ardf)"/>
+  ${box(104, 36, 146, 52, 'var(--hl-b)', 'Provedor de conexão', 'liga você à rede', 'seq d1')}
+  <path class="flow" d="M176 90 V108" stroke="var(--pen)" stroke-width="3" marker-end="url(#ardf)"/>
+  ${box(104, 112, 146, 52, 'var(--hl-g)', 'Aplicações', 'apps e sites que usa', 'seq d2')}
+  <text x="10" y="196" font-size="12.5" font-weight="800">Guarda obrigatória dos registros:</text>
+  <text class="seq d3" x="10" y="216" font-size="12.5">conexão: <tspan font-weight="800">1 ano</tspan> · aplicação: <tspan font-weight="800">6 meses</tspan></text>
+  <text x="10" y="240" font-size="11.5" class="t-m">Neutralidade: nenhum pacote é tratado</text>
+  <text x="10" y="255" font-size="11.5" class="t-m">diferente por serviço ou usuário.</text>
+</svg>
+<svg viewBox="0 0 260 260" role="img" aria-label="LGPD: o titular é dono dos dados, o controlador decide, o operador executa e o encarregado faz a ponte com a ANPD">
+  ${AR('ardf2')}
+  <text x="10" y="22" class="t-d" font-size="15">LGPD (LEI 13.709/18)</text>
+  ${box(80, 34, 100, 40, 'var(--hl-y)', 'Titular', 'dono do dado', 'seq d0')}
+  ${box(10, 104, 110, 46, 'var(--hl-p)', 'Controlador', 'decide o que fazer', 'seq d1')}
+  ${box(140, 104, 110, 46, 'var(--hl-b)', 'Operador', 'executa a mando', 'seq d2')}
+  ${box(10, 176, 110, 46, 'var(--hl-g)', 'Encarregado', '(DPO) a ponte', 'seq d3')}
+  ${box(140, 176, 110, 46, 'var(--card)', 'ANPD', 'fiscaliza e multa', 'seq d4')}
+  <path d="M120 127 H136" stroke="var(--ink)" stroke-width="2" marker-end="url(#ardf2)"/>
+  <path d="M65 152 V172" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M122 199 H136" stroke="var(--ink)" stroke-width="2" marker-end="url(#ardf2)"/>
+  <path d="M110 76 L80 100" stroke="var(--ink)" stroke-width="2" marker-end="url(#ardf2)"/>
+  <text x="10" y="248" font-size="11.5" class="t-m">Dado pessoal: identifica OU pode identificar.</text>
+</svg></div>`,
+
+dirPriv: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="As três leis da propriedade intelectual: direito autoral, software e propriedade industrial">
+  <text x="10" y="22" class="t-d" font-size="15">PROPRIEDADE INTELECTUAL</text>
+  ${[['Direito autoral','Lei 9.610/98','livro, música, foto','var(--hl-y)'],['Software','Lei 9.609/98','registro é opcional','var(--hl-b)'],['Industrial (INPI)','Lei 9.279/96','marca, patente, desenho','var(--hl-g)']].map(([t,l,s,c],i)=>`<g class="seq d${i+1}"><rect x="10" y="${36+i*58}" width="240" height="50" rx="6" fill="${c}" stroke="var(--ink)"/>
+  <text x="20" y="${57+i*58}" font-size="13" font-weight="800" style="fill:var(--on-hl)">${t}</text><text x="240" y="${57+i*58}" text-anchor="end" font-size="10.5" style="fill:var(--on-hl)">${l}</text>
+  <text x="20" y="${75+i*58}" font-size="11.5" style="fill:var(--on-hl)">${s}</text></g>`).join('')}
+  <text x="10" y="222" font-size="12" font-weight="800">Marca × domínio: a marca vence se</text>
+  <text x="10" y="240" font-size="12" font-weight="800">já era registrada ou é de alto renome.</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="Publicidade enganosa engana sobre o produto; publicidade abusiva explora alguém vulnerável, como uma criança">
+  <text x="10" y="22" class="t-d" font-size="15">CDC NA INTERNET</text>
+  <rect class="seq d1" x="10" y="36" width="240" height="80" rx="6" fill="var(--hl-p)" stroke="var(--ink)"/>
+  <text x="20" y="58" font-size="13.5" font-weight="800" style="fill:var(--on-hl)">Enganosa</text>
+  <text x="20" y="78" font-size="11.5" style="fill:var(--on-hl)">mostra o produto diferente do real</text>
+  <text x="20" y="96" font-size="11.5" style="fill:var(--on-hl)">ex.: anúncio com vendedor errado</text>
+  <rect class="seq d2" x="10" y="126" width="240" height="80" rx="6" fill="var(--hl-y)" stroke="var(--ink)"/>
+  <text x="20" y="148" font-size="13.5" font-weight="800" style="fill:var(--on-hl)">Abusiva</text>
+  <text x="20" y="168" font-size="11.5" style="fill:var(--on-hl)">explora quem é mais vulnerável</text>
+  <text x="20" y="186" font-size="11.5" style="fill:var(--on-hl)">ex.: unboxing feito com crianças</text>
+  <text x="10" y="232" font-size="11.5" class="t-m">As duas são proibidas (art. 37 do CDC).</text>
+</svg></div>`,
+
+dirPenal: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="Diferença entre furto mediante fraude, em que o golpista tira sem a vítima perceber, e estelionato, em que a própria vítima entrega enganada">
+  ${AR('ardp')}
+  <text x="10" y="22" class="t-d" font-size="15">FURTO × ESTELIONATO</text>
+  <rect class="seq d1" x="10" y="36" width="240" height="84" rx="6" fill="var(--hl-b)" stroke="var(--ink)"/>
+  <text x="20" y="58" font-size="13" font-weight="800" style="fill:var(--on-hl)">Furto mediante fraude</text>
+  <text x="20" y="78" font-size="11.5" style="fill:var(--on-hl)">o golpista TIRA: a fraude só</text>
+  <text x="20" y="94" font-size="11.5" style="fill:var(--on-hl)">distrai a vigilância da vítima</text>
+  <text x="20" y="111" font-size="11" style="fill:var(--on-hl)">ex.: clonar cartão e sacar</text>
+  <rect class="seq d2" x="10" y="130" width="240" height="84" rx="6" fill="var(--hl-y)" stroke="var(--ink)"/>
+  <text x="20" y="152" font-size="13" font-weight="800" style="fill:var(--on-hl)">Estelionato</text>
+  <text x="20" y="172" font-size="11.5" style="fill:var(--on-hl)">a vítima ENTREGA, enganada</text>
+  <text x="20" y="188" font-size="11.5" style="fill:var(--on-hl)">ex.: golpe do WhatsApp pedindo Pix</text>
+  <text x="20" y="205" font-size="11" style="fill:var(--on-hl)">art. 171 do Código Penal</text>
+  <text x="10" y="240" font-size="11.5" class="t-m">Pela internet, os dois têm pena de 4 a 8 anos.</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="Autorregulação regulada: o Estado define a moldura da lei e a empresa se regula por dentro com o programa de compliance">
+  <text x="10" y="22" class="t-d" font-size="15">COMPLIANCE</text>
+  <rect x="10" y="34" width="240" height="140" rx="8" fill="var(--hl-p)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="20" y="54" font-size="12" font-weight="800" style="fill:var(--on-hl)">Estado: a moldura (leis)</text>
+  <rect class="seq d1" x="30" y="64" width="200" height="98" rx="6" fill="var(--card)" stroke="var(--ink)"/>
+  <text x="130" y="86" text-anchor="middle" font-size="12.5" font-weight="800">Empresa se regula</text>
+  <text x="130" y="104" text-anchor="middle" font-size="11" class="t-m">código de conduta, canal</text>
+  <text x="130" y="119" text-anchor="middle" font-size="11" class="t-m">de denúncia, treinamento,</text>
+  <text x="130" y="134" text-anchor="middle" font-size="11" class="t-m">auditoria</text>
+  <text x="130" y="152" text-anchor="middle" font-size="10.5" font-weight="800">"autorregulação regulada"</text>
+  <text x="10" y="200" font-size="12" font-weight="800">Lei Anticorrupção (12.846/13):</text>
+  <text x="10" y="218" font-size="12">empresa responde no civil e no</text>
+  <text x="10" y="236" font-size="12">administrativo, <tspan font-weight="800">não no penal</tspan>.</text>
+</svg></div>`,
+
+dirPol: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 260 250" role="img" aria-label="Ciclo da desinformação: conteúdo falso gera cliques, a inteligência artificial mede os acessos, vira lucro com anúncios e o algoritmo cria bolhas que espalham mais">
+  ${AR('ardpo')}
+  <text x="10" y="22" class="t-d" font-size="15">A ECONOMIA DO CLIQUE</text>
+  ${[['conteúdo falso',130,52],['cliques',192,128],['anúncio = lucro',130,204],['bolha (algoritmo)',68,128]].map(([t,x,y],i)=>`<g class="seq d${i+1}"><rect x="${x-56}" y="${y-16}" width="112" height="30" rx="15" fill="${['var(--hl-p)','var(--hl-y)','var(--hl-g)','var(--hl-b)'][i]}" stroke="var(--ink)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:var(--on-hl)">${t}</text></g>`).join('')}
+  <path class="flow" d="M160 68 L182 110" stroke="var(--pen)" stroke-width="2.5" marker-end="url(#ardpo)"/>
+  <path class="flow" d="M182 146 L160 186" stroke="var(--pen)" stroke-width="2.5" marker-end="url(#ardpo)"/>
+  <path class="flow" d="M100 186 L78 146" stroke="var(--pen)" stroke-width="2.5" marker-end="url(#ardpo)"/>
+  <path class="flow" d="M78 110 L100 68" stroke="var(--pen)" stroke-width="2.5" marker-end="url(#ardpo)"/>
+  <text x="10" y="244" font-size="11.5" class="t-m">Quem lucra com o ciclo é quem julga.</text>
+</svg>
+<svg viewBox="0 0 260 250" role="img" aria-label="Jurisdição digital: a plataforma decide se remove um conteúdo e deve seguir garantias como contraditório, motivação pública e recurso">
+  <text x="10" y="22" class="t-d" font-size="15">JURISDIÇÃO DIGITAL</text>
+  <text x="10" y="44" font-size="12">A rede social vira "juíza" do</text>
+  <text x="10" y="60" font-size="12">que fica ou sai do ar. Deve ter:</text>
+  ${['Procedimento definido','Contraditório (ouvir os dois lados)','Motivação pública no próprio perfil','Direito de recorrer','Acesso à Justiça sempre aberto'].map((t,i)=>`<g class="seq d${i}"><rect x="10" y="${74+i*32}" width="240" height="26" rx="5" fill="${i%2?'var(--hl-g)':'var(--hl-b)'}" stroke="var(--ink)"/><text x="20" y="${92+i*32}" font-size="11.5" font-weight="800" style="fill:var(--on-hl)">✓ ${t}</text></g>`).join('')}
+</svg></div>`
+});
+
+Object.assign(DEMOS, {
+conexaoApl: S('Jogo: conexão, aplicação ou terminal?', 'Os conceitos do Marco Civil da Internet (art. 5º).',
+  ['Terminal','Provedor de conexão','Aplicação de internet'],
+  [['O seu celular',0],['A operadora que liga sua casa à internet (Vivo, Claro…)',1],['O Instagram que você abre',2],['O notebook do trabalho',0],['O app do banco',2],['Habilitar o aparelho para entrar na infraestrutura da internet',1,'Isso é a "conexão de internet".']]),
+
+dadoPessoal: S('Jogo: que tipo de dado é esse para a LGPD?', 'A LGPD usa o conceito expansionista: se dá pra chegar na pessoa, é dado pessoal.',
+  ['Dado pessoal','Dado pessoal sensível','Não é dado pessoal'],
+  [['CPF do cliente',0],['Placa do carro + horário (dá pra cruzar e achar o dono)',0,'Identificável já conta: conceito expansionista.'],['Religião do funcionário',1],['Exame de sangue',1,'Saúde é sensível.'],['Total de vendas da loja no mês',2],['Biometria do rosto para abrir a porta',1],['Pesquisa anonimizada, sem como voltar à pessoa',2,'Dado anonimizado de verdade sai da LGPD.']]),
+
+lgpdPapeis: S('Jogo: quem é quem na LGPD?', 'Titular, controlador, operador, encarregado ou ANPD.',
+  ['Titular','Controlador','Operador','Encarregado (DPO)','ANPD'],
+  [['Você, cliente da farmácia',0],['A farmácia que decide coletar o CPF pra dar desconto',1],['A empresa de nuvem que guarda os dados a mando da farmácia',2,'Trata os dados em nome do controlador.'],['A pessoa que responde aos clientes e fala com a autoridade',3],['O órgão do governo que fiscaliza e aplica multas',4]]),
+
+guardaSim: el => {
+  el.innerHTML = `<h3>Simulador: ainda dá pra pedir os registros?</h3>
+  <p class="ins">Pelo Marco Civil, o provedor de conexão guarda os registros por 1 ano e o de aplicação, por 6 meses. Mova o tempo desde o fato e veja quem ainda é obrigado a ter o registro.</p>
+  <label class="row">Meses desde o fato: <input type="range" min="0" max="18" value="4" class="gs-r" aria-label="Meses desde o fato"> <b class="gs-v"></b></label>
+  <div class="gs-o" style="display:grid;gap:8px;margin-top:10px"></div>`;
+  function run() {
+    const m = +$('.gs-r', el).value; $('.gs-v', el).textContent = m + (m === 1 ? ' mês' : ' meses');
+    const it = [['Provedor de conexão (IP, data, hora, fuso)', 12], ['Provedor de aplicação (acessos ao app)', 6]];
+    $('.gs-o', el).innerHTML = it.map(([t, p]) => `<div class="game-item" style="border-left:6px solid ${m <= p ? 'var(--ok)' : 'var(--bad)'}"><b>${t}</b><br>${m <= p ? `Ainda guarda (prazo de ${p === 12 ? '1 ano' : '6 meses'}).` : `Prazo de ${p === 12 ? '1 ano' : '6 meses'} já passou: pode ter apagado.`}</div>`).join('') +
+      `<small>A autoridade pode pedir que guardem por mais tempo, e o acesso ao conteúdo depende de ordem judicial.</small>`;
+  }
+  el.addEventListener('input', run); run();
+},
+
+propInt: S('Jogo: qual lei protege?', 'Direito autoral, software ou propriedade industrial.',
+  ['Direito autoral (9.610)','Software (9.609)','Propriedade industrial (9.279)'],
+  [['Um livro ou uma música',0],['O código de um aplicativo',1],['A marca "Bookzin" registrada no INPI',2],['A invenção de um novo motor',2,'Patente de invenção.'],['Uma foto publicada no Instagram',0],['Programa de computador feito por um funcionário no horário de trabalho',1,'Lei 9.609: em regra, do empregador.']]),
+
+publicidade: S('Jogo: enganosa, abusiva ou ok?', 'Código de Defesa do Consumidor (art. 37).',
+  ['Enganosa','Abusiva','Ok'],
+  [['Anúncio no marketplace dizendo que uma loja entrega, mas quem entrega é outra',0],['Vídeo de unboxing com crianças empolgadas para vender brinquedo',1,'Explora a vulnerabilidade da criança.'],['Foto de hambúrguer muito maior que o real',0],['Propaganda que dá medo para forçar a compra',1],['Anúncio com preço, prazo e vendedor corretos',2]]),
+
+startupOrdem: el => ordem(el, { titulo: 'Jogo: a vida jurídica de uma startup', ins: 'Coloque na ordem em que costuma acontecer.',
+  passos: ['Sócios fundadores assinam o memorando de entendimentos', 'Abrem a empresa e registram a marca no INPI', 'Fazem contratos com clientes (assinatura eletrônica)', 'Recebem investidor-anjo', 'Crescem e contratam (CLT, teletrabalho)'] }),
+
+crimeQual: S('Jogo: qual crime?', 'Crimes do Código Penal cometidos pela internet.',
+  ['Invasão de dispositivo','Estelionato','Furto mediante fraude','Calúnia','Difamação'],
+  [['Entrar no notebook de alguém sem permissão pra copiar fotos',0,'Art. 154-A, criado pela Lei Carolina Dieckmann (12.737/2012).'],['Golpe do WhatsApp: se passa pelo filho e pede Pix',1,'A vítima entrega o dinheiro, enganada.'],['Clonar o cartão e fazer compras sem a vítima perceber',2],['Postar que o vizinho roubou um carro (mentira)',3,'Acusa falsamente de um CRIME.'],['Postar que a colega vive bêbada no trabalho (fato desonroso, não crime)',4]]),
+
+complianceJ: S('Jogo: verdadeiro ou falso sobre compliance?', 'Compliance, autorregulação e Lei Anticorrupção (12.846/2013).',
+  ['Verdadeiro','Falso'],
+  [['Autorregulação regulada: a empresa se regula por dentro, dentro da moldura que a lei dá',0],['A Lei Anticorrupção prevê responsabilidade PENAL da empresa',1,'Só civil e administrativa; penal seria inconstitucional.'],['A empresa responde mesmo que nenhuma pessoa física seja punida',0],['Compliance é só um sinônimo de ética empresarial',1],['O princípio da culpabilidade exige vontade e consciência do agente',0]]),
+
+desinfo: S('Jogo: faz parte do fenômeno da desinformação?', 'Elementos que a aula lista (e o que não entra).',
+  ['Faz parte','Não faz parte'],
+  [['Criar e postar mentira de propósito',0],['Conhecer o público e falar o que ele quer ouvir, mesmo sem base na realidade',0],['Manipular quem recebe para ganhar dinheiro ou voto',0],['Bolhas criadas pelo algoritmo',0],['A tia que compartilha sem saber que era falso (sem intenção)',1,'Quem age culposamente, sem intenção, não é elemento do fenômeno.']]),
+
+jurisdicao: S('Jogo: regra boa ou ruim na jurisdição digital?', 'Como uma plataforma deveria decidir tirar um conteúdo do ar.',
+  ['Boa','Ruim'],
+  [['Avisar os dois lados: quem reclamou e o suposto ofensor',0],['Publicar a justificativa no próprio perfil onde ocorreu a violação',0,'Mais transparência e publicidade.'],['Remover sem ouvir ninguém e sem recurso',1],['Termo de uso que proíbe ir à Justiça',1],['Ter um procedimento definido para notificações',0]])
 });
 
 /* ============ quiz ============ */
