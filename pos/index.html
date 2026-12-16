@@ -1693,12 +1693,12 @@ itil: () => `
   <line x1="135" y1="276" x2="135" y2="292" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ar10)"/>
   ${box(75, 296, 120, 30, 'var(--hl-g)', 'VALOR')}
 </svg>
-<svg viewBox="0 0 270 330" role="img" aria-label="As 4 dimensões da ITIL 4 cercadas pelos fatores externos">
+<svg viewBox="0 0 270 342" role="img" aria-label="As 4 dimensões da ITIL 4 cercadas pelos fatores externos">
   <text x="10" y="22" class="t-d" font-size="15">4 DIMENSÕES</text>
   <circle cx="135" cy="168" r="122" fill="none" stroke="var(--ink-2)" stroke-dasharray="6 6" stroke-width="1.5"/>
   ${[['Organizações','e pessoas','var(--hl-p)',40,80],['Informação','e tecnologia','var(--hl-b)',140,80],['Parceiros e','fornecedores','var(--hl-g)',40,175],['Fluxos de valor','e processos','var(--hl-y)',140,175]].map(([a,b,c,x,y],i)=>`<g class="seq d${i}"><rect x="${x}" y="${y}" width="92" height="88" rx="10" fill="${c}" stroke="var(--ink)" stroke-width="1.3"/><text x="${x+46}" y="${y+40}" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--on-hl)">${a}</text><text x="${x+46}" y="${y+57}" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--on-hl)">${b}</text></g>`).join('')}
   <text x="135" y="306" text-anchor="middle" font-size="12" font-weight="700">fatores externos (PESTEL)</text>
-  <text x="135" y="322" text-anchor="middle" font-size="11" class="t-m">políticos · econômicos · sociais · tecnológicos · legais · ambientais</text>
+  <text x="135" y="321" text-anchor="middle" font-size="11" class="t-m">políticos · econômicos · sociais</text><text x="135" y="335" text-anchor="middle" font-size="11" class="t-m">tecnológicos · legais · ambientais</text>
 </svg>
 </div>`,
 
@@ -1732,12 +1732,12 @@ frameworks: () => `
   ${[['APO','Alinhar, Planejar','e Organizar'],['BAI','Construir, Adquirir','e Implementar'],['DSS','Entregar, Serviço','e Suporte'],['MEA','Monitorar, Avaliar','e Analisar']].map(([s,a,b],i)=>`<g class="seq d${i+1}"><rect x="${10+i*63}" y="132" width="58" height="96" rx="7" fill="var(--hl-b)" stroke="var(--ink)" stroke-width="1.3"/><text x="${39+i*63}" y="160" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--on-hl)">${s}</text><text x="${39+i*63}" y="190" text-anchor="middle" font-size="10.5" font-weight="700" style="fill:var(--on-hl)">${a.split(',')[0]}</text></g>`).join('')}
   <text x="10" y="246" font-size="12" class="t-m">5 + 32 = 37 processos</text>
 </svg>
-<svg viewBox="0 0 270 296" role="img" aria-label="Ciclo ADM do TOGAF: fases de A a H em volta dos requisitos">
+<svg viewBox="0 0 270 316" role="img" aria-label="Ciclo ADM do TOGAF: fases de A a H em volta dos requisitos">
   <text x="10" y="22" class="t-d" font-size="15">TOGAF · ADM</text>
   <circle cx="135" cy="130" r="32" fill="var(--hl-y)" stroke="var(--ink)" stroke-width="1.5"/>
   <text x="135" y="135" text-anchor="middle" font-size="11.5" font-weight="800" style="fill:var(--on-hl)">Requisitos</text>
   ${['A Visão','B Negócio','C Sistemas','D Tecnologia','E Soluções','F Migração','G Governança','H Mudanças'].map((t,i)=>{const a=-Math.PI/2+i*Math.PI/4, x=135+72*Math.cos(a), y=130+72*Math.sin(a);return `<g class="seq" style="animation-delay:${i*.45}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="var(--hl-b)" stroke="var(--ink)" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--on-hl)">${t[0]}</text></g>`}).join('')}
-  <text x="135" y="256" text-anchor="middle" font-size="11.5" font-weight="700">A Visão · B Negócio · C Sistemas · D Tecnologia</text><text x="135" y="272" text-anchor="middle" font-size="11.5" font-weight="700">E Soluções · F Migração · G Governança · H Mudanças</text><text x="135" y="288" text-anchor="middle" font-size="11" class="t-m">(a fase Preliminar vem antes da A)</text>
+  <text x="135" y="246" text-anchor="middle" font-size="11.5" font-weight="700">A Visão · B Negócio</text><text x="135" y="261" text-anchor="middle" font-size="11.5" font-weight="700">C Sistemas · D Tecnologia</text><text x="135" y="276" text-anchor="middle" font-size="11.5" font-weight="700">E Soluções · F Migração</text><text x="135" y="291" text-anchor="middle" font-size="11.5" font-weight="700">G Governança · H Mudanças</text><text x="135" y="308" text-anchor="middle" font-size="11" class="t-m">(a fase Preliminar vem antes da A)</text>
 </svg>
 </div>`
 });
