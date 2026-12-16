@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <style>
-/* Mesmo caderno quadriculado dos Atlas: esta é a capa do fichário. */
+/* Capa do fichário: uma porta para cada área de estudo. O detalhe fica dentro de cada Atlas. */
 :root{
   --paper:#F4F6FB; --card:#FFFFFF; --ink:#16213D; --ink-2:#56627F; --line:#DDE4F1; --grid:#E6EBF5;
   --pen:#2443C9; --pen-soft:#E3E9FF; --hl-y:#FFE14D; --hl-p:#FF9AC1; --hl-g:#8EE3B0; --hl-b:#9CC9FF; --on-hl:#16213D;
@@ -27,138 +27,104 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--f-bo
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
 a{color:var(--pen)}
 :focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:4px}
-main{max-width:980px;margin:0 auto;padding:40px 18px 72px;display:grid;gap:34px}
-h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(32px,6vw,46px);font-weight:800}
-h2{font-size:26px;font-weight:800}
-h3{font-size:17px;font-weight:600}
+main{max-width:880px;margin:0 auto;padding:40px 18px 64px;display:grid;gap:22px}
+h1,h2{font-family:var(--f-display);margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,44px);font-weight:800}
 .mark{background:linear-gradient(transparent 52%,var(--hl-y) 52%,var(--hl-y) 92%,transparent 92%)}
 .muted{color:var(--ink-2)}
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:end}
-.top p{margin:8px 0 0;max-width:56ch;color:var(--ink-2)}
-.total{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
-.total b{font:800 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
-.bar{height:10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
-.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.cont{display:flex;gap:14px;align-items:center;background:var(--hl-y);color:var(--on-hl);border-radius:12px;padding:14px 18px;text-decoration:none;min-height:64px}
+header p{margin:6px 0 0;color:var(--ink-2)}
+.cont{display:flex;gap:14px;align-items:center;background:var(--hl-y);color:var(--on-hl);border-radius:14px;padding:14px 18px;text-decoration:none;min-height:64px}
 .cont .play{flex:none;width:38px;height:38px;border-radius:50%;background:var(--on-hl);display:grid;place-items:center}
 .cont .play::after{content:"";border-left:12px solid var(--hl-y);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 .cont small{display:block;font-size:13px;opacity:.8}
 .cont b{font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.25}
+.portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.porta{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);min-height:150px;transition:transform .15s,box-shadow .15s}
+a.porta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(22,33,61,.10)}
+a.porta:hover h2{text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+.porta.breve{background:transparent;border:2px dashed var(--line)}
+.ico{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:var(--on-hl)}
+.porta.breve .ico{background:transparent!important;border:2px dashed var(--ink-2);color:var(--ink-2)}
+.porta h2{font-size:21px;font-weight:800;align-self:end}
+.porta .sub{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.porta .pe{grid-column:1/-1;display:grid;gap:7px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.porta .linha{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.porta .ir{font-weight:700;color:var(--pen);white-space:nowrap}
+.bar{height:9px;border-radius:99px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.chip{display:inline-flex;align-items:center;font:700 11.5px/1 var(--f-body);letter-spacing:.04em;padding:5px 8px;border-radius:99px;white-space:nowrap;background:var(--pen-soft);color:var(--pen)}
 .busca{position:relative}
-.busca input{width:100%;height:64px;font:inherit;font-size:16px;padding:0 16px 0 46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.busca input{width:100%;height:56px;font:inherit;font-size:16px;padding:0 16px 0 46px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 .busca svg{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
 .res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid}
 .res a{display:grid;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
 .res a:hover,.res a:focus-visible{background:var(--pen-soft)}
 .res small{color:var(--ink-2);font-size:13px}
 .res p{margin:0;padding:12px;color:var(--ink-2)}
-section.grupo{display:grid;gap:16px}
-.gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
-.gh .muted{font-size:15px}
-.sem{display:grid;gap:10px}
-.sem h3{font-size:13px;font-family:var(--f-body);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-.card.breve{background:transparent;border-style:dashed}
-.card .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px 16px 10px;text-decoration:none;color:var(--ink);align-items:start}
-a.head:hover .nome{text-decoration:underline;text-decoration-color:var(--pen)}
-.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--f-display);color:var(--on-hl)}
-.card.breve .num{background:transparent!important;border:2px dashed var(--ink-2);color:var(--ink-2)}
-.nome{font:600 17px/1.3 var(--f-display);display:block}
-.res-txt{font-size:14px;line-height:1.45;color:var(--ink-2);margin-top:4px;display:block}
-.prog{padding:0 16px 12px;display:grid;gap:6px;font-size:13.5px;color:var(--ink-2)}
-.prog .linha{display:flex;justify-content:space-between;gap:8px}
-.chip{display:inline-flex;align-items:center;font:700 11.5px/1 var(--f-body);letter-spacing:.04em;padding:5px 8px;border-radius:99px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)}
-.chip.br{background:var(--pen-soft);color:var(--pen)}
-details{border-top:1px solid var(--line)}
-summary{cursor:pointer;padding:11px 16px;font-size:14.5px;font-weight:700;color:var(--pen);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:20px;line-height:1}
-details[open] summary::after{content:"−"}
-.aulas{list-style:none;margin:0;padding:0 8px 10px;display:grid}
-.aulas a,.aulas span.t{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.4}
-.aulas a:hover{background:var(--pen-soft)}
-.aulas span.t{color:var(--ink-2)}
-.ck{width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;color:transparent}
-.ck.on{background:var(--ok);border-color:var(--ok);color:var(--card)}
 footer{color:var(--ink-2);font-size:13.5px}
-@media (max-width:700px){ .top,.tools{grid-template-columns:minmax(0,1fr)} main{padding-top:28px} }
+@media (max-width:640px){ .portas{grid-template-columns:minmax(0,1fr)} main{padding-top:26px;gap:18px} .porta{min-height:0} }
+@media (prefers-reduced-motion:reduce){ .porta{transition:none} a.porta:hover{transform:none} }
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <div>
-      <h1>Meus <span class="mark">estudos</span></h1>
-      <p>Tudo o que estou estudando, num lugar só. Escolha um assunto, abra uma disciplina ou vá direto pra uma aula.</p>
-    </div>
-    <div class="total" id="total"></div>
-  </div>
+  <header>
+    <h1>Meus <span class="mark">estudos</span></h1>
+    <p>Escolha por onde começar.</p>
+  </header>
 
-  <div class="tools">
-    <a class="cont" id="cont" href="#" hidden><span class="play" aria-hidden="true"></span><span><small>Continuar de onde parei</small><b id="cont-t"></b></span></a>
-    <div class="busca" id="busca-box">
-      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <label for="q" class="muted" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar uma aula</label>
-      <input id="q" type="search" placeholder="Buscar aula: RAG, COBIT…" autocomplete="off">
-    </div>
+  <a class="cont" id="cont" href="#" hidden><span class="play" aria-hidden="true"></span><span><small>Continuar de onde parei</small><b id="cont-t"></b></span></a>
+
+  <nav class="portas" id="portas" aria-label="Áreas de estudo"></nav>
+
+  <div class="busca">
+    <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar uma aula em qualquer área</label>
+    <input id="q" type="search" placeholder="Procurar uma aula: RAG, LGPD, Scrum…" autocomplete="off">
   </div>
   <div class="res" id="res" hidden></div>
 
-  <div id="grupos" style="display:grid;gap:40px"></div>
-
-  <footer>O progresso (aulas estudadas e a última aula aberta) fica salvo neste aparelho.</footer>
+  <footer>O progresso fica salvo neste aparelho.</footer>
 </main>
 
 <script>
 {
 const ESTUDOS = {"pos": [{"id": "d1", "n": 1, "sem": 1, "cor": "y", "status": "pronto", "nome": "Fundamentos de Inteligência Artificial", "curto": "Fundamentos de IA", "resumo": "A base de tudo: o que é IA, como as máquinas aprendem, redes neurais, deep learning, visão computacional e linguagem natural.", "aulas": [{"id": "a1", "t": "O que é IA e de onde ela veio"}, {"id": "a2", "t": "Aprendizado de máquina (Machine Learning)"}, {"id": "a3", "t": "Redes neurais artificiais (RNA)"}, {"id": "a4", "t": "Deep Learning"}, {"id": "a5", "t": "Visão computacional e reconhecimento de imagem"}, {"id": "a6", "t": "Linguagem natural (PLN) e reconhecimento de voz"}]}, {"id": "d2", "n": 2, "sem": 1, "cor": "p", "status": "pronto", "nome": "Sistemas de Aprendizado de Máquina", "curto": "Aprendizado de Máquina", "resumo": "Como treinar modelos de verdade: regressão, árvore, SVM, agrupamento, validação e as três grandes redes neurais (feedforward, CNN e RNN).", "aulas": [{"id": "a1", "t": "Aprendizado de máquina (Machine Learning)"}, {"id": "a2", "t": "Treinando modelos supervisionados: regressão, árvore e SVM"}, {"id": "a3", "t": "Aprendizado não supervisionado: agrupamento"}, {"id": "a4", "t": "Validação de modelos: overfitting e como evitar"}, {"id": "a5", "t": "Redes feedforward e backpropagation"}, {"id": "a6", "t": "Redes neurais convolucionais (CNN)"}, {"id": "a7", "t": "Redes neurais recorrentes (RNN, LSTM e GRU)"}]}, {"id": "d3", "n": 3, "sem": 1, "cor": "b", "status": "pronto", "nome": "Fundamentos de Computação em Nuvem", "curto": "Computação em Nuvem", "resumo": "O que é nuvem (o modelo 5-3-4 do NIST), como funcionam Azure e AWS, quem cuida da segurança e um projeto real com Docker e reconhecimento de imagens.", "aulas": [{"id": "a1", "t": "Fundamentos de computação em nuvem"}, {"id": "a2", "t": "Ambiente de nuvem: Microsoft Azure"}, {"id": "a3", "t": "Ambiente de nuvem: AWS"}, {"id": "a4", "t": "Segurança em computação em nuvem"}, {"id": "a5", "t": "Projeto prático: computação acelerada em nuvem"}]}, {"id": "d4", "n": 4, "sem": 1, "cor": "g", "status": "pronto", "nome": "Governança Corporativa e Governança de TI", "curto": "Governança de TI", "resumo": "Quem decide e quem executa: governança corporativa, PETI e PDTI, ITIL 4, indicadores e SLA, COBIT, ISO 38500, TOGAF e BABOK.", "aulas": [{"id": "a1", "t": "Governança corporativa e governança de TI"}, {"id": "a2", "t": "Planejamento estratégico de TI: PETI e PDTI"}, {"id": "a3", "t": "Entrega de valor com a ITIL 4"}, {"id": "a4", "t": "Controles de TI: indicadores, BSC, SLA e dashboards"}, {"id": "a5", "t": "Modelos de governança: COBIT, ISO 38500, TOGAF e BABOK"}]}, {"id": "d5", "n": 5, "sem": 1, "cor": "y", "status": "pronto", "nome": "Análise de Dados Quantitativos", "curto": "Dados Quantitativos", "resumo": "Estatística sem medo: média e dispersão, probabilidade, Bayes, distribuições, intervalos de confiança, testes de hipótese e tudo isso no Python.", "aulas": [{"id": "a1", "t": "Análise exploratória: posição e dispersão"}, {"id": "a2", "t": "Probabilidades: regras da adição e do produto"}, {"id": "a3", "t": "Probabilidade condicional, independência e Bayes"}, {"id": "a4", "t": "Variáveis aleatórias discretas e suas distribuições"}, {"id": "a5", "t": "Intervalos de confiança e testes de hipótese"}, {"id": "a6", "t": "Análise de dados com Python e Pandas"}, {"id": "a7", "t": "Python aplicado à estatística"}]}, {"id": "d6", "n": 6, "sem": 2, "cor": "p", "status": "pronto", "nome": "PLN e Sistemas de Recuperação de Informação", "curto": "PLN e Recuperação", "resumo": "Linguagem natural a fundo: tokenização, entidades, CBOW e Skip-Gram, gramáticas e NLTK, Transformers e GPT, IA na nuvem e um chatbot com LLM.", "aulas": [{"id": "a1", "t": "Visão geral de PLN: tokens, entidades, CBOW e Skip-Gram"}, {"id": "a2", "t": "Estrutura gramatical, stemming e NLTK"}, {"id": "a3", "t": "Machine learning para PLN: RNN, CNN, Transformers e GPT"}, {"id": "a4", "t": "PLN na nuvem: serviços cognitivos e Azure"}, {"id": "a5", "t": "Projeto integrador: imagens, PLN e chatbot com LLM"}]}, {"id": "d7", "n": 7, "sem": 2, "cor": "b", "status": "pronto", "nome": "Governança, Preparação e Visualização de Dados", "curto": "Governança e Visualização", "resumo": "Big data e seus Vs, dados abertos (leis e 5 estrelas), análise e dashboards sem saturação, e governança de dados: papéis, metadados, qualidade e LGPD.", "aulas": [{"id": "a1", "t": "Big Data e o apoio à decisão"}, {"id": "a2", "t": "Fundamentos de dados abertos"}, {"id": "a3", "t": "Dashboards e visualização de dados"}, {"id": "a4", "t": "Governança de dados"}]}, {"id": "d8", "n": 8, "sem": 2, "cor": "g", "status": "pronto", "nome": "Direito Cibernético, LGPD e Ética", "curto": "Direito, LGPD e Ética", "resumo": "As leis do mundo digital: Marco Civil, LGPD, crimes cibernéticos, compliance, contratos digitais e fake news.", "aulas": [{"id": "a1", "t": "Fundamentos do direito cibernético"}, {"id": "a2", "t": "Direito cibernético privado"}, {"id": "a3", "t": "Direito penal cibernético e compliance"}, {"id": "a4", "t": "Política e direito cibernético"}]}, {"id": "d9", "n": 9, "sem": 2, "cor": "y", "status": "pronto", "nome": "Gerenciamento Ágil e DevOps", "curto": "Ágil e DevOps", "resumo": "Como times entregam software rápido e com qualidade: DevOps, CI/CD, Azure DevOps, PMBOK 7 e Scrum.", "aulas": [{"id": "a1", "t": "Fundamentos DevOps"}, {"id": "a2", "t": "DevOps na prática com Azure DevOps"}, {"id": "a3", "t": "Frameworks ágeis no PMBOK 7"}, {"id": "a4", "t": "Práticas gerenciais com Scrum"}]}, {"id": "d10", "n": 10, "sem": 2, "cor": "p", "status": "pronto", "nome": "Gerenciamento de Projetos", "curto": "Gerenciamento de Projetos", "resumo": "O básico do gerente de projetos: PMBOK, escopo, cronograma, custos, valor agregado, riscos e qualidade.", "aulas": [{"id": "a1", "t": "O projeto e a organização"}, {"id": "a2", "t": "Organizando o projeto no tempo"}, {"id": "a3", "t": "Custos, pessoas e comunicação"}, {"id": "a4", "t": "Análise de riscos e qualidade"}]}], "pratica": [{"id": "d1", "n": 1, "sem": 1, "cor": "y", "status": "pronto", "nome": "RAG: a IA que consulta seus documentos", "curto": "RAG", "resumo": "Como fazer a IA responder com base nos SEUS dados (manuais, contratos, livros, FAQ do app) em vez de inventar.", "aulas": [{"id": "a1", "t": "Por que a IA inventa e como o RAG resolve"}, {"id": "a2", "t": "Embeddings, pedaços e busca semântica"}, {"id": "a3", "t": "RAG que funciona: busca híbrida, reranking e companhia"}, {"id": "a4", "t": "Avaliar e colocar o RAG em produção"}]}, {"id": "d2", "n": 2, "sem": 1, "cor": "p", "status": "pronto", "nome": "Fine-tuning: ensinar um jeito novo ao modelo", "curto": "Fine-tuning", "resumo": "Quando vale a pena treinar um modelo com os seus exemplos, como funciona (LoRA, SFT, DPO) e quando é dinheiro jogado fora.", "aulas": [{"id": "a1", "t": "O que é fine-tuning e quando não usar"}, {"id": "a2", "t": "Como funciona: dados, SFT e LoRA"}, {"id": "a3", "t": "Preferências e avaliação: DPO, RLHF e reforço"}]}, {"id": "d3", "n": 3, "sem": 2, "cor": "b", "status": "pronto", "nome": "Harness Engineering: o arreio que faz o agente funcionar", "curto": "Harness Engineering", "resumo": "Agente = modelo + harness. Tudo o que fica em volta do modelo (instruções, ferramentas, memória, testes, permissões) e decide se ele acerta ou faz besteira.", "aulas": [{"id": "a1", "t": "Agente = Modelo + Harness"}, {"id": "a2", "t": "As peças do harness"}, {"id": "a3", "t": "O ciclo: cada erro vira uma correção permanente"}]}, {"id": "d4", "n": 4, "sem": 2, "cor": "g", "status": "pronto", "nome": "Fábrica Agêntica: a linha de montagem de software", "curto": "Fábrica Agêntica", "resumo": "Muitos agentes trabalhando em paralelo, numa linha de montagem com portões de qualidade: da ideia ao software no ar, com humanos guiando.", "aulas": [{"id": "a1", "t": "Do copiloto à fábrica: os 5 níveis"}, {"id": "a2", "t": "A linha de montagem: etapas, papéis e portões"}, {"id": "a3", "t": "O gargalo, os riscos e como começar"}]}]};
-const GRUPOS = [
-  { id: 'pos', nome: 'MBA em Inteligência Artificial', sub: 'Estácio · revisão de tudo o que caiu na pós', pref: 'atlas:', url: 'pos/', sems: { 1: '1º semestre', 2: '2º semestre' } },
-  { id: 'pratica', nome: 'IA na Prática', sub: 'Depois da pós: a IA que se usa no trabalho', pref: 'atlas-pratica:', url: 'pratica/', sems: { 1: 'Dar conhecimento à IA', 2: 'Colocar a IA pra trabalhar' } }
+/* Para acrescentar uma área: ponha uma linha aqui. Sem "url" ela aparece como "Em breve".
+   Se a área tiver um Atlas, acrescente-o também em FONTES no atualizar.py (mesmo id). */
+const AREAS = [
+  { id: 'pos', nome: 'MBA em IA', sub: 'Estácio · revisão das 10 disciplinas da pós', pref: 'atlas:', url: 'pos/', cor: 'y', ico: 'capelo' },
+  { id: 'pratica', nome: 'IA na Prática', sub: 'RAG, fine-tuning, harness e fábrica agêntica', pref: 'atlas-pratica:', url: 'pratica/', cor: 'b', ico: 'engrenagem' },
+  { id: 'techlead', nome: 'Tech Lead', sub: 'A próxima cadeira', cor: 'g', ico: 'pessoas' },
+  { id: 'livros', nome: 'Resumos de livros', sub: 'O que vale guardar de cada livro', cor: 'p', ico: 'livro' }
 ];
+const ICO = {
+  capelo: '<path d="M3 10l11-5 11 5-11 5z"/><path d="M8 12.5v5c2 2 10 2 12 0v-5"/><path d="M25 10v6"/>',
+  engrenagem: '<circle cx="14" cy="14" r="4"/><path d="M14 3v4M14 21v4M3 14h4M21 14h4M6.2 6.2l2.8 2.8M19 19l2.8 2.8M6.2 21.8L9 19M19 9l2.8-2.8"/>',
+  pessoas: '<circle cx="10" cy="9" r="3.5"/><path d="M3 23c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><circle cx="20" cy="10" r="2.8"/><path d="M19 16.5c3.5 0 6 2 6 6"/>',
+  livro: '<path d="M4 6c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v16c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M14 7v16"/>'
+};
 const COR = { y: 'var(--hl-y)', p: 'var(--hl-p)', b: 'var(--hl-b)', g: 'var(--hl-g)' };
 const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const feito = (g, d, a) => !!ler(g.pref + 'feito:' + d.id + '-' + a.id);
+const icone = a => `<span class="ico" style="background:${COR[a.cor]}" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[a.ico] || ''}</svg></span>`;
 
-let totF = 0, totA = 0;
 const todas = [];
-document.getElementById('grupos').innerHTML = GRUPOS.map(g => {
-  const discs = (ESTUDOS && ESTUDOS[g.id]) || [];
-  let gF = 0, gA = 0;
-  const sems = [1, 2].map(sem => {
-    const cards = discs.filter(d => d.sem === sem).map(d => {
-      const pronto = d.status === 'pronto';
-      const aulas = d.aulas || [];
-      const f = pronto ? aulas.filter(a => feito(g, d, a)).length : 0;
-      if (pronto) { gF += f; gA += aulas.length; aulas.forEach((a, i) => todas.push({ t: a.t, d: d.curto, g: g.nome, h: g.url + '#' + d.id + '-' + a.id, n: i + 1 })); }
-      const lista = aulas.map((a, i) => pronto
-        ? `<li><a href="${g.url}#${d.id}-${a.id}"><span class="ck ${feito(g, d, a) ? 'on' : ''}" aria-label="${feito(g, d, a) ? 'estudada' : 'não estudada'}">✓</span><span>${i + 1}. ${esc(a.t)}</span></a></li>`
-        : `<li><span class="t"><span class="ck"></span><span>${i + 1}. ${esc(a.t)}</span></span></li>`).join('');
-      const head = `<span class="num" style="background:${COR[d.cor] || 'var(--hl-b)'}">${d.n}</span><span><span class="nome">${esc(d.nome)}</span><span class="res-txt">${esc(d.resumo)}</span></span>`;
-      return `<article class="card ${pronto ? '' : 'breve'}">
-        ${pronto ? `<a class="head" href="${g.url}#${d.id}">${head}</a>` : `<div class="head">${head}</div>`}
-        <div class="prog">${pronto
-          ? `<div class="linha"><span>${f} de ${aulas.length} aulas estudadas</span><span class="chip ok">Pronto</span></div><div class="bar"><i style="width:${aulas.length ? f / aulas.length * 100 : 0}%"></i></div>`
-          : `<div class="linha"><span>${aulas.length ? aulas.length + ' aulas previstas' : 'Sem material ainda'}</span><span class="chip br">Em breve</span></div>`}</div>
-        ${aulas.length ? `<details><summary>Ver as ${aulas.length} aulas</summary><ul class="aulas">${lista}</ul></details>` : ''}
-      </article>`;
-    }).join('');
-    return cards ? `<div class="sem"><h3>${esc(g.sems[sem])}</h3><div class="cards">${cards}</div></div>` : '';
-  }).join('');
-  totF += gF; totA += gA;
-  return `<section class="grupo" id="${g.id}"><div class="gh"><h2>${esc(g.nome)}</h2><span class="muted">${esc(g.sub)} · ${gF} de ${gA} aulas estudadas</span></div>${sems}</section>`;
+document.getElementById('portas').innerHTML = AREAS.map(a => {
+  const discs = ((ESTUDOS && ESTUDOS[a.id]) || []).filter(d => d.status === 'pronto');
+  if (!a.url) return `<div class="porta breve">${icone(a)}<h2>${esc(a.nome)}</h2><span class="sub">${esc(a.sub)}</span><div class="pe"><div class="linha"><span>Ainda vamos montar</span><span class="chip">Em breve</span></div></div></div>`;
+  let f = 0, t = 0;
+  discs.forEach(d => (d.aulas || []).forEach((au, i) => {
+    t++; if (ler(a.pref + 'feito:' + d.id + '-' + au.id)) f++;
+    todas.push({ t: au.t, d: d.curto, g: a.nome, h: a.url + '#' + d.id + '-' + au.id, n: i + 1 });
+  }));
+  return `<a class="porta" href="${a.url}">${icone(a)}<h2>${esc(a.nome)}</h2><span class="sub">${esc(a.sub)}</span>
+    <div class="pe"><div class="linha"><span>${discs.length} ${discs.length === 1 ? 'disciplina' : 'disciplinas'} · ${f} de ${t} aulas estudadas</span><span class="ir">Abrir →</span></div>
+    <div class="bar"><i style="width:${t ? f / t * 100 : 0}%"></i></div></div></a>`;
 }).join('');
 
-document.getElementById('total').innerHTML = `<span class="muted" style="font-size:14px">Aulas estudadas</span><b>${totF} <span class="muted" style="font-size:18px;font-weight:600">de ${totA}</span></b><div class="bar"><i style="width:${totA ? totF / totA * 100 : 0}%"></i></div>`;
-
-const ult = GRUPOS.map(g => { const u = ler(g.pref + 'ultima'); return u && u.h ? { ...u, url: g.url, g: g.nome } : null; }).filter(Boolean).sort((a, b) => b.ts - a.ts)[0];
+const ult = AREAS.filter(a => a.url).map(a => { const u = ler(a.pref + 'ultima'); return u && u.h ? { ...u, url: a.url, g: a.nome } : null; }).filter(Boolean).sort((x, y) => y.ts - x.ts)[0];
 if (ult) { const c = document.getElementById('cont'); c.href = ult.url + '#' + ult.h; c.hidden = false; document.getElementById('cont-t').textContent = `${ult.d}, aula ${ult.n}: ${ult.t}`; }
-else document.querySelector('.tools').style.gridTemplateColumns = 'minmax(0,1fr)';
 
 const tira = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const q = document.getElementById('q'), res = document.getElementById('res');
