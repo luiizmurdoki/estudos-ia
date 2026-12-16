@@ -810,9 +810,170 @@ const DISC = [
       {q:'Na codificação one-hot:', o:['Cada palavra vira um vetor com um único 1 e o resto 0','Palavras parecidas ficam próximas','O texto vira imagem','As stopwords viram 1'], a:0, p:'Quem aproxima palavras parecidas são os vetores de palavras (embeddings).'}],
     videos:['redes neurais recorrentes RNN explicadas','LSTM explicada de forma simples','vanishing gradient explicado','word embeddings vetores de palavras explicado']
   }]},
-{ id:'d3', n:3, sem:1, cor:'b', status:'breve', nome:'Fundamentos de Computação em Nuvem', curto:'Computação em Nuvem',
-  resumo:'O que é nuvem (IaaS, PaaS, SaaS), como funcionam Azure e AWS e como proteger tudo isso.',
-  aulas:[{t:'Fundamentos de computação em nuvem', s:'Conceitos, modelos, camadas e tecnologias'},{t:'Ambiente Azure', s:'Tipos de nuvem, arquitetura, governança e migração'},{t:'Ambiente AWS', s:'EC2, EBS, S3, EFS, VPC e aplicações web'},{t:'Segurança em nuvem', s:'Responsabilidade compartilhada e guia CSA 4.0'},{t:'Projeto prático: computação acelerada em nuvem', s:'AWS, GPUs, virtualização, contêineres e reconhecimento de imagens'}]},
+{ id:'d3', n:3, sem:1, cor:'b', status:'pronto', nome:'Fundamentos de Computação em Nuvem', curto:'Computação em Nuvem',
+  resumo:'O que é nuvem (o modelo 5-3-4 do NIST), como funcionam Azure e AWS, quem cuida da segurança e um projeto real com Docker e reconhecimento de imagens.',
+  aulas:[
+  { id:'a1', t:'Fundamentos de computação em nuvem', pdf:'01.pdf', min:20,
+    frase:'Nuvem é usar a computação <span class="mark">como se usa a luz</span>: você liga quando precisa, o provedor cuida da usina e você <span class="mark">paga só o que consumiu</span>.',
+    img:'nist', leg:'À esquerda, a definição oficial do NIST (5 características, 3 serviços, 4 implantações). À direita, a diferença que mais cai: a VM carrega um SO inteiro; o contêiner, não.',
+    conceitos:[
+      {k:'O que é computação em nuvem', hot:1, d:'Acessar aplicativos, arquivos e serviços <b>pela internet</b>, de qualquer lugar, sem instalar nada no seu aparelho. O nome vem do desenho de nuvem usado nos diagramas antigos de rede das operadoras: você não precisa saber o que tem lá dentro, só usa.'},
+      {k:'Utility computing', d:'A ideia de vender computação como água e luz: o provedor tem os equipamentos e você paga pelo uso. É a base do modelo de negócio da nuvem.'},
+      {k:'Vantagens', hot:1, d:'<b>Economia</b>, <b>escalabilidade</b> (crescer), <b>elasticidade</b> (crescer e encolher sozinho), atualização constante, implantação rápida, acesso global, disponibilidade e segurança.'},
+      {k:'Desvantagens', d:'<b>Perda de controle</b> sobre a infraestrutura, <b>interrupção</b> do serviço quando o provedor cai e risco de segurança se outro cliente do mesmo provedor for atacado.'},
+      {k:'Linha do tempo', d:'Mainframe (anos 60, IBM System/360, que já tinha virtualização) → computador pessoal (80) → cliente-servidor e grid (90) → hospedagem (2000) → nuvem (2010). Provedores: AWS, Azure, Google Cloud, IBM Cloud e Oracle Cloud.'},
+      {k:'As 5 características do NIST', hot:1, d:'<b>Autoatendimento sob demanda</b> (sem falar com ninguém), <b>amplo acesso à rede</b> (de qualquer aparelho), <b>agrupamento de recursos</b> (resource pooling, via virtualização), <b>elasticidade rápida</b> e <b>serviço mensurável</b> (medido e cobrado pelo uso).'},
+      {k:'Os 3 modelos de serviço', hot:1, d:'<b>IaaS</b>: infraestrutura (máquinas, disco, rede), como a EC2. <b>PaaS</b>: plataforma pra desenvolver e publicar, como o Google App Engine. <b>SaaS</b>: o software pronto, como Gmail, Shopify e Pipedrive. Do IaaS ao SaaS, você gerencia cada vez menos.'},
+      {k:'Os 4 modelos de implantação', hot:1, d:'<b>Privada</b>: exclusiva de uma empresa. <b>Pública</b>: aberta a quem pagar. <b>Híbrida</b>: mistura das duas. <b>Comunitária</b>: dividida por organizações com interesses em comum.'},
+      {k:'Virtualização', hot:1, d:'Um software chamado <b>hypervisor</b> faz um servidor físico rodar <b>várias máquinas virtuais</b>, cada uma com seu sistema operacional. Tipo 1 roda direto no hardware; tipo 2 roda em cima de um SO. A nuvem é o resultado dessa manipulação.'},
+      {k:'Conteinerização', hot:1, d:'Parecida com a VM, mas <b>sem sistema operacional convidado</b>: os contêineres dividem o kernel do hospedeiro. São menores, sobem mais rápido e levam a aplicação com as dependências (Docker, LXC).'},
+      {k:'Serverless (FaaS), ASP e grid', d:'<b>Serverless</b>: você hospeda só a função e o provedor cuida de todo o resto; paga por execução. <b>ASP</b> (provedor de serviços de aplicação): o aplicativo já vem pronto pra usar, como o Google Docs. <b>Grid</b>: vários computadores somando forças numa tarefa.'}],
+    gancho:'NIST = 5-3-4. Cinco características, três serviços (IaaS, PaaS, SaaS: a pizza que você faz, que você assa ou que chega pronta) e quatro implantações.',
+    pegadinhas:[
+      'Contêiner <b>não</b> precisa de SO convidado. Quem precisa é a máquina virtual.',
+      '<b>Escalabilidade</b> é poder crescer; <b>elasticidade</b> é crescer e encolher automaticamente conforme a demanda.',
+      'Nuvem <b>privada</b> = exclusiva de um cliente. <b>Comunitária</b> = várias organizações com o mesmo interesse.'],
+    demos:['servicos','implantacao','nuvemCusto'],
+    prova:[
+      {q:'De acordo com o conceito de virtualização, qual alternativa está correta?', o:['É uma inovação dos primórdios da computação, sem relação com a nuvem','Descreve o uso de mais de um sistema operacional em um único servidor','É a configuração de vários servidores físicos no datacenter','É configurar sistemas em máquinas diferentes de datacenters distribuídos'], a:1, p:'Um servidor físico hospeda vários servidores virtuais que dividem o mesmo hardware.'},
+      {q:'Quais são os serviços de nuvem mais comuns?', o:['Instalação de datacenter dedicado','Capacidade de computação e armazenamento','Manutenção de mainframe','Segurança interna dos servidores da empresa'], a:1, p:'Rodar coisas (computação) e guardar coisas (armazenamento).'},
+      {q:'Qual é uma vantagem de adotar o SaaS?', o:['Mais controle','Redução de custo de licenciamento','Aumento do custo de manutenção','Aumento do custo de atualização'], a:1, p:'Manutenção, atualização e licenças ficam com o provedor.'},
+      {q:'Uma nuvem que oferece serviços de forma exclusiva para um usuário é uma nuvem:', o:['Híbrida','Privada','Pública','Comunitária'], a:1, p:'Comum em empresas com foco em segurança dos dados.'},
+      {q:'Qual a diferença entre conteinerização e virtualização?', o:['A conteinerização não precisa de sistema operacional convidado','São sinônimos','A virtualização não precisa de SO convidado','Contêineres só existem na nuvem'], a:0, p:'Contêineres compartilham o kernel do hospedeiro.'},
+      {q:'Qual tecnologia permite hospedar funções (FaaS) sem se preocupar com a configuração do servidor?', o:['Virtualização','Conteinerização','Computação sem servidor (serverless)','Grid computing'], a:2, p:'O ambiente inteiro já está pronto para rodar a sua função.'},
+      {q:'Qual destas NÃO é uma das 5 características essenciais do NIST?', o:['Autoatendimento sob demanda','Elasticidade rápida','Serviço mensurável','Software como serviço'], a:3, p:'SaaS é modelo de serviço, não característica.'},
+      {q:'Uma loja usa 50 servidores só no Natal e 5 no resto do ano, pagando apenas o que usa. Qual característica é essa?', o:['Elasticidade','Perda de controle','Nuvem comunitária','Grid'], a:0, p:'Cresce e encolhe conforme a demanda.'}],
+    videos:['computação em nuvem explicada IaaS PaaS SaaS','NIST cloud computing 5 características','máquina virtual vs contêiner docker explicado','serverless o que é']
+  },
+  { id:'a2', t:'Ambiente de nuvem: Microsoft Azure', pdf:'02.pdf', min:20,
+    frase:'O Azure é um <span class="mark">armário de gavetas</span>: grupos de gerenciamento guardam assinaturas, assinaturas guardam grupos de recursos e cada grupo guarda os recursos de um projeto.',
+    img:'azureHier', leg:'À esquerda, a hierarquia do Azure de cima pra baixo. À direita, onde o Azure guarda suas cópias: no prédio (LRS), nas zonas (ZRS) ou em outra região (GRS/GZRS).',
+    conceitos:[
+      {k:'Modelos de nuvem no Azure', hot:1, d:'<b>Pública</b>, <b>privada</b> e <b>híbrida</b> (alguns datacenters compartilhados e outros dedicados a um cliente). O Azure Arc ajuda a gerenciar ambientes híbridos e multinuvem.'},
+      {k:'CapEx × OpEx', hot:1, d:'<b>CapEx</b>: gasto de capital, comprar servidor antes de usar. <b>OpEx</b>: gasto operacional, pagar conforme usa. A nuvem troca CapEx por OpEx: <b>sem custo prévio</b>.'},
+      {k:'Responsabilidade compartilhada', d:'Quanto mais perto do SaaS, menos coisas ficam com você. Mas dados, contas e dispositivos são sempre responsabilidade do cliente.'},
+      {k:'Regiões, zonas e pares', hot:1, d:'<b>Região</b>: área geográfica com datacenters. <b>Zona de disponibilidade</b>: datacenters separados dentro da região, com energia, refrigeração e rede próprias. <b>Par de regiões</b>: duas regiões ligadas, pra recuperação de desastres.'},
+      {k:'Assinaturas e grupos de recursos', hot:1, d:'A <b>assinatura</b> é a unidade de cobrança e de limite de acesso. O <b>grupo de recursos</b> é a caixa que junta os recursos de um projeto. Um recurso fica em <b>um grupo só</b>, e um grupo não fica dentro de outro (mas dá pra mover recursos).'},
+      {k:'Redundância de armazenamento', hot:1, d:'<b>LRS</b>: 3 cópias num datacenter. <b>ZRS</b>: 3 cópias nas zonas da região. <b>GRS</b> e <b>GZRS</b>: também copiam pra uma região secundária e dão <b>16 noves</b> de durabilidade.'},
+      {k:'Camadas de acesso', d:'<b>Hot</b> (acesso frequente), <b>cool</b> (pouco acesso) e <b>archive</b> (quase nunca, mais barato pra guardar e mais caro pra ler).'},
+      {k:'Governança', hot:1, d:'<b>Azure Policy</b>: regras que os recursos têm que seguir. <b>RBAC</b>: quem pode fazer o quê, por função. <b>Bloqueios (locks)</b>: impedem apagar ou alterar. <b>Marcas (tags)</b>: metadados pra organizar custos e uso.'},
+      {k:'Monitoramento', hot:1, d:'<b>Azure Advisor</b>: recomendações de custo, segurança e desempenho. <b>Azure Monitor</b>: coleta métricas e logs. <b>Integridade do serviço</b>: avisa sobre panes; a parte <b>integridade de recursos</b> diz se o <b>seu</b> recurso foi afetado.'},
+      {k:'Custos', d:'Calculadora de preços, calculadora de TCO (custo total de propriedade) e Gerenciamento de custos. Afetam a conta: tipo de recurso, uso, região, tráfego de rede e tipo de assinatura.'},
+      {k:'Migração e aplicativos', d:'As <b>Migrações para o Azure</b> movem servidores, bancos, aplicativos web e dados (o Azure AD não é migrado: está ligado à conta). O <b>Serviço de Aplicativo</b> é totalmente gerenciado: o Azure cuida da infraestrutura, dos patches e da escala.'}],
+    gancho:'Gavetas do Azure, de fora pra dentro: Gerenciamento → Assinatura → Grupo de recursos → Recurso. E cada recurso mora em uma gaveta só.',
+    pegadinhas:[
+      'Um recurso pertence a <b>um único</b> grupo de recursos. Não dá pra aninhar grupos.',
+      'Quem diz se a <b>sua</b> VM foi afetada é a <b>integridade de recursos</b>, não o status geral do Azure.',
+      '<b>16 noves</b> de durabilidade: GRS e GZRS. LRS é o mais barato e o menos durável.'],
+    demos:['azureFerr','redundancia'],
+    prova:[
+      {q:'Qual modelo usa alguns datacenters para qualquer cliente e outros focados em um único cliente?', o:['Nuvem híbrida','Nuvem pública','Nuvem privada','Nuvem local'], a:0, p:'Combinação de pública com privada.'},
+      {q:'Uma solução pronta de controle de finanças e despesas é geralmente oferecida como:', o:['IaaS','SaaS','PaaS','FaaS'], a:1, p:'Software pronto pra usar.'},
+      {q:'A quantos grupos de recursos um recurso pode pertencer ao mesmo tempo?', o:['Um','Dois','Três','Vários'], a:0, p:'Um recurso só pode estar em um grupo por vez.'},
+      {q:'Qual opção de redundância dá 16 noves de durabilidade?', o:['Redundância local (LRS)','Redundância de zona (ZRS)','Redundância geográfica (GRS)','Armazenamento em blobs'], a:2, p:'GRS e GZRS replicam entre regiões.'},
+      {q:'Qual recurso ajuda a organizar e acompanhar o uso com metadados associados aos recursos?', o:['Marcas (tags)','Bloqueios','Valores','Anexos'], a:0, p:'Tags: projeto, centro de custo, ambiente…'},
+      {q:'As VMs de uma região estão com pane. Qual componente diz se o SEU aplicativo foi afetado?', o:['Status do Azure','Azure Advisor','Integridade de recursos','Calculadora de preços'], a:2, p:'Uma visão personalizada dos seus recursos reais.'},
+      {q:'Qual destes NÃO pode ser migrado pelas Migrações para o Azure?', o:['Azure AD','Servidores','Bancos de dados','Aplicativos web'], a:0, p:'O Azure AD está ligado à conta, fora de um grupo de recursos.'},
+      {q:'Uma vantagem do Serviço de Aplicativo do Azure é:', o:['Custo maior','Precisar de máquinas virtuais próprias','Ser totalmente gerenciado, com manutenção da infraestrutura','Personalizar o kernel do Linux'], a:2, p:'Patches e escala ficam com o Azure.'},
+      {q:'Para impedir que alguém apague sem querer o banco de produção, use:', o:['Marcas','Bloqueio de recurso (lock)','Azure Advisor','Camada archive'], a:1, p:'O lock impede excluir ou alterar.'}],
+    videos:['Azure fundamentals AZ-900 em português','grupos de recursos e assinaturas Azure','zonas de disponibilidade e regiões Azure','Azure Policy RBAC locks tags explicado']
+  },
+  { id:'a3', t:'Ambiente de nuvem: AWS', pdf:'03.pdf', min:20,
+    frase:'Na AWS, a <span class="mark">EC2 é o computador</span>, o <span class="mark">EBS é o disco</span> dele, o <span class="mark">S3 é um balde sem fundo</span> pra guardar arquivos e a <span class="mark">VPC é o muro</span> da sua rede.',
+    img:'awsVpc', leg:'Uma VPC com duas zonas (alta disponibilidade): servidores web na sub-rede pública, banco na privada, internet gateway na entrada e NAT pra privada sair. O S3 fica fora, como serviço regional.',
+    conceitos:[
+      {k:'EC2', hot:1, d:'Máquinas virtuais na AWS (<b>instâncias</b>). Você escolhe o tipo (CPU e memória), a imagem (AMI) e paga pelo tempo ligado.'},
+      {k:'Tipos de instância', hot:1, d:'A letra diz a família: <b>t e m</b> = uso geral (equilíbrio de CPU e memória), <b>c</b> = computação, <b>r</b> = memória, <b>p e g</b> = GPU. O número é a geração e a letra depois indica o processador (g = Graviton).'},
+      {k:'AMI', hot:1, d:'<b>Amazon Machine Image</b>: a imagem que cria a EC2, com sistema operacional, aplicativos e configurações. Prefira AMIs de <b>fornecedores verificados</b>: garantem origem confiável.'},
+      {k:'EBS (bloco)', hot:1, d:'O disco da EC2. <b>gp2/gp3</b> (SSD de uso geral, boot e apps de baixa latência), <b>io1/io2</b> (SSD pra bancos com muito I/O), <b>st1</b> (HDD pra big data e logs) e <b>sc1</b> (HDD frio, mais barato).'},
+      {k:'S3 (objeto)', hot:1, d:'Guarda arquivos em <b>buckets</b>, com durabilidade de <b>11 noves</b> (99,999999999%). Classes: Standard, Standard-IA, Intelligent-Tiering e Glacier (Instant, Flexible e Deep Archive). Hospeda <b>só sites estáticos</b>.'},
+      {k:'EFS (arquivo)', d:'Um sistema de arquivos que <b>várias EC2</b> montam ao mesmo tempo, como uma pasta de rede compartilhada.'},
+      {k:'VPC', hot:1, d:'Sua <b>rede privada virtual</b> na AWS. Dividida em <b>sub-redes</b> públicas (saem pra internet pelo <b>internet gateway</b>) e privadas (saem pelo <b>gateway NAT</b>, sem receber conexão de fora).'},
+      {k:'IPs reservados', hot:1, d:'Em cada sub-rede, a AWS reserva <b>5 endereços</b>: o da rede (.0), o roteador (.1), o DNS (.2), um pra uso futuro (.3) e o broadcast (o último). Numa /24, sobram 251.'},
+      {k:'Alta disponibilidade', hot:1, d:'Use pelo menos <b>duas zonas de disponibilidade</b> (AZs): se uma cair, a outra segura o sistema.'},
+      {k:'Aplicações práticas', d:'Site estático no S3, aplicação web na EC2, contêineres no ECS e funções no <b>Lambda</b> (serverless).'}],
+    gancho:'EC2 = computador, EBS = HD dele, S3 = balde de fotos, EFS = pasta compartilhada, VPC = muro. E 5 IPs de cada sub-rede ficam com a AWS.',
+    pegadinhas:[
+      'S3 hospeda site <b>estático</b>. PHP, ASP.NET ou qualquer coisa dinâmica precisa de EC2 ou outro serviço.',
+      'Alta disponibilidade numa VPC pede no mínimo <b>2 AZs</b>, não 3.',
+      'gp3 é pra <b>boot e baixa latência</b>; para banco com muito I/O, o melhor é io1/io2.'],
+    demos:['ec2tipo','armazenamento','subrede'],
+    prova:[
+      {q:'São tipos de instância de propósito geral:', o:['m6i, m6g, r6g','c6g, c5a, c4','t4g, m6i, m4','r5, r6g, r4'], a:2, p:'t e m são de uso geral; c é computação; r é memória.'},
+      {q:'O que é uma Amazon Machine Image (AMI)?', o:['Uma imagem de VM usada para instalar e executar SO e aplicativos em máquinas da AWS','Um Linux exclusivo da AWS','Uma imagem que roda em qualquer nuvem','Uma imagem para o computador pessoal'], a:0, p:'As AMIs criam instâncias EC2.'},
+      {q:'O gp3 é o EBS mais recomendado para:', o:['Volumes de boot, apps interativos de baixa latência, desenvolvimento e teste','Big data e processamento de logs','Dados frios','Backups de longo prazo'], a:0, p:'Para bancos com muito I/O, io1 ou io2 são melhores.'},
+      {q:'Qual é o SLA de durabilidade de objetos no S3?', o:['99,9%','99,99%','99,999999999%','0,99%'], a:2, p:'"11 noves" em um ano.'},
+      {q:'Na sub-rede 10.0.0.0/24, qual endereço uma EC2 poderia usar?', o:['10.0.0.255','10.0.0.254','10.0.0.2','10.0.0.1'], a:1, p:'.1 = roteador, .2 = DNS, .3 = futuro, .255 = broadcast.'},
+      {q:'Quantas AZs são necessárias para alta disponibilidade numa VPC?', o:['Uma','Duas','Três','Cinco ou mais'], a:1, p:'Se uma cair, a outra continua.'},
+      {q:'Que tipo de site o S3 consegue hospedar?', o:['Dinâmicos e estáticos','Só dinâmicos','Só estáticos','Só PHP'], a:2, p:'Buckets servem HTML, CSS, JS e imagens.'},
+      {q:'Qual a vantagem de AMIs de fornecedores verificados pela AWS?', o:['Não têm custo','Suporte gratuito','Garantia de origem confiável','Foram criadas pela AWS'], a:2, p:'A AWS verifica o parceiro.'}],
+    videos:['AWS EC2 explicado do zero','EBS S3 EFS diferença','AWS VPC sub-rede pública e privada explicado','AWS cloud practitioner em português']
+  },
+  { id:'a4', t:'Segurança em computação em nuvem', pdf:'04.pdf', min:20,
+    frase:'Na nuvem, segurança é <span class="mark">um contrato de aluguel</span>: o dono do prédio cuida da estrutura, o inquilino cuida do que coloca dentro. Quanto mais pronto o serviço, menor a sua parte.',
+    img:'respCompart', leg:'O modelo de responsabilidade compartilhada. Da esquerda pra direita, o provedor assume mais camadas. A linha de cima (dados e acessos) nunca sai da sua mão.',
+    conceitos:[
+      {k:'Tríade da segurança', hot:1, d:'<b>Confidencialidade</b> (só quem tem direito acessa), <b>integridade</b> (ninguém altera no caminho) e <b>disponibilidade</b> (está lá quando precisa). A nuvem tem que manter os mesmos princípios.'},
+      {k:'As 5 características (NIST)', hot:1, d:'On-demand self-service, broad network access, <b>measured service</b>, <b>rapid elasticity</b> e <b>resource pooling</b>. Quem tem essas cinco é provedor de nuvem. (IaaS, PaaS e SaaS são modelos de serviço, não características.)'},
+      {k:'O que muda na nuvem', d:'<b>Segurança física</b> passa a ser do provedor. Surgem dúvidas novas: <b>onde estão os dados</b> (que país, que lei), gestão de vulnerabilidades, resposta a incidentes e cumprimento de regras legais.'},
+      {k:'Responsabilidade compartilhada', hot:1, d:'A responsabilidade do cliente <b>cresce</b> nesta ordem: <b>SaaS &lt; PaaS &lt; IaaS</b>. No IaaS você cuida do SO pra cima; no PaaS, da aplicação e dos dados; no SaaS, dos dados e das permissões.'},
+      {k:'Serviços de computação', hot:1, d:'<b>VMs</b> (você cuida do SO), <b>contêineres</b> (menores e mais rápidos que VMs), <b>serverless</b> (o cliente não cuida da infraestrutura) e <b>bancos gerenciados</b> (o provedor faz hardening, backup, patches e monitoramento).'},
+      {k:'Tipos de armazenamento', hot:1, d:'<b>Arquivo</b>, <b>bloco</b> e <b>objeto</b> (e de contêineres).'},
+      {k:'Cloud Security Alliance (CSA)', hot:1, d:'Organização que publica o guia de segurança em nuvem (versão 4.0) com <b>14 domínios</b>: um <b>conceitual</b> (conceitos e arquiteturas) e dois grupos: <b>governança</b> e <b>operação</b>.'},
+      {k:'Domínios de governança', d:'Governança e risco corporativo, questões legais e contratos, conformidade e auditoria, governança da informação.'},
+      {k:'Domínios de operação', d:'Continuidade do negócio, infraestrutura, virtualização e contêineres, resposta a incidentes, segurança de aplicações, criptografia, identidade e acesso, segurança como serviço e tecnologias relacionadas (big data, IoT, mobile).'},
+      {k:'Multilocação', hot:1, d:'Vários clientes no mesmo hardware. Funciona com <b>segregação</b> (o provedor divide os recursos entre grupos) e <b>isolamento</b> (um grupo não vê nem altera os ativos do outro).'},
+      {k:'Processo de segurança (CSA)', d:'Escolher provedor e modelo → definir a arquitetura → avaliar os controles → achar as lacunas → implementar controles pra fechá-las → gerenciar as mudanças. Ferramenta útil: a <b>Cloud Controls Matrix</b>.'}],
+    gancho:'SaaS < PaaS < IaaS: quanto mais "cru" o serviço, maior a sua parte na segurança. E multilocação = segregar + isolar.',
+    pegadinhas:[
+      'A ordem crescente de responsabilidade do <b>cliente</b> é SaaS &lt; PaaS &lt; IaaS (não o contrário).',
+      'Contêineres ocupam <b>menos</b> espaço que VMs, não mais.',
+      'Os grupos do CSA são <b>governança e operação</b>, não "tático e operacional".'],
+    demos:['cia','responsa','csa'],
+    prova:[
+      {q:'Quais destas estão entre as 5 características essenciais de um provedor de nuvem?', o:['SaaS, PaaS e IaaS','Measured service, rapid elastic e resource pooling','Nuvem privada, pública e híbrida','On-demand self-service, measured service e SaaS'], a:1, p:'Características ≠ modelos de serviço ≠ modelos de implantação.'},
+      {q:'Os grandes provedores vendem máquinas virtuais cobradas pelo uso, até para pessoas comuns. Que modelo é esse?', o:['Nuvem privada','SaaS','PaaS','IaaS'], a:3, p:'Amazon EC2, Azure Virtual Machine e Google Compute Engine.'},
+      {q:'Os princípios gerais da segurança da informação são:', o:['Clareza, integridade e intratabilidade','Confidencialidade, integridade e disponibilidade','Confidencialidade, transparência e clareza','Retratabilidade, integridade e transparência'], a:1, p:'A tríade CID.'},
+      {q:'Em ordem crescente de responsabilidade do cliente sobre a segurança:', o:['PaaS < IaaS < SaaS','IaaS < PaaS < SaaS','SaaS < IaaS < PaaS','SaaS < PaaS < IaaS'], a:3, p:'No SaaS o cliente cuida de menos coisas.'},
+      {q:'I. Contêineres são menores e mais rápidos que VMs. II. No serverless o cliente não cuida da infraestrutura. III. No banco gerenciado o provedor cuida do SO e da manutenção do banco. IV. Contêineres ocupam mais espaço que VMs. Estão corretas:', o:['Só a IV','Só a I','I e II','I, II e III'], a:3, p:'A IV é falsa: contêineres são mais enxutos.'},
+      {q:'São tipos de serviço de armazenamento:', o:['Arquivo, bloco e pastas','Arquivo, bloco e objetos','Contêineres, objetos e pastas','Bibliotecas, objetos e pastas'], a:1, p:'Pasta não é tipo de armazenamento.'},
+      {q:'Segundo o CSA, quais conceitos juntos compõem a multilocação?', o:['Abstração e orquestração','Segregação e isolamento','Orquestração e isolamento','Abstração e segregação'], a:1, p:'Dividir os recursos e impedir que um cliente veja o outro.'},
+      {q:'Segundo o CSA, além do domínio conceitual, existem os grupos de domínio:', o:['Tático e operacional','Governança e operação','Estratégico e governança','Estratégico e operacional'], a:1, p:'14 domínios ao todo.'}],
+    videos:['modelo de responsabilidade compartilhada nuvem','tríade CID confidencialidade integridade disponibilidade','cloud security alliance guia domínios','segurança em nuvem conceitos básicos']
+  },
+  { id:'a5', t:'Projeto prático: computação acelerada em nuvem', pdf:'Projeto prático de computação acelerada em nuvem.pdf', min:25,
+    frase:'A CloudTech cresceu rápido demais pros seus servidores. A saída: <span class="mark">alugar máquina na AWS</span>, empacotar o app num <span class="mark">contêiner Docker</span> e usar <span class="mark">IA na nuvem</span> pra reconhecer imagens.',
+    img:'cloudtech', leg:'O caminho da foto: o navegador envia por POST, o Flask (dentro do Docker, numa EC2) passa a imagem pro YOLOv8, que devolve o out.jpg com as caixas. Embaixo, as duas fórmulas de dimensionamento.',
+    conceitos:[
+      {k:'O case CloudTech', hot:1, d:'Startup brasileira de streaming de música com <b>crescimento rápido de usuários</b> e servidores que não dão conta. A melhor saída é <b>migrar para a nuvem</b>, pela escalabilidade, e não comprar mais servidores.'},
+      {k:'Nuvem × on-premises', hot:1, d:'Nuvem: escala sob demanda e paga pelo uso, mas o custo pode ficar <b>imprevisível</b> sem monitoramento. On-premises: <b>alto custo inicial</b> e pouca flexibilidade. O precursor da nuvem foi o <b>mainframe</b>.'},
+      {k:'Dimensionar CPU e memória', hot:1, d:'<b>CPU</b> = usuários × tempo de CPU por operação ÷ GHz da CPU (1000 × 0,1 ÷ 2,5 = 40 GHz). <b>Memória</b> = usuários × memória por usuário (10 mil × 5 MB = 50 GB).'},
+      {k:'Escolhendo o provedor', d:'Na comparação entre a Nuvem A e a Nuvem B, a B ganhou pelas <b>GPUs</b> e pela <b>automação do gerenciamento</b>. O ponto crítico da migração é o <b>treinamento da equipe</b>. Provedores (CSPs) entregam TI flexível e sob demanda; suporte personalizado custa à parte.'},
+      {k:'Prática 1: EC2 e CloudWatch', d:'Criar conta → console (o menu "Serviços" fica no canto superior esquerdo) → EC2 <b>t3.micro</b> com Ubuntu → par de chaves .pem → SSH. Aumentar o disco pra 20 GB (growpart e resize2fs). No <b>CloudWatch</b>, as primeiras métricas são CPU e rede. Parar a instância no fim.'},
+      {k:'Virtualização e contêineres', hot:1, d:'Virtualização aproveita melhor o hardware (várias VMs num servidor). Contêineres são <b>mais leves</b> porque dividem o kernel do hospedeiro. Na AWS: <b>ECS</b> orquestra contêineres e o <b>Fargate</b> roda sem você gerenciar servidor, com escala automática.'},
+      {k:'Prática 2: Docker', hot:1, d:'Criar main.py (Flask) e Dockerfile → <b>docker build</b> → <b>docker run -d -p 5050:5050</b> (o -d roda em segundo plano e devolve o ID do contêiner) → liberar a porta 5050 no <b>grupo de segurança</b> → abrir http://IP:5050 e ver "Minha primeira aplicação na AWS!".'},
+      {k:'IA na nuvem: reconhecer imagens', hot:1, d:'Para achar tumores e lesões em imagens médicas, a abordagem certa é <b>inteligência artificial</b>. A entrada de uma <b>CNN</b> é uma <b>imagem</b>; os filtros acham as características. O <b>YOLOv8</b> detecta objetos (na foto de teste, o ônibus).'},
+      {k:'Prática 3: detector na web', d:'Um formulário envia a imagem por <b>POST</b> (o GET só pede a página). O Flask roda o YOLO e devolve o resultado. Se ficar lento, use o CloudWatch pra achar o gargalo e mova pra uma instância com <b>GPU</b>.'},
+      {k:'Resiliência', d:'Nenhum sistema é <b>100% resiliente</b>: picos imprevistos e falhas acontecem. Dá pra chegar perto com várias zonas, escala automática e monitoramento.'}],
+    gancho:'CloudTech em 4 palavras: cresceu → migrou → empacotou (Docker) → enxergou (YOLO). E a porta 5050 tem que estar aberta no grupo de segurança.',
+    pegadinhas:[
+      'O <b>-d</b> do docker run roda em segundo plano: o terminal mostra só o <b>ID do contêiner</b>, não os logs.',
+      'Formulário que envia arquivo usa <b>POST</b>, não GET.',
+      'Pra não gerenciar servidor e ter escala automática com contêineres: <b>Fargate</b> com ECS (não EC2).'],
+    demos:['capacidade','deploy','conteiner'],
+    prova:[
+      {q:'A CloudTech está crescendo rápido demais. Qual é a opção mais eficiente?', o:['Aumentar os servidores físicos atuais','Migrar para a computação em nuvem','Limitar o número de novos usuários','Comprar mais servidores físicos'], a:1, p:'Recursos praticamente ilimitados, de forma rápida e econômica.'},
+      {q:'Qual conceito antigo foi o precursor da computação em nuvem?', o:['Mainframes','Computadores pessoais','Supercomputadores','Redes locais'], a:0, p:'Recursos centralizados acessados por terminais remotos.'},
+      {q:'Uma empresa quer criar, testar e publicar aplicações rápido, sem gerenciar a infraestrutura. Qual modelo?', o:['PaaS','IaaS','SaaS','On-premises'], a:0, p:'A plataforma vem pronta; você foca no código.'},
+      {q:'5 mil usuários simultâneos, 0,3 s de CPU por operação e CPUs de 3 GHz. Qual a capacidade de CPU necessária?', o:['200 GHz','300 GHz','400 GHz','500 GHz'], a:3, p:'5000 × 0,3 ÷ 3 = 500.'},
+      {q:'Uma desvantagem da nuvem e outra do on-premises são, respectivamente:', o:['Custos imprevisíveis sem monitoramento; alto custo inicial e pouca flexibilidade','Pouca escalabilidade; custo baixo','Falta de segurança; excesso de flexibilidade','Nenhuma; nenhuma'], a:0, p:'Nuvem sem controle de custo vira fatura surpresa.'},
+      {q:'Qual a principal diferença entre contêineres e virtualização?', o:['Contêineres são mais leves porque compartilham o kernel do sistema hospedeiro','Contêineres emulam um sistema operacional completo','VMs são sempre mais rápidas','Não há diferença'], a:0, p:'A VM precisa de um SO convidado inteiro.'},
+      {q:'Logo depois de rodar docker run -d -p 5050:5050 flask-app, o que aparece no terminal?', o:['O ID completo do contêiner','Os logs do Flask sem parar','Uma página HTML','Um erro de porta'], a:0, p:'O -d roda em segundo plano (detached).'},
+      {q:'Para rodar contêineres sem gerenciar servidores e com escala automática, a TechWave deve usar:', o:['EC2 com Docker instalado à mão','AWS Fargate com Amazon ECS','Um servidor físico','S3'], a:1, p:'Fargate tira o servidor da sua mão.'},
+      {q:'De acordo com o funcionamento de uma CNN, qual é a entrada?', o:['Uma classe de objeto','Uma imagem','Uma função de ativação','Um filtro'], a:1, p:'As camadas de convolução extraem as características da imagem.'},
+      {q:'No sistema Flask da prática, qual método HTTP o formulário usa para enviar a imagem?', o:['GET','POST','DELETE','HEAD'], a:1, p:'POST envia dados; GET só pede a página.'}],
+    videos:['AWS EC2 criar instância tutorial português','docker do zero flask tutorial','AWS Fargate ECS explicado','YOLOv8 detecção de objetos python tutorial']
+  }]},
 { id:'d4', n:4, sem:1, cor:'g', status:'pronto', nome:'Governança Corporativa e Governança de TI', curto:'Governança de TI',
   resumo:'Quem decide e quem executa: governança corporativa, PETI e PDTI, ITIL 4, indicadores e SLA, COBIT, ISO 38500, TOGAF e BABOK.',
   aviso:'No portal da Estácio essa disciplina aparece como <b>Gestão Estratégica de TI</b>. A aula 3 veio do PDF da pasta; as outras, das páginas online.',
@@ -2071,7 +2232,7 @@ cbow: () => {
 <svg viewBox="0 0 360 210" role="img" aria-label="Skip-Gram: a palavra processamento prevê as vizinhas estudo e de">
   <text x="10" y="20" class="t-d" font-size="15">SKIP-GRAM: palavra → contexto</text>
   ${sent(150, {1:'var(--hl-g)', 3:'var(--hl-g)'})}
-  <rect class="pulse" x="128" y="42" width="120" height="30" rx="6" fill="var(--hl-y)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect class="pulse" x="118" y="42" width="140" height="30" rx="6" fill="var(--hl-y)" stroke="var(--ink)" stroke-width="1.5"/>
   <text x="188" y="62" text-anchor="middle" font-weight="800" style="fill:var(--on-hl)">processamento</text>
   <path class="flow" d="M160 74 C 140 110, 90 120, 73 146" fill="none" stroke="var(--pen)" stroke-width="3"/>
   <path class="flow" d="M215 74 C 230 110, 240 120, 242 146" fill="none" stroke="var(--pen)" stroke-width="3"/>
@@ -2277,6 +2438,235 @@ tfidf: el => {
 
 chatbot: el => ordem(el, { titulo: 'Jogo: monte o projeto do chatbot na ordem', ins: 'Do planejamento até medir o resultado. Toque no que vem primeiro.',
   passos: ['Definir o escopo e os objetivos', 'Conhecer o público-alvo', 'Escolher os canais (site, app, redes)', 'Definir personalidade e tom de voz', 'Carregar o modelo e o tokenizer (GPT-2)', 'Gerar respostas a partir do prompt', 'Criar a interface com Gradio', 'Acompanhar as métricas (autossuficiência, satisfação)'] })
+});
+
+/* ============ disciplina 3: computação em nuvem ============ */
+Object.assign(IMG, {
+nist: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 250 272" role="img" aria-label="Modelo do NIST: 5 características, 3 modelos de serviço e 4 modelos de implantação">
+  <text x="10" y="22" class="t-d" font-size="15">O MODELO DO NIST: 5 · 3 · 4</text>
+  <text x="10" y="46" font-size="12.5" font-weight="800">5 características</text>
+  ${['Autoatendimento','Acesso amplo à rede','Pool de recursos','Elasticidade rápida','Serviço medido'].map((t,i)=>`<g class="seq d${i}"><rect x="10" y="${54+i*24}" width="150" height="20" rx="4" fill="var(--hl-y)"/><text x="16" y="${68+i*24}" font-size="12" font-weight="700" style="fill:var(--on-hl)">${t}</text></g>`).join('')}
+  <text x="172" y="46" font-size="12.5" font-weight="800">3 serviços</text>
+  ${['IaaS','PaaS','SaaS'].map((t,i)=>`<g class="seq d${i+1}"><rect x="172" y="${54+i*30}" width="68" height="24" rx="4" fill="var(--hl-b)"/><text x="206" y="${71+i*30}" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--on-hl)">${t}</text></g>`).join('')}
+  <text x="10" y="194" font-size="12.5" font-weight="800">4 implantações</text>
+  ${['Privada','Pública','Híbrida','Comunitária'].map((t,i)=>`<g class="seq d${i+2}"><rect x="${10+(i%2)*116}" y="${202+(i>>1)*25}" width="110" height="21" rx="4" fill="var(--hl-g)"/><text x="${65+(i%2)*116}" y="${217+(i>>1)*25}" text-anchor="middle" font-size="11.5" font-weight="800" style="fill:var(--on-hl)">${t}</text></g>`).join('')}
+  <text x="10" y="266" font-size="12" class="t-m">É a definição oficial que mais cai na prova.</text>
+</svg>
+<svg viewBox="0 0 250 260" role="img" aria-label="Máquina virtual leva um sistema operacional inteiro; contêiner compartilha o kernel do hospedeiro">
+  <text x="10" y="22" class="t-d" font-size="15">VM × CONTÊINER</text>
+  <text x="62" y="44" text-anchor="middle" font-size="12" font-weight="800">Máquina virtual</text>
+  <text x="188" y="44" text-anchor="middle" font-size="12" font-weight="800">Contêiner</text>
+  ${[0,1].map(i=>`<rect x="${12+i*52}" y="52" width="46" height="26" rx="3" fill="var(--hl-g)"/><text x="${35+i*52}" y="69" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--on-hl)">App</text>
+  <rect class="pulse" x="${12+i*52}" y="82" width="46" height="40" rx="3" fill="var(--hl-p)"/><text x="${35+i*52}" y="99" text-anchor="middle" font-size="9" font-weight="700" style="fill:var(--on-hl)">SO</text><text x="${35+i*52}" y="113" text-anchor="middle" font-size="9" font-weight="700" style="fill:var(--on-hl)">convidado</text>`).join('')}
+  <rect x="12" y="126" width="98" height="24" rx="3" fill="var(--hl-y)"/><text x="61" y="142" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--on-hl)">Hypervisor</text>
+  ${[0,1,2].map(i=>`<rect x="${140+i*34}" y="52" width="30" height="26" rx="3" fill="var(--hl-g)"/><text x="${155+i*34}" y="69" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--on-hl)">App</text><rect x="${140+i*34}" y="82" width="30" height="14" rx="2" fill="var(--hl-b)"/><text x="${155+i*34}" y="93" text-anchor="middle" font-size="8.5" font-weight="700" style="fill:var(--on-hl)">libs</text>`).join('')}
+  <rect x="140" y="100" width="98" height="24" rx="3" fill="var(--hl-y)"/><text x="189" y="116" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--on-hl)">Docker</text>
+  <rect x="12" y="156" width="226" height="24" rx="3" fill="var(--card)" stroke="var(--ink)"/><text x="125" y="172" text-anchor="middle" font-size="11.5" font-weight="700">SO do hospedeiro (kernel)</text>
+  <rect x="12" y="184" width="226" height="24" rx="3" fill="var(--paper)" stroke="var(--ink)"/><text x="125" y="200" text-anchor="middle" font-size="11.5" font-weight="700">Servidor físico</text>
+  <text x="10" y="232" font-size="12" class="t-m">Contêiner não leva SO convidado:</text>
+  <text x="10" y="250" font-size="12" class="t-m">é mais leve e sobe em segundos.</text>
+</svg>
+</div>`,
+
+azureHier: () => `
+<div class="fig-panels">
+<svg viewBox="0 0 250 260" role="img" aria-label="Hierarquia do Azure: grupos de gerenciamento, assinaturas, grupos de recursos e recursos">
+  <text x="10" y="22" class="t-d" font-size="15">COMO O AZURE SE ORGANIZA</text>
+  ${[['Grupo de gerenciamento','políticas pra várias assinaturas','var(--hl-p)'],['Assinatura','onde a conta é cobrada','var(--hl-y)'],['Grupo de recursos','uma caixa por projeto','var(--hl-b)'],['Recurso','a VM, o banco, o site','var(--hl-g)']].map(([t,s,c],i)=>`
+  <g class="seq d${i}"><rect x="${10+i*14}" y="${36+i*52}" width="${230-i*28}" height="42" rx="6" fill="${c}" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="${20+i*14}" y="${54+i*52}" font-size="13" font-weight="800" style="fill:var(--on-hl)">${t}</text>
+  <text x="${20+i*14}" y="${70+i*52}" font-size="11" style="fill:var(--on-hl)">${s}</text></g>`).join('')}
+  <text x="10" y="252" font-size="12" class="t-m">1 recurso = 1 grupo. Grupo não se aninha.</text>
+</svg>
+<svg viewBox="0 0 250 260" role="img" aria-label="Região com três zonas de disponibilidade e uma região par, a centenas de quilômetros">
+  <text x="10" y="22" class="t-d" font-size="15">REGIÃO, ZONAS E PAR</text>
+  <rect x="10" y="34" width="140" height="150" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="18" y="52" font-size="12" font-weight="800">Região primária</text>
+  ${[0,1,2].map(i=>`<rect class="pulse" style="animation-delay:${i*.3}s" x="${20+i*42}" y="66" width="36" height="58" rx="5" fill="var(--hl-b)" stroke="var(--ink)"/><text x="${38+i*42}" y="100" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--on-hl)">AZ${i+1}</text>`).join('')}
+  <text x="18" y="146" font-size="11" class="t-m">zonas = datacenters</text><text x="18" y="162" font-size="11" class="t-m">separados, com energia</text><text x="18" y="176" font-size="11" class="t-m">e rede próprias</text>
+  <rect x="172" y="70" width="70" height="80" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="207" y="104" text-anchor="middle" font-size="11.5" font-weight="800">Região</text><text x="207" y="120" text-anchor="middle" font-size="11.5" font-weight="800">par</text>
+  <path class="flow" d="M150 110 H170" stroke="var(--pen)" stroke-width="3"/>
+  <text x="10" y="210" font-size="12" font-weight="800">LRS 3 cópias num prédio</text>
+  <text x="10" y="227" font-size="12" font-weight="800">ZRS 3 zonas · GRS/GZRS outra região</text>
+  <text x="10" y="250" font-size="12" class="t-m">GRS e GZRS: 16 noves de durabilidade.</text>
+</svg>
+</div>`,
+
+awsVpc: () => `
+<div class="fig-scroll">
+<svg viewBox="0 0 600 270" role="img" aria-label="VPC na AWS com duas zonas de disponibilidade, sub-redes públicas e privadas, internet gateway, NAT e o S3 fora da VPC">
+  ${AR('arv')}
+  <text x="10" y="22" class="t-d" font-size="15">UMA VPC BEM MONTADA NA AWS</text>
+  <rect x="70" y="34" width="420" height="224" rx="12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="80" y="52" font-size="12.5" font-weight="800">VPC 10.0.0.0/16 (sua rede privada na nuvem)</text>
+  ${[0,1].map(i=>`<rect x="${84+i*204}" y="62" width="192" height="186" rx="8" fill="var(--paper)" stroke="var(--ink-2)"/>
+  <text x="${94+i*204}" y="80" font-size="12" font-weight="800">Zona ${i?'B':'A'}</text>
+  <rect x="${94+i*204}" y="88" width="172" height="64" rx="6" fill="var(--hl-g)"/>
+  <text x="${102+i*204}" y="106" font-size="11.5" font-weight="800" style="fill:var(--on-hl)">Sub-rede pública</text>
+  <rect class="pulse" x="${110+i*204}" y="114" width="64" height="28" rx="4" fill="var(--card)" stroke="var(--ink)"/><text x="${142+i*204}" y="132" text-anchor="middle" font-size="11" font-weight="700">EC2 web</text>
+  ${i?'':`<rect x="186" y="114" width="70" height="28" rx="4" fill="var(--card)" stroke="var(--ink)"/><text x="221" y="132" text-anchor="middle" font-size="11" font-weight="700">NAT</text>`}
+  <rect x="${94+i*204}" y="164" width="172" height="74" rx="6" fill="var(--hl-b)"/>
+  <text x="${102+i*204}" y="182" font-size="11.5" font-weight="800" style="fill:var(--on-hl)">Sub-rede privada</text>
+  <rect x="${110+i*204}" y="192" width="80" height="34" rx="4" fill="var(--card)" stroke="var(--ink)"/><text x="${150+i*204}" y="213" text-anchor="middle" font-size="11" font-weight="700">banco (EBS)</text>`).join('')}
+  <rect x="2" y="120" width="56" height="44" rx="6" fill="var(--hl-y)" stroke="var(--ink)"/><text x="30" y="138" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:var(--on-hl)">Internet</text><text x="30" y="153" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:var(--on-hl)">Gateway</text>
+  <path class="flow" d="M58 132 H104" stroke="var(--pen)" stroke-width="3" marker-end="url(#arv)"/>
+  <path class="flow" d="M221 142 V160" stroke="var(--pen)" stroke-width="2.5"/>
+  <rect x="504" y="96" width="90" height="70" rx="8" fill="var(--hl-p)" stroke="var(--ink)"/>
+  <text x="549" y="122" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--on-hl)">S3</text>
+  <text x="549" y="140" text-anchor="middle" font-size="10.5" style="fill:var(--on-hl)">objetos</text><text x="549" y="155" text-anchor="middle" font-size="10.5" style="fill:var(--on-hl)">11 noves</text>
+  <text x="504" y="196" font-size="11" class="t-m">fica fora da VPC,</text><text x="504" y="211" font-size="11" class="t-m">é serviço regional</text>
+</svg></div>`,
+
+respCompart: () => {
+  const L = ['Dados e acessos','Aplicação','Runtime e middleware','Sistema operacional','Virtualização','Servidores e rede','Prédio e segurança física'];
+  const cols = [['No local',7],['IaaS',4],['PaaS',2],['SaaS',1]];
+  return `<div class="fig-scroll">
+<svg viewBox="0 0 600 290" role="img" aria-label="Responsabilidade compartilhada: no local o cliente cuida de tudo; no IaaS, do sistema operacional pra cima; no PaaS, da aplicação e dos dados; no SaaS, só dos dados e acessos">
+  <text x="10" y="22" class="t-d" font-size="15">QUEM CUIDA DE QUÊ (RESPONSABILIDADE COMPARTILHADA)</text>
+  ${L.map((t,r)=>`<text x="170" y="${66+r*30}" text-anchor="end" font-size="12" font-weight="700">${t}</text>`).join('')}
+  ${cols.map(([n,k],c)=>`<text x="${222+c*100}" y="44" text-anchor="middle" font-size="13" font-weight="800">${n}</text>
+   ${L.map((_,r)=>`<rect class="seq d${c+1}" x="${180+c*100}" y="${50+r*30}" width="84" height="24" rx="4" fill="${r<k?'var(--hl-y)':'var(--hl-b)'}" stroke="var(--ink)" stroke-width="1"/><text x="${222+c*100}" y="${67+r*30}" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--on-hl)">${r<k?'você':'provedor'}</text>`).join('')}`).join('')}
+  <text x="10" y="276" font-size="12.5" class="t-m">Da esquerda pra direita, a sua parte encolhe. Mas os dados são SEMPRE seus.</text>
+</svg></div>`;
+},
+
+cloudtech: () => `
+<div class="fig-scroll">
+<svg viewBox="0 0 600 250" role="img" aria-label="Projeto CloudTech: o usuário envia uma foto pelo navegador, o Flask num contêiner Docker na EC2 roda o YOLO e devolve a imagem com caixas">
+  ${AR('arc')}
+  <text x="10" y="22" class="t-d" font-size="15">O PROJETO DA CLOUDTECH, DE PONTA A PONTA</text>
+  ${box(8, 70, 92, 60, 'var(--hl-y)', 'Usuário', 'envia a foto')}
+  <rect x="130" y="40" width="330" height="150" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="142" y="58" font-size="12" font-weight="800">EC2 t3.micro · Ubuntu · porta 5050 liberada</text>
+  <rect x="146" y="68" width="300" height="108" rx="8" fill="none" stroke="var(--pen)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="156" y="86" font-size="11.5" font-weight="800" style="fill:var(--pen)">contêiner Docker</text>
+  ${box(160, 96, 120, 64, 'var(--hl-b)', 'Flask', 'POST /  (upload)', 'seq d1')}
+  ${box(310, 96, 124, 64, 'var(--hl-g)', 'YOLOv8', 'acha os objetos', 'seq d2')}
+  <path class="flow" d="M100 100 H160" stroke="var(--pen)" stroke-width="3" marker-end="url(#arc)"/>
+  <path class="flow" d="M280 128 H310" stroke="var(--pen)" stroke-width="3" marker-end="url(#arc)"/>
+  <rect class="pulse" x="488" y="68" width="100" height="80" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="502" y="82" width="40" height="44" fill="none" stroke="var(--bad)" stroke-width="2.5"/><text x="504" y="80" font-size="9.5" font-weight="800" style="fill:var(--bad)">bus 0,87</text>
+  <text x="538" y="142" text-anchor="middle" font-size="11" font-weight="700">out.jpg</text>
+  <path class="flow" d="M434 112 H486" stroke="var(--pen)" stroke-width="3" marker-end="url(#arc)"/>
+  <text x="10" y="216" font-size="12.5" font-weight="800">CPU = usuários × tempo de CPU ÷ GHz da CPU</text>
+  <text x="10" y="236" font-size="12.5" font-weight="800">Memória = usuários × memória por usuário</text>
+  <text x="330" y="226" font-size="12" class="t-m">CloudWatch mede a CPU e a rede.</text>
+</svg></div>`
+});
+
+Object.assign(DEMOS, {
+servicos: S('Jogo: IaaS, PaaS ou SaaS?', 'Quanto da pilha o provedor entrega pronto?',
+  ['IaaS','PaaS','SaaS'],
+  [['Alugar uma máquina virtual EC2 e instalar o que quiser nela',0,'Você recebe a infraestrutura e cuida do sistema operacional pra cima.'],['Usar o Gmail ou o Microsoft 365 pelo navegador',2],['Subir o código no Google App Engine sem mexer em servidor',1,'O exemplo clássico de PaaS da aula.'],['Contratar disco e rede virtual pra montar seu próprio servidor',0],['Um sistema de controle de despesas pronto, pago por mês',2,'Controle de finanças pronto é SaaS (questão da aula de Azure).'],['Uma plataforma para criar, testar e publicar apps sem gerenciar a infraestrutura',1],['Shopify ou Pipedrive para a equipe de vendas',2]]),
+
+implantacao: S('Jogo: qual modelo de implantação?', 'Para quem a nuvem é oferecida?',
+  ['Privada','Pública','Híbrida','Comunitária'],
+  [['Um banco que monta uma nuvem só pra ele, por causa da segurança dos dados',0],['Qualquer pessoa cria conta na AWS e paga com cartão',1],['Alguns datacenters exclusivos da empresa e outros compartilhados com o público',2,'Mistura de privada com pública.'],['Vários hospitais dividem uma nuvem com as mesmas regras de privacidade',3,'Grupo de organizações com interesses em comum.'],['Dados sigilosos ficam no servidor da empresa e o site roda no Azure',2],['Exclusiva para um único usuário ou empresa',0]]),
+
+nuvemCusto: el => {
+  el.innerHTML = `<h3>Simulador: comprar ou alugar?</h3>
+  <p class="ins">O exemplo da aula: 100 máquinas por 3 anos. Alugar custa R$ 0,40 por hora de cada máquina. Comprar e manter custa R$ 714.420 no total. Mude quantas horas por dia elas ficam ligadas.</p>
+  <label class="steps-lbl" for="nc-h">Horas ligadas por dia: <b class="nc-hv">24</b></label>
+  <input id="nc-h" type="range" min="1" max="24" value="24" style="width:100%">
+  <label class="steps-lbl" for="nc-m">Máquinas: <b class="nc-mv">100</b></label>
+  <input id="nc-m" type="range" min="10" max="200" step="10" value="100" style="width:100%">
+  <div class="nc-out" style="display:grid;gap:8px;margin-top:10px"></div>
+  <p class="fb" aria-live="polite"></p>`;
+  const R = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  function run() {
+    const h = +$('#nc-h', el).value, m = +$('#nc-m', el).value;
+    $('.nc-hv', el).textContent = h; $('.nc-mv', el).textContent = m;
+    const nuvem = m * h * 365 * 3 * 0.4, compra = 714420 * m / 100, mx = Math.max(nuvem, compra);
+    $('.nc-out', el).innerHTML = [['Alugar na nuvem', nuvem, 'var(--hl-b)'], ['Comprar e manter', compra, 'var(--hl-p)']].map(([t, v, c]) => `<div><div style="display:flex;justify-content:space-between;font-weight:700"><span>${t}</span><span>${R(v)}</span></div><i style="display:block;height:16px;border-radius:4px;background:${c};width:${v / mx * 100}%"></i></div>`).join('');
+    const fb = $('.fb', el);
+    fb.className = 'fb ' + (nuvem < compra ? 'ok' : 'no');
+    fb.innerHTML = nuvem < compra ? `Alugar sai <b>${R(compra - nuvem)}</b> mais barato: você só paga as horas que usa (serviço medido).` : `Ligadas quase o tempo todo, comprar compensa por <b>${R(nuvem - compra)}</b>. A nuvem brilha quando o uso varia.`;
+  }
+  el.addEventListener('input', run); run();
+},
+
+azureFerr: S('Jogo: qual ferramenta do Azure?', 'Governança e monitoramento: quem faz isso?',
+  ['Azure Policy','RBAC','Bloqueio (Lock)','Marcas (tags)','Azure Advisor','Integridade do serviço'],
+  [['Impedir que alguém crie VMs fora da região Brasil',0,'Políticas impõem regras aos recursos.'],['Dar ao estagiário só permissão de leitura no grupo de recursos',1,'Controle de acesso baseado em função.'],['Evitar que o banco de produção seja apagado sem querer',2],['Etiquetar recursos com "projeto=app-leitura" pra separar os custos',3,'Metadados para organizar e acompanhar o uso.'],['Receber recomendações pra economizar e melhorar a segurança',4],['Saber se a pane da região afetou as SUAS máquinas virtuais',5,'A parte "integridade de recursos" mostra o seu recurso específico.']]),
+
+redundancia: S('Jogo: qual redundância de armazenamento?', 'Onde ficam as cópias dos seus dados?',
+  ['LRS','ZRS','GRS','GZRS'],
+  [['3 cópias dentro de um único datacenter',0,'Local: o mais barato, mas cai junto com o prédio.'],['3 cópias espalhadas pelas zonas de disponibilidade da região',1],['Cópias num datacenter da região primária e também numa região secundária',2,'Geográfica: aguenta até catástrofe regional.'],['Zonas na região primária e cópia numa região secundária',3,'O mais completo: zona + geográfica.'],['Sobrevive a um incêndio no prédio, mas não a uma enchente que derruba a região inteira',1]]),
+
+ec2tipo: S('Jogo: qual família de EC2?', 'A letra do tipo diz pra que a máquina serve.',
+  ['Uso geral (t, m)','Computação (c)','Memória (r)','GPU (p, g)'],
+  [['Um site comum com pouco acesso, ligado o dia inteiro',0,'t e m equilibram CPU e memória.'],['Um servidor que faz muitos cálculos de vídeo ao mesmo tempo',1],['Um banco de dados em memória com muitos gigas de cache',2],['Treinar uma rede neural de reconhecimento de imagens',3],['t4g, m6i e m4',0,'Questão da aula: t e m são propósito geral.'],['c6g, c5a e c4',1],['r5, r6g e r4',2]]),
+
+armazenamento: S('Jogo: EBS, S3 ou EFS?', 'Disco da máquina, balde de objetos ou pasta compartilhada?',
+  ['EBS (bloco)','S3 (objeto)','EFS (arquivo)'],
+  [['O disco de boot da sua EC2',0,'gp3 é o recomendado pra boot e apps de baixa latência.'],['Guardar milhões de fotos dos usuários com 11 noves de durabilidade',1],['Uma pasta que várias EC2 montam ao mesmo tempo',2],['Hospedar um site estático em HTML',1,'S3 hospeda só site estático, nada de PHP.'],['Backup antigo, raramente lido, bem barato (Glacier)',1,'Glacier é uma classe do S3.'],['Banco de dados com muito I/O (io2)',0]]),
+
+subrede: el => {
+  el.innerHTML = `<h3>Simulador: quais IPs a AWS reserva?</h3>
+  <p class="ins">Em toda sub-rede da AWS, <b>5 endereços</b> ficam reservados: os 4 primeiros e o último. Escolha o tamanho da sub-rede e toque num endereço pra saber se uma EC2 pode usá-lo.</p>
+  <div class="chips" role="group" aria-label="Tamanho">${[24, 26, 28].map((p, i) => `<button class="cbtn${i ? '' : ' sel'}" type="button" data-p="${p}">10.0.0.0/${p}</button>`).join('')}</div>
+  <p class="sr-tot" style="font-weight:700"></p>
+  <div class="chips sr-ips"></div>
+  <p class="fb" aria-live="polite"></p>`;
+  const why = ['endereço da rede', 'roteador (gateway) da VPC', 'servidor de DNS', 'reservado pra uso futuro'];
+  let p = 24;
+  function draw() {
+    const n = 2 ** (32 - p), last = n - 1;
+    $('.sr-tot', el).innerHTML = `${n} endereços no total − 5 reservados = <span class="mark">${n - 5} livres</span>`;
+    const show = [0, 1, 2, 3, 4, 5, 10, last - 1, last];
+    $('.sr-ips', el).innerHTML = show.map(i => `<button class="cbtn" type="button" data-ip="${i}">10.0.0.${i}</button>`).join('');
+    $$('[data-p]', el).forEach(b => b.classList.toggle('sel', +b.dataset.p === p));
+    $('.fb', el).textContent = '';
+  }
+  el.addEventListener('click', e => {
+    const d = e.target.dataset || {};
+    if (d.p) { p = +d.p; draw(); }
+    if (d.ip != null) {
+      const i = +d.ip, last = 2 ** (32 - p) - 1, fb = $('.fb', el), res = i < 4 || i === last;
+      fb.className = 'fb ' + (res ? 'no' : 'ok');
+      fb.innerHTML = res ? `<b>Reservado:</b> ${i < 4 ? why[i] : 'broadcast (o último da sub-rede)'}.` : `<b>Livre!</b> Uma EC2 pode usar 10.0.0.${i}.`;
+    }
+  });
+  draw();
+},
+
+cia: S('Jogo: qual princípio foi atacado?', 'Confidencialidade, integridade ou disponibilidade?',
+  ['Confidencialidade','Integridade','Disponibilidade'],
+  [['Um hacker lê os prontuários dos pacientes',0,'Só quem tem direito pode acessar.'],['Alguém altera o valor de um boleto no meio do caminho',1],['O site fica fora do ar durante a Black Friday',2],['Um ataque de negação de serviço derruba a API',2],['Um funcionário copia a planilha de salários pra fora da empresa',0],['Um vírus corrompe os arquivos do backup',1]]),
+
+responsa: S('Jogo: quem cuida disso?', 'Pense no modelo de responsabilidade compartilhada.',
+  ['Cliente','Provedor'],
+  [['No IaaS: aplicar as atualizações do sistema operacional da VM',0,'No IaaS, do SO pra cima é com você.'],['No SaaS: a segurança física do datacenter',1],['Em qualquer modelo: decidir quem acessa os seus dados',0,'Dados e permissões são sempre do cliente.'],['No PaaS: manter o sistema operacional do servidor',1],['No SaaS: corrigir uma falha no código do aplicativo',1],['No IaaS: configurar o firewall da máquina virtual',0],['Num banco de dados gerenciado: backup, patches e hardening do banco',1,'Questão da aula: o provedor supervisiona o SO e a manutenção do banco.']]),
+
+csa: S('Jogo: governança ou operação? (CSA)', 'Além do domínio conceitual, os 14 domínios do guia CSA 4.0 se dividem em dois grupos.',
+  ['Governança','Operação'],
+  [['Governança e gestão de risco corporativo',0],['Resposta a incidentes',1],['Questões legais, contratos e descoberta eletrônica',0],['Segurança de infraestrutura',1],['Gestão de conformidade e auditoria',0],['Criptografia e segurança de dados',1],['Governança da informação',0],['Gerenciamento de identidade, direitos e acesso',1]]),
+
+capacidade: el => {
+  el.innerHTML = `<h3>Simulador: quanta máquina eu preciso?</h3>
+  <p class="ins">As duas fórmulas do projeto da CloudTech. Mexa nos números e confira as contas da prova.</p>
+  ${[['cp-u', 'Usuários ao mesmo tempo', 1000, 100, 20000, 100], ['cp-t', 'Segundos de CPU por operação', 0.1, 0.05, 1, 0.05], ['cp-g', 'GHz da CPU', 2.5, 1, 4, 0.5], ['cp-m', 'MB de memória por usuário', 5, 1, 50, 1]].map(([id, t, v, a, b, s]) => `<label class="steps-lbl" for="${id}">${t}: <b data-v="${id}">${v}</b></label><input id="${id}" type="range" min="${a}" max="${b}" step="${s}" value="${v}" style="width:100%">`).join('')}
+  <div class="game-item cp-out" style="margin-top:10px"></div>
+  <p class="cap">Na prova: 5 mil usuários × 0,3 s ÷ 3 GHz = <b>500 GHz</b>. E 10 mil streamings × 5 MB = <b>50 GB</b>.</p>`;
+  const f = v => (+v.toFixed(2)).toLocaleString('pt-BR');
+  function run() {
+    const g = id => +$('#' + id, el).value;
+    ['cp-u', 'cp-t', 'cp-g', 'cp-m'].forEach(id => $(`[data-v="${id}"]`, el).textContent = f(g(id)));
+    const cpu = g('cp-u') * g('cp-t') / g('cp-g'), mem = g('cp-u') * g('cp-m');
+    $('.cp-out', el).innerHTML = `CPU = ${f(g('cp-u'))} × ${f(g('cp-t'))} ÷ ${f(g('cp-g'))} = <span class="mark">${f(cpu)} GHz</span><br>Memória = ${f(g('cp-u'))} × ${f(g('cp-m'))} MB = <span class="mark">${mem >= 1000 ? f(mem / 1000) + ' GB' : f(mem) + ' MB'}</span>`;
+  }
+  el.addEventListener('input', run); run();
+},
+
+deploy: el => ordem(el, { titulo: 'Jogo: monte a prática na ordem', ins: 'Da conta na AWS até ver a aplicação no navegador. Toque no que vem primeiro.',
+  passos: ['Criar a conta e entrar no console', 'Lançar uma EC2 t3.micro com Ubuntu', 'Criar o par de chaves (.pem)', 'Conectar por SSH', 'Escrever o main.py e o Dockerfile', 'docker build pra criar a imagem', 'docker run -d -p 5050:5050', 'Liberar a porta 5050 no grupo de segurança', 'Abrir http://IP:5050 no navegador', 'Parar a instância pra não gerar custo'] }),
+
+conteiner: S('Jogo: qual serviço de contêiner?', 'Quanto de servidor você quer gerenciar?',
+  ['EC2 + Docker','ECS','Fargate','Lambda'],
+  [['Quero controle total: eu instalo o Docker na minha máquina',0,'Foi o que fizemos na prática.'],['Quero rodar contêineres sem gerenciar servidor e com escala automática',2,'Questão da aula: Fargate com ECS.'],['O serviço da AWS que orquestra (organiza) os contêineres',1],['Só quero rodar uma função quando chegar um arquivo, sem contêiner nem servidor',3,'Serverless / FaaS.']])
 });
 
 /* ============ quiz ============ */
